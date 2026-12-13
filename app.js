@@ -2,13 +2,13 @@ const SOURCE = 'https://raw.githubusercontent.com/The-MathGenius-Demon-List/SRDL
 const CACHE_KEY = 'srdl-redesign-live-data-v1';
 const CACHE_TTL = 20 * 60 * 1000;
 const LIST_LIMIT = 300;
-const state = { levels: [], players: [], corePlayers: [], activeFilter: 'all', selectedPlayer: 0, descending: false };
+const state = { levels: [], players: [], corePlayers: [], activeFilter: 'all', selectedPlayer: 0, sortMode: 'rank-asc' };
 const $ = (selector) => document.querySelector(selector);
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const number = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
 const percentFor = (level) => number(level.percentToQualify, 100);
 const round3 = (value) => Math.round((value + Number.EPSILON) * 1000) / 1000;
-const formatPoints = (value) => number(value).toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const formatPoints = (value) => number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function youtubeId(url) {
   if (!url) return '';
   try {
@@ -47,6 +47,12 @@ function corePlacement(rank, percent, qualify) {
 function generalizedMeanMinusThird(values) {
   if (!values.length) return null;
   return Math.pow(values.reduce((sum, value) => sum + Math.pow(value, -1 / 3), 0) / values.length, -3);
+}
+
+function victorCount(level) {
+  const victors = new Set(level.records.filter((record) => number(record.percent) === 100).map((record) => record.user?.trim().toLocaleLowerCase()).filter(Boolean));
+  if (level.verifier) victors.add(level.verifier.trim().toLocaleLowerCase());
+  return victors.size;
 }
 
 async function getJson(path) {
@@ -215,11 +221,19 @@ function renderLevels() {
     const inFilter = state.activeFilter === 'all' || (state.activeFilter === 'top75' && level.rank <= 75) || (state.activeFilter === 'extended' && level.rank > 75 && level.rank <= 300) || (state.activeFilter === 'rest' && level.rank > 300);
     return inFilter && (!query || `${level.name} ${level.author} ${level.creators?.join(' ') || ''}`.toLocaleLowerCase().includes(query));
   });
-  const sorted = state.descending ? [...filtered].reverse() : filtered;
+  const sorted = [...filtered].sort((a, b) => {
+    if (state.sortMode === 'rank-desc') return b.rank - a.rank;
+    if (state.sortMode === 'name-asc') return a.name.localeCompare(b.name);
+    if (state.sortMode === 'name-desc') return b.name.localeCompare(a.name);
+    if (state.sortMode === 'victors-desc') return victorCount(b) - victorCount(a) || a.rank - b.rank;
+    if (state.sortMode === 'victors-asc') return victorCount(a) - victorCount(b) || a.rank - b.rank;
+    return a.rank - b.rank;
+  });
   $('#level-list').innerHTML = sorted.length ? sorted.map((level) => {
     const video = youtubeId(level.verification);
     const thumb = video ? `<img class="thumb-image" src="https://img.youtube.com/vi/${video}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" />` : '';
-    return `<button class="level-row" data-path="${escapeHtml(level.path)}"><span class="rank-pill">#${level.rank}</span><span class="level-title"><span class="level-thumb ${level.rank % 3 === 0 ? 'alt' : level.rank % 3 === 1 ? 'pink' : ''}"><span class="thumb-fallback">${String(level.rank).padStart(2, '0')}</span>${thumb}</span><span class="level-copy"><span class="level-name">${escapeHtml(level.name)}</span><span class="level-creator">by ${escapeHtml(level.author || 'Unknown creator')}</span></span></span><span class="level-points">${formatPoints(level.basePoints)}<small> pts</small></span><span class="record-count">${level.records.length.toLocaleString()} <small>records</small></span></button>`;
+    const victors = victorCount(level);
+    return `<button class="level-row" data-path="${escapeHtml(level.path)}"><span class="rank-pill">#${level.rank}</span><span class="level-title"><span class="level-thumb ${level.rank % 3 === 0 ? 'alt' : level.rank % 3 === 1 ? 'pink' : ''}"><span class="thumb-fallback">${String(level.rank).padStart(2, '0')}</span>${thumb}</span><span class="level-copy"><span class="level-name">${escapeHtml(level.name)}</span><span class="level-creator">by ${escapeHtml(level.author || 'Unknown creator')}</span></span></span><span class="level-points">${formatPoints(level.basePoints)}<small> pts</small></span><span class="record-count">${victors.toLocaleString()} <small>${victors === 1 ? 'victor' : 'victors'}</small></span></button>`;
   }).join('') : '<div class="list-footer">No matching levels. Try another search or category.</div>';
   $('#shown-count').textContent = sorted.length.toLocaleString();
   $('#level-list').querySelectorAll('.thumb-image').forEach((image) => {
@@ -243,7 +257,7 @@ function openLevel(path) {
   $('#detail-id').textContent = level.id || '—';
   $('#detail-chip').textContent = `#${level.rank}`;
   $('#cover-rank').textContent = `${String(level.rank).padStart(2, '0')} / ${state.levels.length.toLocaleString()}`;
-  $('#cover-art').innerHTML = `${escapeHtml(level.name.slice(0, 12))}<br/><i>#${level.rank}</i>`;
+  $('#cover-art').textContent = level.name;
   const coverThumb = $('#detail-cover-thumb');
   const safeLevelId = /^\d+$/.test(String(level.id ?? '')) ? String(level.id) : '';
   if (safeLevelId) {
@@ -260,7 +274,8 @@ function openLevel(path) {
   $('#detail-record-count').textContent = records.length.toLocaleString();
   $('#detail-records').innerHTML = records.length ? records.map((record) => {
     const recordUrl = safeExternalUrl(record.link);
-    return `<div class="detail-record ${record.isVerifier ? 'verifier-record' : record.percent === 100 ? 'clear-record' : 'progress-record'}"><span class="percent">${record.percent}%</span><span class="record-player-name">${escapeHtml(record.user)}</span><span class="record-badge" title="${record.isVerifier ? 'Level verifier' : record.percent === 100 ? 'Completed' : 'Progress'}">${record.isVerifier ? '<span aria-hidden="true">✓</span> VERIFIED' : record.percent === 100 ? '<span aria-hidden="true">◆</span> CLEAR' : '<span aria-hidden="true">↗</span> PROGRESS'}</span>${recordUrl ? `<a class="record-link" href="${escapeHtml(recordUrl)}" target="_blank" rel="noreferrer" aria-label="Watch ${escapeHtml(record.user)}’s ${record.percent}% record">↗</a>` : '<span class="record-link-empty"></span>'}</div>`;
+    const playerName = recordUrl ? `<a class="record-player-name record-name-link" href="${escapeHtml(recordUrl)}" target="_blank" rel="noreferrer">${escapeHtml(record.user)}</a>` : `<span class="record-player-name">${escapeHtml(record.user)}</span>`;
+    return `<div class="detail-record ${record.isVerifier ? 'verifier-record' : record.percent === 100 ? 'clear-record' : 'progress-record'}"><span class="percent">${record.percent}%</span>${playerName}<span class="record-badge" title="${record.isVerifier ? 'Level verifier' : record.percent === 100 ? 'Completed' : 'Progress'}">${record.isVerifier ? '<span aria-hidden="true">✓</span> VERIFIED' : record.percent === 100 ? '<span aria-hidden="true">◆</span> CLEAR' : '<span aria-hidden="true">↗</span> PROGRESS'}</span>${recordUrl ? `<a class="record-link" href="${escapeHtml(recordUrl)}" target="_blank" rel="noreferrer" aria-label="Watch ${escapeHtml(record.user)}’s ${record.percent}% record">↗</a>` : '<span class="record-link-empty"></span>'}</div>`;
   }).join('') : '<div class="empty-state">No records have been added yet.</div>';
   const video = youtubeId(level.verification);
   const player = $('#verification-player');
@@ -298,8 +313,14 @@ function renderPlayers() {
   const player = state.players[state.selectedPlayer];
   if (!player) { $('#player-profile').innerHTML = '<div class="empty-state">No player selected.</div>'; return; }
   const sorted = [...player.achievements].sort((a, b) => a.rank - b.rank || b.percent - a.percent);
+  const completions = sorted.filter((achievement) => achievement.percent === 100);
+  const progressRecords = sorted.filter((achievement) => achievement.percent < 100);
+  const mainCount = completions.filter((achievement) => achievement.rank <= 75).length;
+  const extendedCount = completions.filter((achievement) => achievement.rank > 75 && achievement.rank <= 300).length;
+  const beyondCount = completions.filter((achievement) => achievement.rank > 300).length;
   const progress = Math.min(100, player.total / 50000 * 100);
-  $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}</h3><p class="profile-caption">${player.achievements.length.toLocaleString()} tracked records · every listed level and progress run</p></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>points</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% of 50,000</span><span>50,000 max</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SRDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${sorted.map((achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player">✓</span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`).join('')}</div>`;
+  const achievementRow = (achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player">✓</span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`;
+  $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}</h3><div class="profile-counts"><span><b>${mainCount}</b> Main clears</span><span><b>${extendedCount}</b> Extended clears</span><span><b>${beyondCount}</b> Beyond clears</span><span><b>${progressRecords.length}</b> Progress</span></div></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>points</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% OF LIST COMPLETED</span><span>50,000 MAX</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${completions.map(achievementRow).join('')}${progressRecords.length ? `<div class="achievement-section-heading">Progress records · ${progressRecords.length}</div>${progressRecords.map(achievementRow).join('')}` : ''}</div>`;
 }
 
 function renderCoreBoard() {
@@ -324,7 +345,7 @@ document.querySelectorAll('.filter').forEach((button) => button.addEventListener
   document.querySelectorAll('.filter').forEach((item) => item.classList.toggle('active', item === button));
   renderLevels();
 }));
-$('#sort-toggle').addEventListener('click', () => { state.descending = !state.descending; $('#sort-toggle').textContent = state.descending ? 'Rank ↑' : 'Rank ↓'; renderLevels(); });
+$('#sort-select').addEventListener('change', (event) => { state.sortMode = event.target.value; renderLevels(); });
 $('#theme-toggle').addEventListener('click', () => document.body.classList.toggle('light'));
 $('#modal-close').addEventListener('click', closeLevel);
 $('#modal-scrim').addEventListener('click', closeLevel);
