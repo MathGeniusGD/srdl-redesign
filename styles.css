@@ -104,3 +104,46 @@ body.light .cb-record-rank.tier-mythic{--tier-color:#c4314f}body.light .cb-recor
 .level-list .level-row.tier-apex .rank-pill,.detail-placement-badge.tier-apex{background:linear-gradient(120deg,#54d7ff12,#a66cff12,#ff5f8612,#f2c85f12,#58df9312) padding-box,linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93) border-box;}
 .level-thumb{height:auto;aspect-ratio:16/9}
 @media(max-width:700px){.profile-counts button{font-size:12px;padding:4px 7px}.detail-meta .qualify-points{font-size:10px}.copy-id-button{font-size:11px}.achievement-verifier-check{font-size:13px}}
+
+/* Final visual corrections */
+.level-name{font-size:21px}
+.level-creator{margin-top:1px}
+.level-points{font-size:19px}
+.record-count{font-size:16px}
+.level-points small,.record-count small{font-size:13px}
+.achievement-percent,.achievement-points{font-size:19px!important}
+.achievement-points small{font-size:13px!important}
+.achievement-verifier-check{font-family:Inter,Arial,sans-serif;font-weight:900}
+.player-flag{display:inline-block;width:1.333em;height:1em;font-size:24px;line-height:1;flex:none;border-radius:0;box-shadow:none;object-fit:unset;vertical-align:middle}
+.profile-identity h3 .player-flag{width:1.333em;height:1em;max-width:none;font-size:1em;margin:0 0 0 10px;vertical-align:-.08em}
+.copy-id-button{color:var(--tan)}
+.copy-id-button:hover{color:#f4e5bf}
+.copy-id-button svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.verified-icon{font-size:0;overflow:visible}
+.verified-icon svg{display:block;width:62%;height:62%;overflow:visible}
+.verified-icon path{fill:none;stroke:#062918;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}
+.level-list .level-row.tier-apex .rank-pill,.detail-placement-badge.tier-apex{background:linear-gradient(120deg,#18394a,#27223f,#3d2036,#40331e,#1e3a2c) padding-box,linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93) border-box;color:#f2f5f8;}
+.cb-record .cb-record-rank.tier-mythic{color:#ff718d}
+.cb-record .cb-record-rank.tier-legendary{color:#f0c757}
+.cb-record .cb-record-rank.tier-epic{color:#d08aff}
+.cb-record .cb-record-rank.tier-rare{color:#75adff}
+.cb-record .cb-record-rank.tier-uncommon{color:#68d98f}
+.cb-record .cb-record-rank.tier-common{color:#c2cbd4}
+body.light .cb-record .cb-record-rank.tier-mythic{color:#c4314f}
+body.light .cb-record .cb-record-rank.tier-legendary{color:#916800}
+body.light .cb-record .cb-record-rank.tier-epic{color:#8540b0}
+body.light .cb-record .cb-record-rank.tier-rare{color:#2868c5}
+body.light .cb-record .cb-record-rank.tier-uncommon{color:#25864b}
+body.light .cb-record .cb-record-rank.tier-common{color:#64717e}
+@media(max-width:700px){
+  .level-name{font-size:16px}
+  .level-creator{margin-top:0}
+  .level-points{font-size:16px}
+  .record-count{font-size:14px}
+  .level-points small,.record-count small{font-size:11px}
+  .achievement-percent,.achievement-points{font-size:15px!important}
+  .achievement-points small{font-size:11px!important}
+  .player-flag{font-size:21px}
+  .profile-identity h3 .player-flag{font-size:1em}
+  .verified-icon svg{width:65%;height:65%}
+}
