@@ -6,8 +6,12 @@ A responsive front-end for the Server Reunion Demonlist. The page reads the curr
 
 - Larger, higher-contrast navy and blue interface with pale tan accents.
 - Full list with search, Main / Extended / Beyond filters, and ascending or descending rank order.
+- YouTube verification thumbnails beside each level, where the SRDL verification link contains a YouTube video ID.
 - Animated level detail dialog that closes with its corner button, the backdrop, or Escape.
+- Embedded, privacy-enhanced YouTube verification player in the level dialog, plus the external watch button.
 - Player leaderboard built from SRDL verifiers, completions, and progress records. Each profile lists every tracked record with SRDL placement, percent, and level points.
+- Player score progress bar toward the 50,000-point ceiling and rank badge beside the profile name.
+- Three-decimal formatting for displayed SRDL point totals and per-level rewards.
 - SRDL-only CoreBoard adaptation. It maps clears to their list placement, maps qualifying progress with the CoreBoard formula, and averages each player's ten strongest distinct levels with a generalized mean of power −1/3. Classic CoreBoard's #300 placement limit is retained; open Top 10 slots count as #300.
 - Local browser cache for 20 minutes to avoid reloading every level file on every visit.
 
