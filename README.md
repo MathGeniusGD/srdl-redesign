@@ -4,8 +4,8 @@ A responsive front-end for the Server Reunion Demonlist. The page reads the curr
 
 ## Included
 
-- Larger, higher-contrast navy and blue interface with pale tan accents.
-- Muted, looping home-hero video background with a dark contrast overlay and reduced-motion fallback.
+- Midnight-navy and cobalt-blue interface inspired by the hero video, with pale tan accents.
+- Muted, looping home-hero video background from the repository-root `hero-loop.mp4`, with a dark contrast overlay and reduced-motion fallback.
 - Full list with search, Main / Extended / Beyond filters, and ascending or descending rank order.
 - Sort each list filter by rank, level name, or victor count, ascending or descending.
 - YouTube verification thumbnails beside each level, where the SRDL verification link contains a YouTube video ID.
