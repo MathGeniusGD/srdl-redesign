@@ -305,7 +305,7 @@ function openLevel(path) {
   $('#detail-records').innerHTML = records.length ? records.map((record) => {
     const recordUrl = safeExternalUrl(record.link);
     const playerName = `<button class="record-player-name record-profile-link" type="button" data-player-name="${escapeHtml(record.user)}">${playerFlag(record.user)}${escapeHtml(record.user)}</button>`;
-    return `<div class="detail-record ${record.isVerifier ? 'verifier-record' : record.percent === 100 ? 'clear-record' : 'progress-record'}"><span class="percent">${record.percent}%</span>${playerName}<span class="record-badge" title="${record.isVerifier ? 'Level verifier' : record.percent === 100 ? 'Completed' : 'Progress'}">${record.isVerifier ? '<span aria-hidden="true">✓</span> VERIFIED' : record.percent === 100 ? '<span aria-hidden="true">◆</span> CLEAR' : '<span aria-hidden="true">↗</span> PROGRESS'}</span>${recordUrl ? `<a class="record-link" href="${escapeHtml(recordUrl)}" target="_blank" rel="noreferrer" aria-label="Watch ${escapeHtml(record.user)}’s ${record.percent}% record">↗</a>` : '<span class="record-link record-link-unavailable" aria-hidden="true">↗</span>'}</div>`;
+    return `<div class="detail-record ${record.isVerifier ? 'verifier-record' : record.percent === 100 ? 'clear-record' : 'progress-record'}"><span class="percent">${record.percent}%</span>${playerName}<span class="record-badge" title="${record.isVerifier ? 'Level verifier' : record.percent === 100 ? 'Completed' : 'Progress'}">${record.isVerifier ? '<span class="clean-check" aria-hidden="true"></span> VERIFIED' : record.percent === 100 ? '<span aria-hidden="true">◆</span> CLEAR' : '<span aria-hidden="true">↗</span> PROGRESS'}</span>${recordUrl ? `<a class="record-link" href="${escapeHtml(recordUrl)}" target="_blank" rel="noreferrer" aria-label="Watch ${escapeHtml(record.user)}’s ${record.percent}% record">↗</a>` : '<span class="record-link record-link-unavailable" aria-hidden="true">↗</span>'}</div>`;
   }).join('') : '<div class="empty-state">No records have been added yet.</div>';
   const video = youtubeId(level.verification);
   const player = $('#verification-player');
@@ -371,14 +371,43 @@ function renderPlayers() {
   const extendedCount = completions.filter((achievement) => achievement.rank > 75 && achievement.rank <= 300).length;
   const beyondCount = completions.filter((achievement) => achievement.rank > 300).length;
   const progress = Math.min(100, player.total / 50000 * 100);
-  const achievementRow = (achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player">✓</span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`;
+  const achievementRow = (achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player"></span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`;
   const achievementGroup = (id, title, items) => items.length ? `<div class="achievement-section-heading" id="achievement-${id}">${title} (${items.length})</div>${items.map(achievementRow).join('')}` : '';
   $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}${playerFlag(player.user)}</h3><div class="profile-counts"><button type="button" data-achievement-target="main" ${mainCount ? '' : 'disabled'}><b>${mainCount}</b> Main Lists</button><button type="button" data-achievement-target="extended" ${extendedCount ? '' : 'disabled'}><b>${extendedCount}</b> Extended Lists</button><button type="button" data-achievement-target="beyond" ${beyondCount ? '' : 'disabled'}><b>${beyondCount}</b> Beyond Lists</button></div></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>pts</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% OF LIST COMPLETED</span><span>50,000 MAX</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${achievementGroup('main','Main List',mainClears)}${achievementGroup('extended','Extended List',extendedClears)}${achievementGroup('beyond','Beyond List',beyondClears)}${achievementGroup('progress','Progress Records',progressRecords)}</div>`;
   $('#player-profile').querySelectorAll('[data-achievement-target]').forEach((button) => button.addEventListener('click', () => document.querySelector(`#achievement-${button.dataset.achievementTarget}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
 }
 
 function renderCoreBoard() {
-  $('#coreboard-list').innerHTML = state.corePlayers.length ? state.corePlayers.map((player, index) => `<div class="coreboard-row"><span class="cb-rank">#${index + 1}</span><b class="cb-player">${playerFlag(player.user)}${escapeHtml(player.user)}</b><strong class="cb-score">${player.score.toFixed(2)}</strong><span class="cb-records">${player.top.map((record) => `<span class="cb-record" title="SRDL #${record.rank} · ${record.percent}%"><b class="cb-record-rank tier-${rankTier(record.rank)}">#${record.rank}</b> ${escapeHtml(record.level)}${record.percent < 100 ? ` <em>${record.percent}%</em>` : ''}</span>`).join('')}${player.top.length < 10 ? `<span class="cb-missing">${10 - player.top.length} open top-10 slot${player.top.length === 9 ? '' : 's'} counted at #${Math.min(state.levels.length, LIST_LIMIT)}</span>` : ''}</span></div>`).join('') : '<div class="empty-state">No qualifying SRDL achievements are available yet.</div>';
+  $('#coreboard-list').innerHTML = state.corePlayers.length ? state.corePlayers.map((player, index) => `<button class="coreboard-row" type="button" data-core-player="${index}" aria-label="Open CoreBoard profile for ${escapeHtml(player.user)}"><span class="cb-rank">#${index + 1}</span><b class="cb-player">${playerFlag(player.user)}${escapeHtml(player.user)}</b><strong class="cb-score">${player.score.toFixed(2)}</strong><span class="cb-records">${player.top.map((record) => `<span class="cb-record" title="SRDL #${record.rank} · ${record.percent}%"><b class="cb-record-rank tier-${rankTier(record.rank)}">#${record.rank}</b> ${escapeHtml(record.level)}${record.percent < 100 ? ` <em>${record.percent}%</em>` : ''}</span>`).join('')}${player.top.length < 10 ? `<span class="cb-missing">${10 - player.top.length} open top-10 slot${player.top.length === 9 ? '' : 's'} counted at #${Math.min(state.levels.length, LIST_LIMIT)}</span>` : ''}</span></button>`).join('') : '<div class="empty-state">No qualifying SRDL achievements are available yet.</div>';
+}
+
+function openCoreProfile(index) {
+  const player = state.corePlayers[index];
+  if (!player) return;
+  const rank = index + 1;
+  const baseline = Math.min(state.levels.length || LIST_LIMIT, LIST_LIMIT);
+  const slots = [...player.top.map((record) => record.placement), ...Array(Math.max(0, 10 - player.top.length)).fill(baseline)];
+  const inverseRootSum = slots.reduce((sum, placement) => sum + Math.pow(placement, -1 / 3), 0);
+  const rows = player.top.map((record, slotIndex) => {
+    const withoutRecord = [...slots];
+    withoutRecord[slotIndex] = baseline;
+    const scoreWithout = generalizedMeanMinusThird(withoutRecord);
+    const impact = Math.max(0, scoreWithout - player.score);
+    const influence = inverseRootSum ? Math.pow(record.placement, -1 / 3) / inverseRootSum * 100 : 0;
+    return `<div class="core-profile-row"><span class="core-profile-placement">${record.placement.toFixed(2)}</span><span class="core-profile-level"><b><i class="cb-record-rank tier-${rankTier(record.rank)}">#${record.rank}</i> ${escapeHtml(record.level)}</b><small>${record.percent}% · ${formatPoints(record.points)} SDL pts</small></span><span class="core-profile-influence">${influence.toFixed(1)}%<small>formula share</small></span><span class="core-profile-impact">−${impact.toFixed(2)}<small>score reduction</small></span></div>`;
+  }).join('');
+  const openSlots = 10 - player.top.length;
+  $('#coreboard-profile-content').innerHTML = `<div class="core-profile-heading"><div><span class="profile-rank-badge">#${rank}</span><div><h2 id="coreboard-profile-title">${playerFlag(player.user)}${escapeHtml(player.user)}</h2><p>CoreBoard score breakdown</p></div></div><div class="core-profile-score"><span>CORE SCORE</span><b>${player.score.toFixed(2)}</b><small>lower is stronger</small></div></div><div class="core-profile-summary"><div><span>RANK</span><b>#${rank}</b></div><div><span>ACHIEVEMENTS COUNTED</span><b>${player.top.length} / 10</b></div><div><span>OPEN SLOTS</span><b>${openSlots}</b></div><div><span>EMPTY SLOT PLACEMENT</span><b>#${baseline}</b></div></div><div class="core-profile-explainer">Each listed achievement contributes to the inverse cube root mean used for this score. “Formula share” is its share of that mean; “score reduction” compares the current score with the same slot filled by an empty #${baseline} slot. These nonlinear reductions do not add directly to the total.</div><div class="core-profile-columns"><span>FRACTIONAL PLACEMENT</span><span>ACHIEVEMENT</span><span>FORMULA SHARE</span><span>SCORE REDUCTION</span></div><div class="core-profile-records">${rows || '<div class="empty-state">No qualifying achievements.</div>'}</div>`;
+  $('#coreboard-modal').classList.add('open');
+  $('#coreboard-modal').setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  $('#coreboard-modal-close').focus();
+}
+
+function closeCoreProfile() {
+  $('#coreboard-modal').classList.remove('open');
+  $('#coreboard-modal').setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
 }
 
 function showPage(page) {
@@ -403,6 +432,12 @@ $('#sort-select').addEventListener('change', (event) => { state.sortMode = event
 $('#theme-toggle').addEventListener('click', () => document.body.classList.toggle('light'));
 $('#modal-close').addEventListener('click', closeLevel);
 $('#modal-scrim').addEventListener('click', closeLevel);
+$('#coreboard-list').addEventListener('click', (event) => {
+  const row = event.target.closest('[data-core-player]');
+  if (row) openCoreProfile(Number(row.dataset.corePlayer));
+});
+$('#coreboard-modal-close').addEventListener('click', closeCoreProfile);
+$('#coreboard-modal-scrim').addEventListener('click', closeCoreProfile);
 $('#copy-id-button').addEventListener('click', async () => {
   const label = $('#copy-id-label');
   const original = 'Click to copy';
@@ -419,7 +454,11 @@ $('#detail-records').addEventListener('click', (event) => {
   renderPlayers();
   showPage('players');
 });
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && $('#level-modal').classList.contains('open')) closeLevel(); });
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if ($('#level-modal').classList.contains('open')) closeLevel();
+  if ($('#coreboard-modal').classList.contains('open')) closeCoreProfile();
+});
 $('#spin').disabled = true;
 $('#spin').addEventListener('click', () => {
   if (!state.levels.length) return;
