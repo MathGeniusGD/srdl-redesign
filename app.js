@@ -241,14 +241,27 @@ function openLevel(path) {
   $('#verified-by').classList.toggle('hidden', !level.verifier);
   $('#detail-qualify').textContent = `${percentFor(level)}%+`;
   $('#detail-id').textContent = level.id || '—';
-  $('#detail-chip').textContent = level.rank === 1 ? 'CURRENT #1' : `SRDL RANK #${level.rank}`;
+  $('#detail-chip').textContent = `#${level.rank}`;
   $('#cover-rank').textContent = `${String(level.rank).padStart(2, '0')} / ${state.levels.length.toLocaleString()}`;
-  $('#cover-art').innerHTML = `${escapeHtml(level.name.slice(0, 12))}<br/><i>SRDL #${level.rank}</i>`;
+  $('#cover-art').innerHTML = `${escapeHtml(level.name.slice(0, 12))}<br/><i>#${level.rank}</i>`;
+  const coverThumb = $('#detail-cover-thumb');
+  const safeLevelId = /^\d+$/.test(String(level.id ?? '')) ? String(level.id) : '';
+  if (safeLevelId) {
+    coverThumb.classList.remove('thumbnail-error', 'loaded');
+    coverThumb.onload = () => coverThumb.classList.add('loaded');
+    coverThumb.onerror = () => coverThumb.classList.add('thumbnail-error');
+    coverThumb.src = `https://levelthumbs.prevter.me/thumbnail/${safeLevelId}`;
+  } else {
+    coverThumb.removeAttribute('src');
+    coverThumb.classList.remove('loaded', 'thumbnail-error');
+  }
   const records = level.records.map((record) => ({ user: record.user, percent: number(record.percent), link: record.link, isVerifier: Boolean(level.verifier && record.user?.toLocaleLowerCase() === level.verifier.toLocaleLowerCase() && number(record.percent) === 100) }));
-  if (level.verifier && !records.some((record) => record.user?.toLocaleLowerCase() === level.verifier.toLocaleLowerCase() && record.percent === 100)) records.push({ user: level.verifier, percent: 100, link: level.verification, isVerifier: true });
-  records.sort((a, b) => b.percent - a.percent || a.user.localeCompare(b.user));
+  if (level.verifier && !records.some((record) => record.user?.toLocaleLowerCase() === level.verifier.toLocaleLowerCase() && record.percent === 100)) records.unshift({ user: level.verifier, percent: 100, link: level.verification, isVerifier: true });
   $('#detail-record-count').textContent = records.length.toLocaleString();
-  $('#detail-records').innerHTML = records.length ? records.map((record) => `<div class="detail-record ${record.isVerifier ? 'verifier-record' : record.percent === 100 ? 'clear-record' : 'progress-record'}"><span class="percent">${record.percent}%</span><span class="record-player-name">${escapeHtml(record.user)}</span><span class="record-badge" title="${record.isVerifier ? 'Level verifier' : record.percent === 100 ? 'Completed' : 'Progress'}">${record.isVerifier ? '<span aria-hidden="true">✓</span> VERIFIED' : record.percent === 100 ? '<span aria-hidden="true">◆</span> CLEAR' : '<span aria-hidden="true">↗</span> PROGRESS'}</span></div>`).join('') : '<div class="empty-state">No records have been added yet.</div>';
+  $('#detail-records').innerHTML = records.length ? records.map((record) => {
+    const recordUrl = safeExternalUrl(record.link);
+    return `<div class="detail-record ${record.isVerifier ? 'verifier-record' : record.percent === 100 ? 'clear-record' : 'progress-record'}"><span class="percent">${record.percent}%</span><span class="record-player-name">${escapeHtml(record.user)}</span><span class="record-badge" title="${record.isVerifier ? 'Level verifier' : record.percent === 100 ? 'Completed' : 'Progress'}">${record.isVerifier ? '<span aria-hidden="true">✓</span> VERIFIED' : record.percent === 100 ? '<span aria-hidden="true">◆</span> CLEAR' : '<span aria-hidden="true">↗</span> PROGRESS'}</span>${recordUrl ? `<a class="record-link" href="${escapeHtml(recordUrl)}" target="_blank" rel="noreferrer" aria-label="Watch ${escapeHtml(record.user)}’s ${record.percent}% record">↗</a>` : '<span class="record-link-empty"></span>'}</div>`;
+  }).join('') : '<div class="empty-state">No records have been added yet.</div>';
   const video = youtubeId(level.verification);
   const player = $('#verification-player');
   const iframe = $('#verification-iframe');
@@ -286,7 +299,7 @@ function renderPlayers() {
   if (!player) { $('#player-profile').innerHTML = '<div class="empty-state">No player selected.</div>'; return; }
   const sorted = [...player.achievements].sort((a, b) => a.rank - b.rank || b.percent - a.percent);
   const progress = Math.min(100, player.total / 50000 * 100);
-  $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}</h3><p class="profile-caption">${player.achievements.length.toLocaleString()} tracked records · every listed level and progress run</p></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>points</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% of 50,000</span><span>50,000 max</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SRDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${sorted.map((achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}<small>${achievement.type === 'verified' ? 'Verified completion' : achievement.type === 'completed' ? 'Completed' : 'Progress record'}</small></span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`).join('')}</div>`;
+  $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}</h3><p class="profile-caption">${player.achievements.length.toLocaleString()} tracked records · every listed level and progress run</p></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>points</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% of 50,000</span><span>50,000 max</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SRDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${sorted.map((achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player">✓</span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`).join('')}</div>`;
 }
 
 function renderCoreBoard() {
