@@ -275,7 +275,7 @@ function openLevel(path) {
   $('#detail-creator').textContent = level.author || 'Unknown creator';
   $('#detail-verifier').textContent = level.verifier || 'Unknown';
   $('#verified-by').classList.toggle('hidden', !level.verifier);
-  $('#detail-qualify').textContent = `${percentFor(level)}%+`;
+  $('#detail-qualify').textContent = `${percentFor(level)}%`;
   $('#detail-id').textContent = level.id || '—';
   const coverThumb = $('#detail-cover-thumb');
   const safeLevelId = /^\d+$/.test(String(level.id ?? '')) ? String(level.id) : '';
@@ -293,7 +293,7 @@ function openLevel(path) {
   $('#detail-record-count').textContent = records.length.toLocaleString();
   $('#detail-records').innerHTML = records.length ? records.map((record) => {
     const recordUrl = safeExternalUrl(record.link);
-    const playerName = recordUrl ? `<a class="record-player-name record-name-link" href="${escapeHtml(recordUrl)}" target="_blank" rel="noreferrer">${escapeHtml(record.user)}</a>` : `<span class="record-player-name">${escapeHtml(record.user)}</span>`;
+    const playerName = `<button class="record-player-name record-profile-link" type="button" data-player-name="${escapeHtml(record.user)}">${escapeHtml(record.user)}</button>`;
     return `<div class="detail-record ${record.isVerifier ? 'verifier-record' : record.percent === 100 ? 'clear-record' : 'progress-record'}"><span class="percent">${record.percent}%</span>${playerName}<span class="record-badge" title="${record.isVerifier ? 'Level verifier' : record.percent === 100 ? 'Completed' : 'Progress'}">${record.isVerifier ? '<span aria-hidden="true">✓</span> VERIFIED' : record.percent === 100 ? '<span aria-hidden="true">◆</span> CLEAR' : '<span aria-hidden="true">↗</span> PROGRESS'}</span>${recordUrl ? `<a class="record-link" href="${escapeHtml(recordUrl)}" target="_blank" rel="noreferrer" aria-label="Watch ${escapeHtml(record.user)}’s ${record.percent}% record">↗</a>` : '<span class="record-link record-link-unavailable" aria-hidden="true">↗</span>'}</div>`;
   }).join('') : '<div class="empty-state">No records have been added yet.</div>';
   const video = youtubeId(level.verification);
@@ -333,13 +333,18 @@ function renderPlayers() {
   if (!player) { $('#player-profile').innerHTML = '<div class="empty-state">No player selected.</div>'; return; }
   const sorted = [...player.achievements].sort((a, b) => a.rank - b.rank || b.percent - a.percent);
   const completions = sorted.filter((achievement) => achievement.percent === 100);
+  const mainClears = completions.filter((achievement) => achievement.rank <= 75);
+  const extendedClears = completions.filter((achievement) => achievement.rank > 75 && achievement.rank <= 300);
+  const beyondClears = completions.filter((achievement) => achievement.rank > 300);
   const progressRecords = sorted.filter((achievement) => achievement.percent < 100);
   const mainCount = completions.filter((achievement) => achievement.rank <= 75).length;
   const extendedCount = completions.filter((achievement) => achievement.rank > 75 && achievement.rank <= 300).length;
   const beyondCount = completions.filter((achievement) => achievement.rank > 300).length;
   const progress = Math.min(100, player.total / 50000 * 100);
   const achievementRow = (achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player">✓</span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`;
-  $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}</h3><div class="profile-counts"><span><b>${mainCount}</b> Main Lists</span><span><b>${extendedCount}</b> Extended Lists</span><span><b>${beyondCount}</b> Beyond Lists</span></div></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>points</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% OF LIST COMPLETED</span><span>50,000 MAX</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${completions.map(achievementRow).join('')}${progressRecords.length ? `<div class="achievement-section-heading">Progress records · ${progressRecords.length}</div>${progressRecords.map(achievementRow).join('')}` : ''}</div>`;
+  const achievementGroup = (id, title, items) => items.length ? `<div class="achievement-section-heading" id="achievement-${id}">${title} · ${items.length}</div>${items.map(achievementRow).join('')}` : '';
+  $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}</h3><div class="profile-counts"><button type="button" data-achievement-target="main" ${mainCount ? '' : 'disabled'}><b>${mainCount}</b> Main Lists</button><button type="button" data-achievement-target="extended" ${extendedCount ? '' : 'disabled'}><b>${extendedCount}</b> Extended Lists</button><button type="button" data-achievement-target="beyond" ${beyondCount ? '' : 'disabled'}><b>${beyondCount}</b> Beyond Lists</button></div></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>points</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% OF LIST COMPLETED</span><span>50,000 MAX</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${achievementGroup('main','Main list clears',mainClears)}${achievementGroup('extended','Extended list clears',extendedClears)}${achievementGroup('beyond','Beyond list clears',beyondClears)}${achievementGroup('progress',`Progress records`,progressRecords)}</div>`;
+  $('#player-profile').querySelectorAll('[data-achievement-target]').forEach((button) => button.addEventListener('click', () => document.querySelector(`#achievement-${button.dataset.achievementTarget}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
 }
 
 function renderCoreBoard() {
@@ -368,6 +373,16 @@ $('#sort-select').addEventListener('change', (event) => { state.sortMode = event
 $('#theme-toggle').addEventListener('click', () => document.body.classList.toggle('light'));
 $('#modal-close').addEventListener('click', closeLevel);
 $('#modal-scrim').addEventListener('click', closeLevel);
+$('#detail-records').addEventListener('click', (event) => {
+  const button = event.target.closest('.record-profile-link');
+  if (!button) return;
+  const playerIndex = state.players.findIndex((player) => player.user.toLocaleLowerCase() === button.dataset.playerName.toLocaleLowerCase());
+  if (playerIndex < 0) return;
+  state.selectedPlayer = playerIndex;
+  closeLevel();
+  renderPlayers();
+  showPage('players');
+});
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && $('#level-modal').classList.contains('open')) closeLevel(); });
 $('#spin').disabled = true;
 $('#spin').addEventListener('click', () => {

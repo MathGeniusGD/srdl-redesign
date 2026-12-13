@@ -44,3 +44,27 @@
 .detail-points.tier-apex b{background:linear-gradient(100deg,#54d7ff,#b487ff,#ff7f9a,#f2c85f,#58df93);color:transparent;background-clip:text;-webkit-background-clip:text}
 .detail-points.tier-mythic b{color:#ff8ca3}.detail-points.tier-legendary b{color:#f0c757}.detail-points.tier-epic b{color:#d08aff}.detail-points.tier-rare b{color:#75adff}.detail-points.tier-uncommon b{color:#68d98f}.detail-points.tier-common b{color:#c2cbd4}
 body.light .detail-placement-badge.tier-mythic{color:#b22141;background:#c4314f14}body.light .detail-placement-badge.tier-legendary{color:#805d00;background:#91680014}body.light .detail-placement-badge.tier-epic{color:#71339a;background:#8540b014}body.light .detail-placement-badge.tier-rare{color:#1d58ac;background:#2868c514}body.light .detail-placement-badge.tier-uncommon{color:#1e713e;background:#25864b14}body.light .detail-placement-badge.tier-common{color:#56616d;background:#64717e12}body.light .detail-points.tier-mythic b{color:#b22141}body.light .detail-points.tier-legendary b{color:#805d00}body.light .detail-points.tier-epic b{color:#71339a}body.light .detail-points.tier-rare b{color:#1d58ac}body.light .detail-points.tier-uncommon b{color:#1e713e}body.light .detail-points.tier-common b{color:#56616d}body.light .detail-placement-badge.tier-apex{color:#fff}body.light .detail-points.tier-apex b{background-image:linear-gradient(100deg,#147faa,#7542be,#c12e5b,#986000,#25864b)}
+
+/* Stats Viewer shortcuts, alignment, and updated detail sizing */
+.achievement-heading>span:nth-child(4),.achievement-row>.achievement-points{text-align:left;justify-self:start}
+.profile-counts button{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#ffffff05;color:var(--muted);font:inherit;font-size:12px;white-space:nowrap;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.profile-counts button:hover:not(:disabled){border-color:var(--blue);background:#82b8df18;color:var(--text)}
+.profile-counts button:disabled{opacity:.5;cursor:default}
+.profile-counts button b{color:var(--text);margin-right:4px;font-variant-numeric:tabular-nums}
+.detail-record>.record-profile-link{display:block;min-width:0;padding:0;border:0;background:none;color:inherit;font:700 15px/1.3 'DM Sans',sans-serif;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.detail-record>.record-profile-link:hover{color:var(--blue);text-decoration:underline}
+.rank-pill{font-size:18px}
+.level-list .level-row.tier-apex .rank-pill{border:2px solid transparent;background:linear-gradient(#14283f,#14283f) padding-box,linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93) border-box;color:#f2f5f8;box-shadow:0 0 10px #9b7eff26}
+.detail-title-side{gap:12px}
+.detail-points{margin-bottom:0}
+.detail-meta span{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.detail-meta b{font-size:19px;line-height:1.25;margin-top:7px}
+.achievement-section-heading{scroll-margin-top:96px}
+@media(max-width:700px){
+  .profile-counts button{font-size:9px;padding:3px 5px}
+  .detail-record>.record-profile-link{font-size:13px}
+  .rank-pill{font-size:15px}
+  .detail-title-side{gap:9px}
+  .detail-meta b{font-size:16px}
+}
+.level-list .rank-pill{width:100%}
