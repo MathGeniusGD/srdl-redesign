@@ -294,3 +294,5 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 body.light .hero-video,body.light .hero::before{display:none}
 .brand-mark{display:block;object-fit:contain;flex:none;background:none;box-shadow:none;border-radius:0;font-size:0}
+.hero-copy h1{font-family:'Montserrat',sans-serif;font-weight:800}
+.brand-title{font-family:'Montserrat',sans-serif;font-weight:700}
