@@ -481,4 +481,13 @@ $('#spin').addEventListener('click', () => {
   }, 650);
 });
 
+const heroVideo = $('.hero-video');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (heroVideo && motionPreference.matches) heroVideo.pause();
+motionPreference.addEventListener('change', (event) => {
+  if (!heroVideo) return;
+  if (event.matches) heroVideo.pause();
+  else heroVideo.play().catch(() => {});
+});
+
 loadLiveData();
