@@ -7,7 +7,7 @@ A responsive front-end for the Server Reunion Demonlist. The page reads the curr
 - Midnight-navy and cobalt-blue interface inspired by the hero video, with pale tan accents.
 - Transparent Mathcube PNG logo loaded from the repository-root `mathcube-logo.png`.
 - Muted, looping home-hero video background from the repository-root `hero-loop.mp4`, with a dark contrast overlay and reduced-motion fallback.
-- Full list with search, Main / Extended / Beyond filters, and ascending or descending rank order.
+- Full list with search, Main / Extended / Legacy filters, and ascending or descending rank order.
 - Sort each list filter by rank, level name, or victor count, ascending or descending.
 - YouTube verification thumbnails beside each level, where the SRDL verification link contains a YouTube video ID.
 - Blurred level art in the level dialog header, loaded from `levelthumbs.prevter.me` by Geometry Dash level ID.
@@ -17,7 +17,7 @@ A responsive front-end for the Server Reunion Demonlist. The page reads the curr
 - Player score progress bar toward the 50,000-point ceiling and rank badge beside the profile name.
 - Two-decimal formatting for displayed SRDL point totals and per-level rewards.
 - Chronological source order for the level's records, with verifier/clear/progress badges and the original record-video arrow links.
-- Stats Viewer groups completions before a separate progress section and summarizes Main, Extended, Beyond, and progress counts.
+- Stats Viewer groups completions before a separate progress section and summarizes Main, Extended, Legacy, and progress counts.
 - CoreBoard keeps its original lower-is-better fractional-placement score and generalized mean for the ten strongest distinct levels. There is no qualify cutoff: any progress can contribute to fractional placement. CoreBoard Points are shown separately and rise proportionally from progress, reaching 90% of base points at 99%; clears earn full points.
 - Local browser cache for 20 minutes to avoid reloading every level file on every visit.
 
