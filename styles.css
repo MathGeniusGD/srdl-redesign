@@ -319,7 +319,12 @@ footer .inspiration-link{opacity:.7;transition:opacity .18s ease}
 footer .inspiration-link:hover,footer .inspiration-link:focus-visible{opacity:1}
 .list-editors{margin:0 0 22px}
 .list-editors h2{margin:0 0 9px;color:var(--muted);font:700 16px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.list-editors ul{display:grid;grid-template-columns:max-content max-content;gap:9px 18px;max-width:100%;margin:0;padding:0;list-style:none}
+.list-editors ul{display:grid;grid-template-columns:max-content max-content;grid-template-areas:"owner owner" "fire iconic" "proud draconyx";gap:9px 18px;max-width:100%;margin:0;padding:0;list-style:none}
+.list-editors li:nth-child(1){grid-area:owner}
+.list-editors li:nth-child(2){grid-area:fire}
+.list-editors li:nth-child(3){grid-area:iconic}
+.list-editors li:nth-child(4){grid-area:proud}
+.list-editors li:nth-child(5){grid-area:draconyx}
 .list-editors li{display:flex;align-items:center;gap:10px;min-width:0;color:var(--text);font-size:17px;font-weight:700}
 .editor-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
 .editor-copy b{font-size:17px;line-height:1.15}
