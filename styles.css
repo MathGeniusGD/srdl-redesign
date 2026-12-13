@@ -147,3 +147,22 @@ body.light .cb-record .cb-record-rank.tier-common{color:#64717e}
   .profile-identity h3 .player-flag{font-size:1em}
   .verified-icon svg{width:65%;height:65%}
 }
+
+/* Profile sizing and final typography adjustments */
+.player-row b{font-size:17px}
+.player-row .player-flag{font-size:17px}
+.profile-identity h3{font-size:38px;line-height:1.12}
+.profile-identity h3 .player-flag{width:1.333em;height:1em;font-size:.72em;max-width:none;margin:0 0 0 9px;vertical-align:.06em}
+.achievement-rank,.achievement-level{font-size:19px!important}
+.achievement-verifier-check{font-family:Inter,sans-serif;font-weight:600}
+.verified-icon{display:grid;place-items:center;font-family:Inter,sans-serif;font-size:17px;font-weight:600;line-height:1;overflow:hidden}
+.verified-icon svg{display:none}
+.accent-stat strong{font-size:31px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+@media(max-width:700px){
+  .player-row b{font-size:16px}
+  .player-row .player-flag{font-size:15px}
+  .profile-identity h3{font-size:31px}
+  .profile-identity h3 .player-flag{font-size:.72em}
+  .achievement-rank,.achievement-level{font-size:19px!important}
+  .accent-stat strong{font-size:31px}
+}
