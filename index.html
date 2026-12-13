@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10131b" />
+    <title>Server Reunion Demonlist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#list" aria-label="Server Reunion home"><span class="brand-mark">SR</span><span><b>SERVER REUNION</b><small>DEMONLIST</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="list">The List</button>
+        <button class="nav-item" data-page="players">Players</button>
+        <button class="nav-item" data-page="coreboard">CoreBoard</button>
+        <button class="nav-item" data-page="roulette">Roulette</button>
+      </nav>
+      <div class="top-actions"><span class="live-dot">LIVE LIST</span><button id="theme-toggle" class="icon-button" aria-label="Toggle color theme">☼</button><a class="submit-button" href="#submit">Submit a record <span>↗</span></a></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> FRIEND GROUP DEMONLIST</div><h1>THE HARDEST LEVELS<br /><span>WE’VE BEATEN.</span></h1><p>A living leaderboard of the Server Reunion community’s biggest Geometry Dash achievements.</p><div class="hero-actions"><button class="primary-button" data-jump="list">Explore the list <span>↓</span></button><button class="text-button" data-page="players">View player rankings <span>→</span></button></div></div>
+        <div class="hero-stats"><div class="stat-card"><span>RANKED LEVELS</span><strong>685</strong><small>and counting</small></div><div class="stat-card"><span>TRACKED PLAYERS</span><strong>25</strong><small>in the leaderboard</small></div><div class="stat-card accent-stat"><span>TOP OF THE LIST</span><strong>Tidal Wave</strong><small>#1 · current hardest</small></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-cube">✦</div></div>
+      </section>
+
+      <div class="page-shell" id="list">
+        <section class="content-heading"><div><div class="eyebrow">SERVER REUNION · CLASSIC</div><h2 id="section-title">The Demonlist</h2><p id="section-subtitle">Browse levels, records, and the people behind them.</p></div><div class="updated"><span class="live-dot"></span> COMMUNITY TRACKED</div></section>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search levels or creators…" /></label><div class="filters" id="filters"><button class="filter active" data-filter="all">All levels <i>685</i></button><button class="filter" data-filter="top75">Main <i>75</i></button><button class="filter" data-filter="extended">Extended <i>76–300</i></button><button class="filter" data-filter="rest">Beyond <i>301+</i></button></div><button class="sort-button">Rank ↓</button></div>
+
+        <div class="list-layout">
+          <section class="table-card"><div class="table-head"><span>RANK</span><span>LEVEL</span><span>POINTS</span><span>RECORDS</span></div><div id="level-list" class="level-list"></div><div class="list-footer">Showing <b id="shown-count">0</b> featured levels <span>·</span> Full list has 685</div></section>
+          <aside class="detail-card" id="detail-card"><div class="detail-cover"><span class="cover-chip">CURRENT #1</span><div class="cover-art">WAVE<br /><i>FORM</i></div><div class="cover-bottom"><span>SERVER REUNION DEMONLIST</span><span>01 / 685</span></div></div><div class="detail-body"><div class="detail-rank"><span>RANK <b id="detail-rank">#1</b></span><span class="points"><b id="detail-points">1,000</b> PTS</span></div><h3 id="detail-name">Tidal Wave</h3><p class="byline">by <b id="detail-creator">OniLinkGD</b></p><div class="detail-meta"><div><span>VERIFIER</span><b id="detail-verifier">TheGoldenBo</b></div><div><span>QUALIFY</span><b id="detail-qualify">72%+</b></div></div><div class="detail-divider"></div><div class="records-title"><h4>Top records</h4><button class="small-link">All records →</button></div><div id="detail-records" class="detail-records"></div><button class="watch-button">▶ &nbsp; Watch showcase</button></div></aside>
+        </div>
+      </div>
+      <section class="players-view page-shell hidden" id="players"><div class="content-heading"><div><div class="eyebrow">THE COMMUNITY</div><h2>Player rankings</h2><p>Scores reflect level difficulty, progress, and the depth of each player’s record set.</p></div></div><div class="player-board"><div class="player-table" id="player-list"></div><div class="player-profile" id="player-profile"></div></div></section>
+      <section class="coreboard-view page-shell hidden" id="coreboard"><div class="content-heading"><div><div class="eyebrow">RAW SKILL · CLASSIC</div><h2>CoreBoard</h2><p>A hardest-achievements ranking where a lower score means a stronger top-end set.</p></div><span class="updated">MODEL · 6 BEST RECORDS</span></div><div class="coreboard-intro"><div class="coreboard-method"><div class="eyebrow">HOW THE SCORE WORKS</div><h3>Reward the strongest set.</h3><p>CoreBoard ranks players using a generalized mean of their best six eligible records. Progress receives a fractional level placement based on how far the run reaches. The final score is rounded to two decimals; lower is better.</p><div class="formula">M<sub>−1/3</sub>(r₁ … r₆) &nbsp;·&nbsp; lower = stronger</div><div class="formula progress-formula">f = h · a · (T/c)<sup>ln(b/a) / ln(T/t)</sup><br/><small>progress placement · list placement · progress % · ending %</small></div></div><div class="coreboard-note"><span class="note-icon">↘</span><div><b>Progress counts</b><p>Only runs from 0% count; start-position runs do not. Progress is converted to a fractional level placement. A run ending at the list’s required percentage receives more weight than an equivalent progress percentage farther below the cutoff.</p></div></div></div><div class="coreboard-table-wrap"><div class="coreboard-table-head"><span>RANK</span><span>PLAYER</span><span>COUNTRY</span><span>CORE SCORE</span><span>TOP ACHIEVEMENTS</span></div><div id="coreboard-list"></div></div><p class="coreboard-footnote">This is a visual prototype. The scores and records below are sample entries; live CoreBoard scores require current list placements and verified records.</p></section>
+      <section class="roulette-view page-shell hidden" id="roulette"><div class="roulette-box"><div class="eyebrow">PICK YOUR NEXT GRIND</div><h2>SDL Roulette</h2><p>Let the list choose your next level.</p><div class="roulette-result" id="roulette-result">Ready when you are</div><button class="primary-button" id="spin">Spin the list <span>⟳</span></button></div></section>
+    </main>
+    <footer><span>SERVER REUNION DEMONLIST</span><span>Built by the community · Geometry Dash is a game by RobTop Games</span><a href="#top">Back to top ↑</a></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
