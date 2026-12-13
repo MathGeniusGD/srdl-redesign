@@ -332,4 +332,4 @@ footer .inspiration-link:hover,footer .inspiration-link:focus-visible{opacity:1}
 .editor-icon{width:24px;height:24px;flex:none;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .editor-icon.editor-owner{fill:var(--tan);stroke:none}
 .hero-actions{margin-top:20px}
-.player-flag.custom-player-flag{width:1.78em;height:1em;object-fit:cover;border-radius:2px;vertical-align:middle}
+.player-flag.custom-player-flag{width:1.333em;height:1em;object-fit:cover;border-radius:2px;vertical-align:middle}
