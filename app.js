@@ -30,8 +30,8 @@ function safeExternalUrl(url) {
 
 function playerFlag(user) {
   const normalized = String(user || '').trim().toLocaleLowerCase();
-  if (normalized === 'thegoldenbo') return '<img class="player-flag custom-player-flag" src="navajo-flag.webp" alt="Navajo Nation flag" title="Navajo Nation flag">';
-  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : ['us', 'United States'];
+  if (normalized === 'matsuba') return '<img class="player-flag custom-player-flag" src="navajo-flag.webp" alt="Navajo Nation flag" title="Navajo Nation flag">';
+  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : normalized === 'thegoldenbo' ? ['kp', 'North Korea'] : ['us', 'United States'];
   return `<span class="fi fi-${country[0]} player-flag" role="img" aria-label="${country[1]} flag" title="${country[1]}"></span>`;
 }
 
