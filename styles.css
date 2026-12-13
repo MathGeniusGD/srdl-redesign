@@ -90,3 +90,17 @@ body.light .detail-placement-badge.tier-mythic{color:#b22141;background:#c4314f1
 body.light .cb-record-rank.tier-mythic{--tier-color:#c4314f}body.light .cb-record-rank.tier-legendary{--tier-color:#916800}body.light .cb-record-rank.tier-epic{--tier-color:#8540b0}body.light .cb-record-rank.tier-rare{--tier-color:#2868c5}body.light .cb-record-rank.tier-uncommon{--tier-color:#25864b}body.light .cb-record-rank.tier-common{--tier-color:#64717e}body.light .cb-record-rank.tier-apex{background-image:linear-gradient(100deg,#147faa,#7542be,#c12e5b,#986000,#25864b)}
 @media(max-width:700px){.level-name{font-size:15px}.level-points{font-size:14px}.record-count{font-size:13px}.level-points small,.record-count small{font-size:10px}.cb-rank{font-size:17px!important}.cb-player{font-size:16px!important}.cb-score{font-size:18px!important}}
 .detail-record>.record-profile-link{display:inline-flex;align-items:center;gap:8px}
+
+/* Latest requested profile and level-detail refinements */
+.profile-identity h3 .player-flag{width:auto;height:1em;max-width:1.45em;margin:0 0 0 10px;vertical-align:-.08em;object-fit:contain}
+.profile-counts button{font-size:15px;padding:6px 10px}
+.detail-meta .qualify-points{display:block;margin-top:5px;color:var(--tan);font-size:12px;letter-spacing:0;font-weight:600}
+.copy-id-button{display:flex;align-items:center;gap:7px;margin-top:7px;padding:0;border:0;background:none;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer}
+.copy-id-button>span:first-child{font-size:18px;line-height:1}
+.copy-id-button:hover{color:var(--cyan);text-decoration:underline}
+.verified-icon,.achievement-verifier-check{border-radius:0;clip-path:polygon(50% 0%,60% 8%,73% 3%,80% 15%,93% 20%,89% 34%,100% 50%,89% 63%,93% 77%,80% 83%,73% 97%,60% 92%,50% 100%,40% 92%,27% 97%,20% 83%,7% 77%,11% 63%,0 50%,11% 34%,7% 20%,20% 15%,27% 3%,40% 8%)}
+.verified-icon{font-family:Arial,sans-serif;font-size:20px;font-weight:900}
+.achievement-verifier-check{font-family:Arial,sans-serif;font-size:15px;font-weight:900}
+.level-list .level-row.tier-apex .rank-pill,.detail-placement-badge.tier-apex{background:linear-gradient(120deg,#54d7ff12,#a66cff12,#ff5f8612,#f2c85f12,#58df9312) padding-box,linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93) border-box;}
+.level-thumb{height:auto;aspect-ratio:16/9}
+@media(max-width:700px){.profile-counts button{font-size:12px;padding:4px 7px}.detail-meta .qualify-points{font-size:10px}.copy-id-button{font-size:11px}.achievement-verifier-check{font-size:13px}}

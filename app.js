@@ -282,6 +282,10 @@ function openLevel(path) {
   $('#detail-verifier').textContent = level.verifier || 'Unknown';
   $('#verified-by').classList.toggle('hidden', !level.verifier);
   $('#detail-qualify').textContent = `${percentFor(level)}%`;
+  const qualifyPoints = $('#qualify-points');
+  const qualifyingPercent = percentFor(level);
+  qualifyPoints.classList.toggle('hidden', qualifyingPercent >= 100);
+  qualifyPoints.textContent = qualifyingPercent < 100 ? `${formatPoints(levelScore(level.basePoints, qualifyingPercent, qualifyingPercent))} pts at qualify` : '';
   $('#detail-id').textContent = level.id || '—';
   const coverThumb = $('#detail-cover-thumb');
   const safeLevelId = /^\d+$/.test(String(level.id ?? '')) ? String(level.id) : '';
@@ -330,6 +334,25 @@ function closeLevel() {
   $('#verification-iframe').removeAttribute('src');
 }
 
+async function copyTextToClipboard(value) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch { /* Try the selection-based fallback below. */ }
+  const field = document.createElement('textarea');
+  field.value = value;
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+  document.body.append(field);
+  field.select();
+  let copied = false;
+  try { copied = document.execCommand('copy'); } catch { copied = false; }
+  field.remove();
+  return copied;
+}
+
 function renderPlayers() {
   $('#player-list').innerHTML = state.players.length ? state.players.map((player, index) => `<button class="player-row ${index === state.selectedPlayer ? 'selected' : ''}" data-player="${index}"><span class="player-rank">#${index + 1}</span><span class="player-name">${playerFlag(player.user)}<b>${escapeHtml(player.user)}</b></span><span class="player-total">${formatPoints(player.total)}<small> pts</small></span></button>`).join('') : '<div class="empty-state">No SRDL records found.</div>';
   $('#player-list').querySelectorAll('.player-row').forEach((button) => button.addEventListener('click', () => {
@@ -348,9 +371,9 @@ function renderPlayers() {
   const extendedCount = completions.filter((achievement) => achievement.rank > 75 && achievement.rank <= 300).length;
   const beyondCount = completions.filter((achievement) => achievement.rank > 300).length;
   const progress = Math.min(100, player.total / 50000 * 100);
-  const achievementRow = (achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player">✓</span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`;
+  const achievementRow = (achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player">✔</span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`;
   const achievementGroup = (id, title, items) => items.length ? `<div class="achievement-section-heading" id="achievement-${id}">${title} (${items.length})</div>${items.map(achievementRow).join('')}` : '';
-  $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${playerFlag(player.user)}${escapeHtml(player.user)}</h3><div class="profile-counts"><button type="button" data-achievement-target="main" ${mainCount ? '' : 'disabled'}><b>${mainCount}</b> Main Lists</button><button type="button" data-achievement-target="extended" ${extendedCount ? '' : 'disabled'}><b>${extendedCount}</b> Extended Lists</button><button type="button" data-achievement-target="beyond" ${beyondCount ? '' : 'disabled'}><b>${beyondCount}</b> Beyond Lists</button></div></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>points</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% OF LIST COMPLETED</span><span>50,000 MAX</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${achievementGroup('main','Main List',mainClears)}${achievementGroup('extended','Extended List',extendedClears)}${achievementGroup('beyond','Beyond List',beyondClears)}${achievementGroup('progress','Progress Records',progressRecords)}</div>`;
+  $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}${playerFlag(player.user)}</h3><div class="profile-counts"><button type="button" data-achievement-target="main" ${mainCount ? '' : 'disabled'}><b>${mainCount}</b> Main Lists</button><button type="button" data-achievement-target="extended" ${extendedCount ? '' : 'disabled'}><b>${extendedCount}</b> Extended Lists</button><button type="button" data-achievement-target="beyond" ${beyondCount ? '' : 'disabled'}><b>${beyondCount}</b> Beyond Lists</button></div></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>pts</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% OF LIST COMPLETED</span><span>50,000 MAX</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${achievementGroup('main','Main List',mainClears)}${achievementGroup('extended','Extended List',extendedClears)}${achievementGroup('beyond','Beyond List',beyondClears)}${achievementGroup('progress','Progress Records',progressRecords)}</div>`;
   $('#player-profile').querySelectorAll('[data-achievement-target]').forEach((button) => button.addEventListener('click', () => document.querySelector(`#achievement-${button.dataset.achievementTarget}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
 }
 
@@ -380,6 +403,12 @@ $('#sort-select').addEventListener('change', (event) => { state.sortMode = event
 $('#theme-toggle').addEventListener('click', () => document.body.classList.toggle('light'));
 $('#modal-close').addEventListener('click', closeLevel);
 $('#modal-scrim').addEventListener('click', closeLevel);
+$('#copy-id-button').addEventListener('click', async () => {
+  const label = $('#copy-id-label');
+  const original = 'Click to copy';
+  label.textContent = await copyTextToClipboard($('#detail-id').textContent) ? 'Copied!' : 'Copy failed';
+  window.setTimeout(() => { label.textContent = original; }, 1500);
+});
 $('#detail-records').addEventListener('click', (event) => {
   const button = event.target.closest('.record-profile-link');
   if (!button) return;
