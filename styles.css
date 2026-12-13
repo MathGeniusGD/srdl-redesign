@@ -253,19 +253,35 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 
 /* CoreBoard now displays additive point totals and top-10 point shares. */
 .cb-score small{font:400 12px 'DM Sans',sans-serif;color:var(--muted)}
-.core-profile-columns,.core-profile-row{grid-template-columns:minmax(0,1fr) 145px 120px}
+.cb-points{font:700 15px 'Space Grotesk';color:var(--tan);white-space:nowrap}
+.cb-points small{font:400 11px 'DM Sans';color:var(--muted)}
+.core-profile-columns,.core-profile-row{grid-template-columns:125px minmax(170px,1fr) 135px}
 .core-profile-level i{margin-right:5px}
 .core-profile-influence{color:var(--tan)}
 .core-profile-share{text-align:right;font:700 15px 'Space Grotesk';color:var(--text)}
 .core-profile-share small{display:block;color:var(--muted);font:400 11px 'DM Sans';margin-top:3px}
 .core-profile-footnote{margin:12px 2px 0;color:var(--muted);font-size:12px}
-.coreboard-table-head,.coreboard-row{grid-template-columns:70px minmax(130px,.65fr) 125px minmax(380px,2.6fr)}
-@media(max-width:1050px){.coreboard-table-head,.coreboard-row{grid-template-columns:52px minmax(105px,.6fr) 112px minmax(300px,2fr)}}
+.coreboard-table-head,.coreboard-row{grid-template-columns:70px minmax(130px,.65fr) 105px 115px minmax(380px,2.6fr)}
+@media(max-width:1050px){.coreboard-table-head,.coreboard-row{grid-template-columns:52px minmax(105px,.6fr) 95px 100px minmax(300px,2fr)}}
 @media(max-width:700px){
-  .coreboard-table-head,.coreboard-row{grid-template-columns:55px 140px 105px 1fr}
-  .core-profile-columns,.core-profile-row{grid-template-columns:minmax(0,1fr) 92px 68px;gap:7px}
+  .coreboard-table-head,.coreboard-row{grid-template-columns:55px 140px 90px 100px 1fr;min-width:950px}
+  .core-profile-columns,.core-profile-row{grid-template-columns:68px minmax(0,1fr) 85px;gap:7px}
   .core-profile-level b{font-size:12px}
   .core-profile-level small{font-size:9px}
   .core-profile-influence,.core-profile-share{font-size:11px}
   .core-profile-influence small,.core-profile-share small{font-size:9px}
+}
+
+/* Keep all five CoreBoard columns on the same row after adding Core Points. */
+.coreboard-table-head,.coreboard-row{grid-template-columns:70px minmax(150px,.7fr) 110px 120px minmax(0,2.5fr)}
+.cb-records{min-width:0;align-content:start}
+@media(max-width:1050px){
+  .coreboard-table-head,.coreboard-row{grid-template-columns:55px 160px 100px 115px minmax(430px,1fr);min-width:900px}
+}
+
+/* Keep the achievement column directly after fractional placement. */
+.core-profile-columns,.core-profile-row{grid-template-columns:110px minmax(0,1fr) 130px}
+.core-profile-placement,.core-profile-level,.core-profile-influence{min-width:0}
+@media(max-width:700px){
+  .core-profile-row{grid-template-columns:68px minmax(0,1fr) 85px}
 }
