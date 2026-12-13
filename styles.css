@@ -68,3 +68,25 @@ body.light .detail-placement-badge.tier-mythic{color:#b22141;background:#c4314f1
   .detail-meta b{font-size:16px}
 }
 .level-list .rank-pill{width:100%}
+
+/* Latest list, profile, and CoreBoard polish */
+.detail-meta b{font-size:20px}
+.level-name{font-size:19px}
+.level-points{font-size:16px}
+.record-count{font-size:14px}
+.level-points small,.record-count small{font-size:12px}
+.level-list .level-row.tier-apex .rank-pill{border:2px solid transparent;background:linear-gradient(120deg,#54d7ff33,#a66cff33,#ff5f8633,#f2c85f33,#58df9333) padding-box,linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93) border-box;color:#f2f5f8;box-shadow:inset 0 0 13px #1b2f4933,0 0 10px #9b7eff26}
+.detail-placement-badge.tier-apex{border:2px solid transparent;background:linear-gradient(120deg,#54d7ff33,#a66cff33,#ff5f8633,#f2c85f33,#58df9333) padding-box,linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93) border-box;color:#f2f5f8;box-shadow:inset 0 0 13px #1b2f4933,0 0 10px #9b7eff26}
+.player-name{display:flex;align-items:center;gap:8px;min-width:0}
+.player-flag{display:inline-block;width:24px;height:18px;flex:none;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px #ffffff25}
+.profile-identity h3 .player-flag{margin-right:9px;vertical-align:middle}
+.cb-player .player-flag{margin-right:8px;vertical-align:middle}
+.cb-rank{font-size:20px!important;font-weight:700}
+.cb-player{font-size:19px!important}
+.cb-score{font-size:21px!important}
+.cb-record-rank{color:var(--tier-color,var(--blue));font-weight:800}
+.cb-record-rank.tier-apex{background:linear-gradient(100deg,#54d7ff,#b487ff,#ff7f9a,#f2c85f,#58df93);color:transparent;background-clip:text;-webkit-background-clip:text}
+.cb-record-rank.tier-mythic{--tier-color:#ff718d}.cb-record-rank.tier-legendary{--tier-color:#f0c757}.cb-record-rank.tier-epic{--tier-color:#d08aff}.cb-record-rank.tier-rare{--tier-color:#75adff}.cb-record-rank.tier-uncommon{--tier-color:#68d98f}.cb-record-rank.tier-common{--tier-color:#c2cbd4}
+body.light .cb-record-rank.tier-mythic{--tier-color:#c4314f}body.light .cb-record-rank.tier-legendary{--tier-color:#916800}body.light .cb-record-rank.tier-epic{--tier-color:#8540b0}body.light .cb-record-rank.tier-rare{--tier-color:#2868c5}body.light .cb-record-rank.tier-uncommon{--tier-color:#25864b}body.light .cb-record-rank.tier-common{--tier-color:#64717e}body.light .cb-record-rank.tier-apex{background-image:linear-gradient(100deg,#147faa,#7542be,#c12e5b,#986000,#25864b)}
+@media(max-width:700px){.level-name{font-size:15px}.level-points{font-size:14px}.record-count{font-size:13px}.level-points small,.record-count small{font-size:10px}.cb-rank{font-size:17px!important}.cb-player{font-size:16px!important}.cb-score{font-size:18px!important}}
+.detail-record>.record-profile-link{display:inline-flex;align-items:center;gap:8px}
