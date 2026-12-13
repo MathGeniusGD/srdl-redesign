@@ -85,11 +85,11 @@ function victorCount(level) {
 
 function rankTier(rank) {
   if (rank === 1) return 'apex';
-  if (rank <= 10) return 'mythic';
-  if (rank <= 25) return 'legendary';
-  if (rank <= 75) return 'epic';
-  if (rank <= 150) return 'rare';
-  if (rank <= 300) return 'uncommon';
+  if (rank <= 20) return 'mythic';
+  if (rank <= 50) return 'legendary';
+  if (rank <= 100) return 'epic';
+  if (rank <= 200) return 'rare';
+  if (rank <= 350) return 'uncommon';
   return 'common';
 }
 

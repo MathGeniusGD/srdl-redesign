@@ -201,13 +201,16 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 .core-profile-score small{letter-spacing:0}
 .core-profile-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:23px 0 16px}
 .core-profile-summary>div{padding:13px;background:#081625a3;border:1px solid #b9d5ed12;border-radius:9px}
+body.light .core-profile-summary>div{background:var(--panel-2);border-color:var(--line);box-shadow:0 2px 8px #17243c08}
 .core-profile-summary span,.core-profile-summary b{display:block}
 .core-profile-summary span{color:var(--muted);font-size:10px;letter-spacing:.1em}
 .core-profile-summary b{font-size:18px;margin-top:5px}
 .core-profile-explainer{padding:12px 14px;border:1px solid #8fb9d122;border-radius:9px;background:#ffffff04;color:var(--muted);font-size:12px;line-height:1.55;margin-bottom:14px}
+body.light .core-profile-explainer{background:var(--panel);border-color:var(--line);color:var(--muted)}
 .core-profile-columns,.core-profile-row{display:grid;grid-template-columns:125px minmax(170px,1fr) 120px 120px;gap:12px;align-items:center}
 .core-profile-columns{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted-2);font-size:10px;font-weight:700;letter-spacing:.1em}
 .core-profile-row{padding:13px 12px;border-bottom:1px solid #b9d5ed0e;min-height:65px}
+body.light .core-profile-row{border-bottom-color:var(--line)}
 .core-profile-placement{font:700 16px 'Space Grotesk';color:var(--blue)}
 .core-profile-level b{display:block;font-size:15px;overflow-wrap:anywhere}
 .core-profile-level i{font-style:normal}
@@ -295,7 +298,20 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 body.light .hero-video,body.light .hero::before{display:none}
 .brand-mark{display:block;object-fit:contain;flex:none;background:none;box-shadow:none;border-radius:0;font-size:0}
-.hero-copy h1{font-family:'DM Sans',sans-serif;font-weight:800}
-.brand-title{font-family:'DM Sans',sans-serif;font-weight:700}
+.hero-copy h1{font-family:'DM Sans',sans-serif;font-weight:900}
+.brand-title{font-family:'DM Sans',sans-serif;font-weight:800}
 .player-profile .profile-rank-badge{transform:translateY(2px)}
 .copy-id-button span{font-size:inherit;font-weight:inherit;letter-spacing:0;color:inherit}
+.table-head{letter-spacing:.12em}
+.achievement-heading{letter-spacing:.09em}
+.player-table-heading{letter-spacing:.11em}
+.achievement-section-heading{letter-spacing:.06em}
+.coreboard-table-head{letter-spacing:.10em}
+.core-profile-columns{letter-spacing:.08em}
+.hero-actions .text-button{color:var(--text)}
+.detail-points b{margin-right:3px}
+.core-profile-columns span:last-child{text-align:right}
+body.light .byline b{color:var(--text)}
+body.light .verifier-record .record-badge{color:#176b45;background:#e3f5ec;border-color:#a7d7bd}
+body.light .clear-record .record-badge{color:#70520a;background:#f7f0dd;border-color:#e5d8a8}
+body.light .progress-record .record-badge{color:#285fac;background:#e8f0ff;border-color:#bdcef0}
