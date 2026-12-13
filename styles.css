@@ -303,7 +303,7 @@ body.light .hero-video,body.light .hero::before{display:none}
 .player-profile .profile-rank-badge{transform:translateY(2px)}
 .copy-id-button span{font-size:inherit;font-weight:inherit;letter-spacing:0;color:inherit}
 .table-head{letter-spacing:.12em}
-.achievement-heading{letter-spacing:.09em}
+.achievement-heading{letter-spacing:.08em}
 .player-table-heading{letter-spacing:.11em}
 .achievement-section-heading{letter-spacing:.06em}
 .coreboard-table-head{letter-spacing:.10em}
