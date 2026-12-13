@@ -16,7 +16,7 @@ A responsive front-end for the Server Reunion Demonlist. The page reads the curr
 - Two-decimal formatting for displayed SRDL point totals and per-level rewards.
 - Chronological source order for the level's records, with verifier/clear/progress badges and the original record-video arrow links.
 - Stats Viewer groups completions before a separate progress section and summarizes Main, Extended, Beyond, and progress counts.
-- SRDL-only CoreBoard adaptation. It maps clears to their list placement, maps qualifying progress with the CoreBoard formula, and averages each player's ten strongest distinct levels with a generalized mean of power −1/3. Classic CoreBoard's #300 placement limit is retained; open Top 10 slots count as #300.
+- CoreBoard points ranking built from each player's ten highest eligible distinct level awards. It ignores each level's qualify percentage: records below 90% earn no CoreBoard points, records from 90% to 99% earn the same percentage of the level's base points, and a clear earns full points. Higher top-10 totals rank higher.
 - Local browser cache for 20 minutes to avoid reloading every level file on every visit.
 
 ## Run locally
@@ -29,4 +29,4 @@ The existing Cloudflare Worker deployment can continue using `npx wrangler deplo
 
 ## Data and scoring notes
 
-This is a presentation layer. The source SRDL JSON is authoritative. Player ranking totals use the existing SRDL level-value formula and achievement decay: full value for the first 20 achievements, then a smooth retention multiplier of `0.71068712` per 20 additional positions. The CoreBoard adaptation uses only SRDL players and levels, with the original CoreBoard fractional-progress placement formula and a Top 10 generalized mean.
+This is a presentation layer. The source SRDL JSON is authoritative. Player ranking totals use the existing SRDL level-value formula and achievement decay: full value for the first 20 achievements, then a smooth retention multiplier of `0.71068712` per 20 additional positions. CoreBoard uses a separate progress award: from 90% through 99%, it awards `base level points × progress / 100`; a 100% clear awards the full base value. A player's CoreBoard total is the sum of their ten largest distinct level awards.

@@ -250,3 +250,22 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
   .core-profile-columns,.core-profile-row{grid-template-columns:68px minmax(0,1fr) 85px}
   .core-profile-impact{display:none}
 }
+
+/* CoreBoard now displays additive point totals and top-10 point shares. */
+.cb-score small{font:400 12px 'DM Sans',sans-serif;color:var(--muted)}
+.core-profile-columns,.core-profile-row{grid-template-columns:minmax(0,1fr) 145px 120px}
+.core-profile-level i{margin-right:5px}
+.core-profile-influence{color:var(--tan)}
+.core-profile-share{text-align:right;font:700 15px 'Space Grotesk';color:var(--text)}
+.core-profile-share small{display:block;color:var(--muted);font:400 11px 'DM Sans';margin-top:3px}
+.core-profile-footnote{margin:12px 2px 0;color:var(--muted);font-size:12px}
+.coreboard-table-head,.coreboard-row{grid-template-columns:70px minmax(130px,.65fr) 125px minmax(380px,2.6fr)}
+@media(max-width:1050px){.coreboard-table-head,.coreboard-row{grid-template-columns:52px minmax(105px,.6fr) 112px minmax(300px,2fr)}}
+@media(max-width:700px){
+  .coreboard-table-head,.coreboard-row{grid-template-columns:55px 140px 105px 1fr}
+  .core-profile-columns,.core-profile-row{grid-template-columns:minmax(0,1fr) 92px 68px;gap:7px}
+  .core-profile-level b{font-size:12px}
+  .core-profile-level small{font-size:9px}
+  .core-profile-influence,.core-profile-share{font-size:11px}
+  .core-profile-influence small,.core-profile-share small{font-size:9px}
+}
