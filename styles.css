@@ -293,3 +293,4 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 .hero-copy,.hero-stats{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 body.light .hero-video,body.light .hero::before{display:none}
+.brand-mark{display:block;object-fit:contain;flex:none;background:none;box-shadow:none;border-radius:0;font-size:0}
