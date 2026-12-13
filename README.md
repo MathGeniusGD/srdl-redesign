@@ -1,25 +1,24 @@
-# Server Reunion Demonlist — redesign prototype
+# Server Reunion Demonlist redesign
 
-A standalone front-end concept for a refreshed Server Reunion Demonlist. It borrows the clear list browsing and player exploration patterns of larger Geometry Dash demonlists while keeping SDL's own branding and community focus.
+A responsive front-end for the Server Reunion Demonlist. The page reads the current list and record files from the original public SRDL repository (`The-MathGenius-Demon-List/SRDL`) so the prototype can show the live level order, point curve, player records, and CoreBoard-style standings without copying or editing the original project.
 
-## Current prototype
+## Included
 
-- Responsive dark/light interface
-- Search and list section filters
-- Interactive level detail panel with sample record rows
-- Selectable player rankings and profile panel
-- CoreBoard preview with its six-record generalized-mean score and progress conversion formula
-- Roulette picker
-
-The level and player arrays in `app.js` are **prototype data**, not a replacement for the current SDL dataset or authoritative scores. The next integration step is to copy the current JSON data and scoring logic into this separate project, then verify the new interface against it.
+- Larger, higher-contrast navy and blue interface with pale tan accents.
+- Full list with search, Main / Extended / Beyond filters, and ascending or descending rank order.
+- Animated level detail dialog that closes with its corner button, the backdrop, or Escape.
+- Player leaderboard built from SRDL verifiers, completions, and progress records. Each profile lists every tracked record with SRDL placement, percent, and level points.
+- SRDL-only CoreBoard adaptation. It maps clears to their list placement, maps qualifying progress with the CoreBoard formula, and averages each player's ten strongest distinct levels with a generalized mean of power −1/3. Classic CoreBoard's #300 placement limit is retained; open Top 10 slots count as #300.
+- Local browser cache for 20 minutes to avoid reloading every level file on every visit.
 
 ## Run locally
 
-Open `index.html` in a browser. Google Fonts are loaded from Google Fonts; the rest of the prototype is local static HTML, CSS, and JavaScript.
+Open `index.html` in a browser while connected to the internet. The browser fetches JSON from the public GitHub repository at `raw.githubusercontent.com`; if the browser blocks that cross-origin request, serve this folder from a local web server or add a same-origin data mirror.
 
-## Planned integration
+## Deploy
 
-1. Bring over `data/_list.json`, per-level JSON files, `_aredl_ranks.json`, and `_editors.json` from SRDL.
-2. Connect the list view and detail panel to those files.
-3. Reuse the existing scoring modules for level points and player totals.
-4. Compare the new display against the current live leaderboard before publishing.
+The existing Cloudflare Worker deployment can continue using `npx wrangler deploy`. The Worker serves this static front end; the browser loads SRDL source data from GitHub. The website remains publicly viewable at its Worker URL even if its source repository is private.
+
+## Data and scoring notes
+
+This is a presentation layer. The source SRDL JSON is authoritative. Player ranking totals use the existing SRDL level-value formula and achievement decay: full value for the first 20 achievements, then a smooth retention multiplier of `0.71068712` per 20 additional positions. The CoreBoard adaptation uses only SRDL players and levels, with the original CoreBoard fractional-progress placement formula and a Top 10 generalized mean.
