@@ -5,6 +5,7 @@ A responsive front-end for the Server Reunion Demonlist. The page reads the curr
 ## Included
 
 - Midnight-navy and cobalt-blue interface inspired by the hero video, with pale tan accents.
+- Transparent Mathcube PNG logo loaded from the repository-root `mathcube-logo.png`.
 - Muted, looping home-hero video background from the repository-root `hero-loop.mp4`, with a dark contrast overlay and reduced-motion fallback.
 - Full list with search, Main / Extended / Beyond filters, and ascending or descending rank order.
 - Sort each list filter by rank, level name, or victor count, ascending or descending.

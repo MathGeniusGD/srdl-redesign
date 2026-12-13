@@ -179,7 +179,7 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 /* Use a clean geometric tick instead of a font check glyph. */
 .verified-icon{font-size:0!important}
 .verified-icon .clean-check,.record-badge .clean-check,.achievement-verifier-check::after{display:inline-block;width:8px;height:13px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);}
-.verified-icon .clean-check{width:8px;height:13px;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.verified-icon .clean-check{width:7.5px;height:12.5px;border-width:0 2.75px 2.75px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .achievement-verifier-check{font-size:0!important}
 .achievement-verifier-check::after{content:"";width:7px;height:11px;border-width:0 2.5px 2.5px 0;}
 .record-badge .clean-check{width:6px;height:10px;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 1px 0}
@@ -241,8 +241,9 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 .copy-id-button{font-size:12px;font-weight:600;letter-spacing:0;color:var(--tan)}
 .copy-id-button:hover{color:var(--tan);text-decoration:underline}
 .detail-meta .qualify-points{font-size:12px}
+.detail-points .points-unit{letter-spacing:calc(.1em - 1px)}
 .achievement-verifier-check::after{content:none}
-.achievement-verifier-check svg{display:block;width:75%;height:75%;overflow:visible}
+.achievement-verifier-check svg{display:block;width:70%;height:70%;overflow:visible;transform:translateX(-1px)}
 .achievement-verifier-check path{fill:none;stroke:currentColor;stroke-width:3.8;stroke-linecap:square;stroke-linejoin:miter}
 @media(max-width:700px){
   .copy-id-button{font-size:10px}
@@ -294,5 +295,7 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 body.light .hero-video,body.light .hero::before{display:none}
 .brand-mark{display:block;object-fit:contain;flex:none;background:none;box-shadow:none;border-radius:0;font-size:0}
-.hero-copy h1{font-family:'Montserrat',sans-serif;font-weight:800}
-.brand-title{font-family:'Montserrat',sans-serif;font-weight:700}
+.hero-copy h1{font-family:'DM Sans',sans-serif;font-weight:800}
+.brand-title{font-family:'DM Sans',sans-serif;font-weight:700}
+.player-profile .profile-rank-badge{transform:translateY(2px)}
+.copy-id-button span{font-size:inherit;font-weight:inherit;letter-spacing:0;color:inherit}
