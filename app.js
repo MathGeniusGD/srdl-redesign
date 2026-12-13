@@ -54,8 +54,8 @@ function levelScore(basePoints, percent, qualify) {
   return Math.max(round3(basePoints * (0.1 + progressRatio * 0.4)), 0);
 }
 
-function corePlacement(rank, percent, qualify) {
-  const h = Math.min(Math.max(1, rank), LIST_LIMIT);
+function corePlacement(rank, percent, qualify, maxRank = state.levels.length || LIST_LIMIT) {
+  const h = Math.min(Math.max(1, rank), Math.max(1, maxRank));
   if (percent >= 100) return h;
   if (percent < qualify || qualify >= 100 || percent <= 0) return null;
   const a = 2;
@@ -225,18 +225,19 @@ function rankPlayers(achievementMap) {
 }
 
 function buildCorePlayers(achievementMap, levelCount) {
+  const fallbackRank = Math.max(1, levelCount || LIST_LIMIT);
   const byPlayer = [...achievementMap.values()].map((player) => {
     const strongestByLevel = new Map();
     player.achievements.forEach((achievement) => {
       if (achievement.percent < achievement.qualify) return;
-      const placement = corePlacement(achievement.rank, achievement.percent, achievement.qualify);
+      const placement = corePlacement(achievement.rank, achievement.percent, achievement.qualify, fallbackRank);
       if (placement === null || !Number.isFinite(placement)) return;
       const current = strongestByLevel.get(achievement.path);
       if (!current || placement < current.placement) strongestByLevel.set(achievement.path, { ...achievement, placement });
     });
     const top = [...strongestByLevel.values()].sort((a, b) => a.placement - b.placement).slice(0, 10);
-    const coreSlots = [...top.map((record) => record.placement), ...Array(Math.max(0, 10 - top.length)).fill(Math.min(levelCount || LIST_LIMIT, LIST_LIMIT))];
-    return { user: player.user, top, score: generalizedMeanMinusThird(coreSlots), achievementCount: strongestByLevel.size };
+    const coreSlots = [...top.map((record) => record.placement), ...Array(Math.max(0, 10 - top.length)).fill(fallbackRank)];
+    return { user: player.user, top, score: generalizedMeanMinusThird(coreSlots), achievementCount: strongestByLevel.size, fallbackRank };
   });
   return byPlayer.filter((player) => player.achievementCount > 0).sort((a, b) => a.score - b.score || a.user.localeCompare(b.user));
 }
@@ -371,33 +372,31 @@ function renderPlayers() {
   const extendedCount = completions.filter((achievement) => achievement.rank > 75 && achievement.rank <= 300).length;
   const beyondCount = completions.filter((achievement) => achievement.rank > 300).length;
   const progress = Math.min(100, player.total / 50000 * 100);
-  const achievementRow = (achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player"></span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`;
+  const achievementRow = (achievement) => `<div class="achievement-row"><span class="achievement-rank">#${achievement.rank}</span><span class="achievement-level">${escapeHtml(achievement.level)}${achievement.type === 'verified' ? '<span class="achievement-verifier-check" title="Verified by this player" aria-label="Verified by this player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5 9.25 18 20.5 6"/></svg></span>' : ''}</span><span class="achievement-percent ${achievement.percent === 100 ? 'complete' : ''}">${achievement.percent}%</span><span class="achievement-points">${formatPoints(achievement.points)}<small>pts</small></span></div>`;
   const achievementGroup = (id, title, items) => items.length ? `<div class="achievement-section-heading" id="achievement-${id}">${title} (${items.length})</div>${items.map(achievementRow).join('')}` : '';
   $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}${playerFlag(player.user)}</h3><div class="profile-counts"><button type="button" data-achievement-target="main" ${mainCount ? '' : 'disabled'}><b>${mainCount}</b> Main Lists</button><button type="button" data-achievement-target="extended" ${extendedCount ? '' : 'disabled'}><b>${extendedCount}</b> Extended Lists</button><button type="button" data-achievement-target="beyond" ${beyondCount ? '' : 'disabled'}><b>${beyondCount}</b> Beyond Lists</button></div></div></div><div class="profile-total"><span>LEADERBOARD SCORE</span><b>${formatPoints(player.total)}</b><small>pts</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% OF LIST COMPLETED</span><span>50,000 MAX</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 leaderboard points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span></div><div class="achievement-list">${achievementGroup('main','Main List',mainClears)}${achievementGroup('extended','Extended List',extendedClears)}${achievementGroup('beyond','Beyond List',beyondClears)}${achievementGroup('progress','Progress Records',progressRecords)}</div>`;
   $('#player-profile').querySelectorAll('[data-achievement-target]').forEach((button) => button.addEventListener('click', () => document.querySelector(`#achievement-${button.dataset.achievementTarget}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
 }
 
 function renderCoreBoard() {
-  $('#coreboard-list').innerHTML = state.corePlayers.length ? state.corePlayers.map((player, index) => `<button class="coreboard-row" type="button" data-core-player="${index}" aria-label="Open CoreBoard profile for ${escapeHtml(player.user)}"><span class="cb-rank">#${index + 1}</span><b class="cb-player">${playerFlag(player.user)}${escapeHtml(player.user)}</b><strong class="cb-score">${player.score.toFixed(2)}</strong><span class="cb-records">${player.top.map((record) => `<span class="cb-record" title="SRDL #${record.rank} · ${record.percent}%"><b class="cb-record-rank tier-${rankTier(record.rank)}">#${record.rank}</b> ${escapeHtml(record.level)}${record.percent < 100 ? ` <em>${record.percent}%</em>` : ''}</span>`).join('')}${player.top.length < 10 ? `<span class="cb-missing">${10 - player.top.length} open top-10 slot${player.top.length === 9 ? '' : 's'} counted at #${Math.min(state.levels.length, LIST_LIMIT)}</span>` : ''}</span></button>`).join('') : '<div class="empty-state">No qualifying SRDL achievements are available yet.</div>';
+  $('#coreboard-list').innerHTML = state.corePlayers.length ? state.corePlayers.map((player, index) => `<button class="coreboard-row" type="button" data-core-player="${index}" aria-label="Open CoreBoard profile for ${escapeHtml(player.user)}"><span class="cb-rank">#${index + 1}</span><b class="cb-player">${playerFlag(player.user)}${escapeHtml(player.user)}</b><strong class="cb-score">${player.score.toFixed(4)}</strong><span class="cb-records">${player.top.map((record) => `<span class="cb-record" title="SRDL #${record.rank} · ${record.percent}%"><b class="cb-record-rank tier-${rankTier(record.rank)}">#${record.rank}</b> ${escapeHtml(record.level)}${record.percent < 100 ? ` <em>${record.percent}%</em>` : ''}</span>`).join('')}${player.top.length < 10 ? `<span class="cb-missing">${10 - player.top.length} open top-10 slot${player.top.length === 9 ? '' : 's'} counted at #${player.fallbackRank}</span>` : ''}</span></button>`).join('') : '<div class="empty-state">No qualifying SRDL achievements are available yet.</div>';
 }
 
 function openCoreProfile(index) {
   const player = state.corePlayers[index];
   if (!player) return;
   const rank = index + 1;
-  const baseline = Math.min(state.levels.length || LIST_LIMIT, LIST_LIMIT);
+  const baseline = player.fallbackRank || Math.max(1, state.levels.length || LIST_LIMIT);
   const slots = [...player.top.map((record) => record.placement), ...Array(Math.max(0, 10 - player.top.length)).fill(baseline)];
   const inverseRootSum = slots.reduce((sum, placement) => sum + Math.pow(placement, -1 / 3), 0);
-  const rows = player.top.map((record, slotIndex) => {
-    const withoutRecord = [...slots];
-    withoutRecord[slotIndex] = baseline;
-    const scoreWithout = generalizedMeanMinusThird(withoutRecord);
-    const impact = Math.max(0, scoreWithout - player.score);
-    const influence = inverseRootSum ? Math.pow(record.placement, -1 / 3) / inverseRootSum * 100 : 0;
-    return `<div class="core-profile-row"><span class="core-profile-placement">${record.placement.toFixed(2)}</span><span class="core-profile-level"><b><i class="cb-record-rank tier-${rankTier(record.rank)}">#${record.rank}</i> ${escapeHtml(record.level)}</b><small>${record.percent}% · ${formatPoints(record.points)} SDL pts</small></span><span class="core-profile-influence">${influence.toFixed(1)}%<small>formula share</small></span><span class="core-profile-impact">−${impact.toFixed(2)}<small>score reduction</small></span></div>`;
-  }).join('');
   const openSlots = 10 - player.top.length;
-  $('#coreboard-profile-content').innerHTML = `<div class="core-profile-heading"><div><span class="profile-rank-badge">#${rank}</span><div><h2 id="coreboard-profile-title">${playerFlag(player.user)}${escapeHtml(player.user)}</h2><p>CoreBoard score breakdown</p></div></div><div class="core-profile-score"><span>CORE SCORE</span><b>${player.score.toFixed(2)}</b><small>lower is stronger</small></div></div><div class="core-profile-summary"><div><span>RANK</span><b>#${rank}</b></div><div><span>ACHIEVEMENTS COUNTED</span><b>${player.top.length} / 10</b></div><div><span>OPEN SLOTS</span><b>${openSlots}</b></div><div><span>EMPTY SLOT PLACEMENT</span><b>#${baseline}</b></div></div><div class="core-profile-explainer">Each listed achievement contributes to the inverse cube root mean used for this score. “Formula share” is its share of that mean; “score reduction” compares the current score with the same slot filled by an empty #${baseline} slot. These nonlinear reductions do not add directly to the total.</div><div class="core-profile-columns"><span>FRACTIONAL PLACEMENT</span><span>ACHIEVEMENT</span><span>FORMULA SHARE</span><span>SCORE REDUCTION</span></div><div class="core-profile-records">${rows || '<div class="empty-state">No qualifying achievements.</div>'}</div>`;
+  const rows = player.top.map((record) => {
+    const influence = inverseRootSum ? Math.pow(record.placement, -1 / 3) / inverseRootSum * 100 : 0;
+    return `<div class="core-profile-row"><span class="core-profile-placement">${record.placement.toFixed(2)}</span><span class="core-profile-level"><b><i class="cb-record-rank tier-${rankTier(record.rank)}">#${record.rank}</i> ${escapeHtml(record.level)}</b><small>${record.percent}% · ${formatPoints(record.points)} pts</small></span><span class="core-profile-influence">${influence.toFixed(1)}%<small>core score share</small></span></div>`;
+  });
+  const emptySlotShare = inverseRootSum ? Math.pow(baseline, -1 / 3) / inverseRootSum * 100 : 0;
+  for (let slot = 0; slot < openSlots; slot++) rows.push(`<div class="core-profile-row empty-core-slot"><span class="core-profile-placement">${baseline.toFixed(2)}</span><span class="core-profile-level"><b>Open slot</b><small>Bottom of current list · no record</small></span><span class="core-profile-influence">${emptySlotShare.toFixed(1)}%<small>core score share</small></span></div>`);
+  $('#coreboard-profile-content').innerHTML = `<div class="core-profile-heading"><div><span class="profile-rank-badge">#${rank}</span><div><h2 id="coreboard-profile-title">${playerFlag(player.user)}${escapeHtml(player.user)}</h2><p>CoreBoard score breakdown</p></div></div><div class="core-profile-score"><span>CORE SCORE</span><b>${player.score.toFixed(4)}</b><small>lower is stronger</small></div></div><div class="core-profile-summary"><div><span>RANK</span><b>#${rank}</b></div><div><span>ACHIEVEMENTS COUNTED</span><b>${player.top.length} / 10</b></div><div><span>OPEN SLOTS</span><b>${openSlots}</b></div><div><span>EMPTY SLOT PLACEMENT</span><b>#${baseline}</b></div></div><div class="core-profile-explainer">Core Score combines 10 placements using an inverse cube root mean. “Core Score Share” shows each achievement’s share of the formula average; the shares across all 10 slots total 100%. A lower fractional placement earns a larger share. Open slots use the bottom rank of the current list.</div><div class="core-profile-columns"><span>FRACTIONAL PLACEMENT</span><span>ACHIEVEMENT</span><span>CORE SCORE SHARE</span></div><div class="core-profile-records">${rows.join('') || '<div class="empty-state">No qualifying achievements.</div>'}</div>`;
   $('#coreboard-modal').classList.add('open');
   $('#coreboard-modal').setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');

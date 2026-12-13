@@ -232,3 +232,21 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
   .core-profile-influence,.core-profile-impact{font-size:12px}
   .core-profile-influence small,.core-profile-impact small{font-size:9px}
 }
+
+/* Final CoreBoard profile and copy-link refinements. */
+.coreboard-modal.open .modal-scrim{opacity:1}
+.core-profile-columns,.core-profile-row{grid-template-columns:125px minmax(170px,1fr) 135px}
+.core-profile-level i{display:inline-block;margin-right:5px}
+.core-profile-influence{color:var(--tan)}
+.copy-id-button{font-size:12px;font-weight:600;letter-spacing:0;color:var(--tan)}
+.copy-id-button:hover{color:var(--tan);text-decoration:underline}
+.detail-meta .qualify-points{font-size:12px}
+.achievement-verifier-check::after{content:none}
+.achievement-verifier-check svg{display:block;width:75%;height:75%;overflow:visible}
+.achievement-verifier-check path{fill:none;stroke:currentColor;stroke-width:3.8;stroke-linecap:square;stroke-linejoin:miter}
+@media(max-width:700px){
+  .copy-id-button{font-size:10px}
+  .detail-meta .qualify-points{font-size:10px}
+  .core-profile-columns,.core-profile-row{grid-template-columns:68px minmax(0,1fr) 85px}
+  .core-profile-impact{display:none}
+}
