@@ -319,8 +319,11 @@ footer .inspiration-link{opacity:.7;transition:opacity .18s ease}
 footer .inspiration-link:hover,footer .inspiration-link:focus-visible{opacity:1}
 .list-editors{margin:0 0 22px}
 .list-editors h2{margin:0 0 9px;color:var(--muted);font:700 16px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.list-editors ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px;max-width:550px;margin:0;padding:0;list-style:none}
+.list-editors ul{display:grid;grid-template-columns:max-content max-content;gap:9px 18px;max-width:100%;margin:0;padding:0;list-style:none}
 .list-editors li{display:flex;align-items:center;gap:10px;min-width:0;color:var(--text);font-size:17px;font-weight:700}
+.editor-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.editor-copy b{font-size:17px;line-height:1.15}
+.editor-copy small{color:var(--muted);font-size:10px;font-weight:700;line-height:1.15;letter-spacing:.05em;text-transform:uppercase}
 .editor-icon{width:24px;height:24px;flex:none;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .editor-icon.editor-owner{fill:var(--tan);stroke:none}
 .hero-actions{margin-top:20px}
