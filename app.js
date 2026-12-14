@@ -30,9 +30,15 @@ function safeExternalUrl(url) {
 
 function playerFlag(user) {
   const normalized = String(user || '').trim().toLocaleLowerCase();
-  if (normalized === 'matsuba') return '<img class="player-flag custom-player-flag" src="navajo-flag.webp" alt="Navajo flag" title="Navajo flag">';
-  if (normalized === 'hydra') return '<img class="player-flag custom-player-flag" src="super-straight-flag.png" alt="Super-Straight flag" title="Super-Straight flag">';
-  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : normalized === 'thegoldenbo' ? ['kp', 'North Korea'] : ['us', 'United States'];
+  if (normalized === 'matsuba') return '<img class="player-flag custom-player-flag" src="native-american-flag.webp" alt="Indigenous Peoples of North America" title="Indigenous Peoples of North America">';
+  if (normalized === 'firexy') return '<img class="player-flag custom-player-flag" src="gay-men-flag.webp" alt="Gay Men Pride" title="Gay Men Pride">';
+  if (normalized === 'hydra') return '<img class="player-flag custom-player-flag" src="super-straight-flag.png" alt="Super-Straight" title="Super-Straight">';
+  if (normalized === 'draconyx') return '<img class="player-flag custom-player-flag" src="ohio-flag.png" alt="Ohio" title="Ohio">';
+  if (normalized === 'fusion425') return '<img class="player-flag custom-player-flag" src="humilau-city-flag.png" alt="Humilau City" title="Humilau City">';
+  if (normalized === 'mathgenius') return '<img class="player-flag custom-player-flag" src="dashword-flag.jpeg" alt="Dashword" title="Dashword">';
+  if (normalized === 'blaze') return '<img class="player-flag custom-player-flag" src="brat-flag.png" alt="BRAT" title="BRAT">';
+  if (normalized === 'whitechocolate') return '<img class="player-flag custom-player-flag" src="BLM-flag.webp" alt="Black Lives Matter" title="Black Lives Matter">';
+  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : normalized === 'thegoldenbo' ? ['kp', 'North Korea'] : normalized === 'hallow' ? ['in', 'India'] : normalized === 'altaspooneus' ? ['mz', 'Mozambique'] : ['us', 'United States'];
   return `<span class="fi fi-${country[0]} player-flag" role="img" aria-label="${country[1]} flag" title="${country[1]}"></span>`;
 }
 
