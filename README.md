@@ -36,7 +36,7 @@ This is a presentation layer. The source SRDL JSON is authoritative. Player rank
 
 ### Add off-list CoreBoard records
 
-Edit `coreboard-extra-records.json` and add records to its `records` array. Each entry needs a player name, level name, percent, and `srdlEquivalentRank`: the rank the level would have if it were placed on the SRDL list. The rank can be a decimal. Use a consistent difficulty reference and compare against levels already on the SRDL list when assigning it. The site maps that equivalent rank to an interpolated SRDL point value. `source`, `proof`, and `id` are optional; `id` lets you distinguish two off-list levels with the same name.
+Edit `coreboard-extra-records.json` and add records to its `records` array. Each entry needs a player name, level name, and `srdlEquivalentRank`: the rank the level would have if it were placed on the SRDL list. The rank can be a decimal. Use either `percent` for a run from 0% to that point, or `startPercent` and `endPercent` for a continuous run between those points. A range is scored by its length (`endPercent - startPercent`), so 35–100% counts as 65% progress and is displayed as `35–100%`; only 0–100% counts as a full clear. Use a consistent difficulty reference and compare against levels already on the SRDL list when assigning equivalent ranks. The site maps that rank to an interpolated SRDL point value. `source`, `proof`, and `id` are optional; `id` lets you distinguish two off-list levels with the same name.
 
 Example entry:
 
@@ -44,7 +44,8 @@ Example entry:
 {
   "user": "PlayerName",
   "level": "Off-list level",
-  "percent": 80,
+  "startPercent": 35,
+  "endPercent": 100,
   "srdlEquivalentRank": 20,
   "source": "Global Demonlist",
   "proof": "https://example.com/record-proof",
