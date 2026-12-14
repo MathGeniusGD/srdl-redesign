@@ -236,6 +236,11 @@ body.light .core-profile-row{border-bottom-color:var(--line)}
   .core-profile-influence small,.core-profile-impact small{font-size:9px}
 }
 
+/* Version label beside the header wordmark. */
+.brand-wordmark{display:flex;align-items:center;gap:8px}
+.brand-version{margin-top:10px;color:var(--muted);font-size:12px;font-weight:600;line-height:1;letter-spacing:.04em;white-space:nowrap}
+@media(max-width:700px){.brand-wordmark{gap:6px}.brand-version{margin-top:8px;font-size:10px}}
+
 /* Final CoreBoard profile and copy-link refinements. */
 .coreboard-modal.open .modal-scrim{opacity:1}
 .core-profile-columns,.core-profile-row{grid-template-columns:125px minmax(170px,1fr) 135px}
