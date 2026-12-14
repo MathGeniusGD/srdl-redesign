@@ -38,7 +38,8 @@ function playerFlag(user) {
   if (normalized === 'firexy') return '<img class="player-flag custom-player-flag" src="gay-men-flag.webp" alt="Gay Men Pride" title="Gay Men Pride">';
   if (normalized === 'whitechocolate') return '<img class="player-flag custom-player-flag" src="BLM-flag.webp" alt="Black Lives Matter" title="Black Lives Matter">';
   if (normalized === 'matsuba') return '<img class="player-flag custom-player-flag" src="native-american-flag.webp" alt="Indigenous Peoples of North America" title="Indigenous Peoples of North America">';
-  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : normalized === 'thegoldenbo' ? ['kp', 'North Korea'] : normalized === 'hallow' ? ['in', 'India'] : normalized === 'proudgiraffe' ? ['mx', 'Mexico'] : normalized === 'milkisgood' ? ['cn', 'China'] : ['us', 'United States'];
+  if (normalized === 'mathgenius') return '<img class="player-flag custom-player-flag" src="dashword-flag.jpeg" alt="Dashword" title="Dashword">';
+  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : normalized === 'thegoldenbo' ? ['kp', 'North Korea'] : normalized === 'hallow' ? ['in', 'India'] : normalized === 'proudgiraffe' ? ['mx', 'Mexico'] : normalized === 'milkisgood' ? ['cn', 'China'] :  normalized === 'altaspooneus' ? ['mz', 'Mozambique'] : ['us', 'United States'];
   return `<span class="fi fi-${country[0]} player-flag" role="img" aria-label="${country[1]} flag" title="${country[1]}"></span>`;
 }
 
