@@ -238,7 +238,8 @@ body.light .core-profile-row{border-bottom-color:var(--line)}
 
 /* Version label beside the header wordmark. */
 .brand-wordmark{display:flex;align-items:center;gap:8px}
-.brand-version{margin-top:10px;color:var(--muted);font-size:12px;font-weight:600;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.brand-title,.brand-version{letter-spacing:0}
+.brand-version{margin-top:10px;color:var(--muted);font-size:12px;font-weight:600;line-height:1;white-space:nowrap}
 @media(max-width:700px){.brand-wordmark{gap:6px}.brand-version{margin-top:8px;font-size:10px}}
 
 /* Final CoreBoard profile and copy-link refinements. */
