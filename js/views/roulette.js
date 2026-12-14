@@ -6,26 +6,38 @@ import { safeExternalUrl } from '../urls.js';
 
 const STORAGE_KEY = 'srdl-roulette-run-v2';
 const DEFAULT_SCOPE = { main: true, extended: true, legacy: false };
+let archivedRuns = [];
 let run = loadRun();
 
+function newRunId() {
+  return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+}
+
 function freshRun(scope = DEFAULT_SCOPE) {
-  return { status: 'ready', targetPercent: 1, currentPath: null, usedPaths: [], history: [], scope: { ...scope }, notice: '' };
+  return { id: newRunId(), startedAt: Date.now(), endedAt: null, status: 'ready', targetPercent: 1, currentPath: null, pendingProgress: null, usedPaths: [], history: [], scope: { ...scope }, notice: '' };
 }
 
 function loadRun() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (!saved || saved.version !== 1 || !['ready', 'active', 'complete', 'gave-up', 'exhausted'].includes(saved.status)) return freshRun();
+    if (!saved || ![1, 2].includes(saved.version) || !['ready', 'active', 'complete', 'gave-up', 'exhausted'].includes(saved.status)) return freshRun();
+    archivedRuns = Array.isArray(saved.runs) ? saved.runs.filter((entry) => entry && typeof entry.id === 'string' && Array.isArray(entry.history)) : [];
     const scope = saved.scope && typeof saved.scope === 'object' ? saved.scope : DEFAULT_SCOPE;
-    return {
+    const restoredRun = {
       ...freshRun(scope),
+      id: typeof saved.id === 'string' ? saved.id : newRunId(),
+      startedAt: Number(saved.startedAt) || Date.now(),
+      endedAt: Number(saved.endedAt) || null,
       status: saved.status,
       targetPercent: Math.max(1, Math.min(100, Math.floor(Number(saved.targetPercent) || 1))),
       currentPath: typeof saved.currentPath === 'string' ? saved.currentPath : null,
+      pendingProgress: saved.pendingProgress == null ? null : String(saved.pendingProgress),
       usedPaths: Array.isArray(saved.usedPaths) ? saved.usedPaths.filter((path) => typeof path === 'string') : [],
       history: Array.isArray(saved.history) ? saved.history.filter((entry) => entry && typeof entry.name === 'string') : [],
       notice: typeof saved.notice === 'string' ? saved.notice : '',
     };
+    if (saved.version === 1 && !['ready', 'active'].includes(restoredRun.status) && restoredRun.history.length) archivedRuns.unshift(JSON.parse(JSON.stringify(restoredRun)));
+    return restoredRun;
   } catch (error) {
     console.warn('Could not read the saved roulette run.', error);
     return freshRun();
@@ -34,7 +46,7 @@ function loadRun() {
 
 function saveRun() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, ...run }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, ...run, runs: archivedRuns }));
   } catch (error) {
     console.warn('Could not save the roulette run in this browser.', error);
   }
@@ -70,13 +82,48 @@ function rankTier(rank) {
   return 'tier-common';
 }
 
+function runScore(savedRun) {
+  return runEntries(savedRun).reduce((highest, entry) => Math.max(highest, Number(entry.achieved) || 0), 0);
+}
+
+function runEntries(savedRun) {
+  const entries = [...(savedRun.history || [])];
+  if (savedRun.status === 'active' && savedRun.currentPath && savedRun.pendingProgress !== null) {
+    const achieved = Number(savedRun.pendingProgress);
+    const level = state.levels.find((item) => String(item.path) === savedRun.currentPath);
+    if (level && Number.isInteger(achieved) && achieved >= 1 && achieved <= 100) {
+      entries.push({ path: savedRun.currentPath, id: level.id, rank: level.rank, name: level.name, author: level.author, verification: level.verification, target: savedRun.targetPercent, achieved, cleared: false, inProgress: true });
+    }
+  }
+  return entries;
+}
+
+function archiveCurrentRun() {
+  run.endedAt = Date.now();
+  if (!run.savedToHistory) {
+    archivedRuns.unshift(JSON.parse(JSON.stringify(run)));
+    run.savedToHistory = true;
+  }
+  saveRun();
+}
+
+function findRun(id) {
+  return archivedRuns.find((entry) => entry.id === id) || (run.id === id && run.status === 'active' ? run : null);
+}
+
+function savedRuns() {
+  const entries = [...archivedRuns];
+  if (run.status === 'active' && !entries.some((entry) => entry.id === run.id)) entries.unshift(run);
+  return entries;
+}
+
 function selectNextLevel() {
   const candidates = availableLevels();
   if (!candidates.length) {
     run.status = 'exhausted';
     run.currentPath = null;
     run.notice = 'There are no unused levels left in the selected lists.';
-    saveRun();
+    archiveCurrentRun();
     renderRoulette();
     return;
   }
@@ -119,13 +166,14 @@ function recordProgress() {
   }
 
   const completedTarget = run.targetPercent;
-  run.history.push({ path: run.currentPath, id: level.id, rank: level.rank, name: level.name, target: completedTarget, achieved: achieved });
+  run.history.push({ path: run.currentPath, id: level.id, rank: level.rank, name: level.name, author: level.author, verification: level.verification, target: completedTarget, achieved: achieved, cleared: true });
+  run.pendingProgress = null;
   if (achieved >= 100) {
     run.status = 'complete';
     run.currentPath = null;
     run.targetPercent = 100;
     run.notice = 'You reached 100% and completed the roulette run.';
-    saveRun();
+    archiveCurrentRun();
     renderRoulette();
     return;
   }
@@ -140,17 +188,21 @@ function recordProgress() {
 
 function giveUp() {
   if (run.status !== 'active') return;
+  const level = state.levels.find((item) => String(item.path) === run.currentPath);
+  const achieved = Number(run.pendingProgress);
+  if (level && run.pendingProgress !== null && Number.isInteger(achieved) && achieved >= 1 && achieved <= 100) {
+    run.history.push({ path: run.currentPath, id: level.id, rank: level.rank, name: level.name, author: level.author, verification: level.verification, target: run.targetPercent, achieved, cleared: achieved >= run.targetPercent });
+  }
+  run.pendingProgress = null;
   run.status = 'gave-up';
   run.currentPath = null;
-  const highest = run.history.reduce((max, entry) => Math.max(max, Number(entry.achieved) || 0), 0);
+  const highest = runScore(run);
   run.notice = 'Run ended after reaching ' + highest + '% of the roulette.';
-  saveRun();
+  archiveCurrentRun();
   renderRoulette();
 }
 
 function startAnotherRun() {
-  run = freshRun(readScope());
-  saveRun();
   beginRun();
 }
 
@@ -176,7 +228,7 @@ function renderCurrentLevel(level) {
   const verification = safeExternalUrl(level.verification);
   const image = safeId ? '<img id="roulette-level-thumb" src="https://levelthumbs.prevter.me/thumbnail/' + safeId + '" alt="" />' : '';
   $('#roulette-level-card').innerHTML =
-    '<div class="roulette-level-art"><span class="roulette-rank ' + rankTier(Number(level.rank) || 0) + '">#' + (Number(level.rank) || '—') + '</span>' + image + '</div>' +
+    '<div class="roulette-level-art">' + image + '</div>' +
     '<div class="roulette-level-copy"><span class="roulette-level-rank roulette-rank ' + rankTier(Number(level.rank) || 0) + '">#' + (Number(level.rank) || '—') + '</span>' +
     '<h3>' + escapeHtml(level.name) + '</h3><p>by ' + escapeHtml(level.author || 'Unknown creator') + '</p>' +
     '<small>Level ID: ' + escapeHtml(level.id || '—') + '</small>' +
@@ -186,9 +238,72 @@ function renderCurrentLevel(level) {
   thumb?.addEventListener('error', () => thumb.classList.add('thumbnail-error'), { once: true });
 }
 
+function renderArchiveControls() {
+  const best = savedRuns().sort((a, b) => runScore(b) - runScore(a))[0];
+  $('#roulette-high-score-value').textContent = best && runScore(best) > 0 ? runScore(best) + '%' : '—';
+  $('#roulette-run-count').textContent = String(savedRuns().length);
+}
+
+function runStatusLabel(savedRun) {
+  if (savedRun.status === 'active') return 'In progress';
+  if (savedRun.status === 'complete') return 'Completed';
+  if (savedRun.status === 'gave-up') return 'Gave up';
+  if (savedRun.status === 'exhausted') return 'Level pool exhausted';
+  return 'Ended';
+}
+
+function formatRunDate(timestamp) {
+  const date = new Date(Number(timestamp) || Date.now());
+  return date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function showRunList() {
+  const items = savedRuns().sort((a, b) => Number(b.startedAt) - Number(a.startedAt));
+  $('#roulette-archive-content').innerHTML = '<span class="roulette-kicker">SDL ROULETTE</span><h2 id="roulette-archive-title">Run History</h2><p class="roulette-archive-intro">All attempts saved in this browser.</p>' +
+    (items.length ? '<div class="roulette-archive-runs">' + items.map((entry) => '<button class="roulette-archive-run" type="button" data-run-id="' + escapeHtml(entry.id) + '"><span><b>' + escapeHtml(runStatusLabel(entry)) + '</b><small>' + escapeHtml(formatRunDate(entry.startedAt)) + ' · ' + runEntries(entry).length + ' levels</small></span><strong>' + runScore(entry) + '%</strong></button>').join('') + '</div>' : '<div class="roulette-archive-empty">No runs yet. Your attempts will appear here when you start playing.</div>');
+}
+
+function showRunDetails(id, fromHistory = false) {
+  const savedRun = findRun(id);
+  if (!savedRun) return showRunList();
+  const entries = runEntries(savedRun);
+  const poolNames = ['main', 'extended', 'legacy'].filter((key) => savedRun.scope?.[key]).map((key) => key[0].toUpperCase() + key.slice(1)).join(', ') || 'None';
+  const levelRows = entries.map((entry, index) => {
+    const rank = Number(entry.rank) || 0;
+    const safeId = /^\d+$/.test(String(entry.id ?? '')) ? String(entry.id) : '';
+    const image = safeId ? '<span class="roulette-detail-thumb"><img src="https://levelthumbs.prevter.me/thumbnail/' + safeId + '" alt="" loading="lazy" /></span>' : '<span class="roulette-detail-thumb"></span>';
+    const verification = safeExternalUrl(entry.verification);
+    const progressLabel = entry.inProgress ? 'in progress' : entry.cleared === false ? 'target missed' : 'target reached';
+    return '<article class="roulette-detail-level">' + image + '<div class="roulette-detail-level-copy"><span class="roulette-detail-step">STEP ' + (index + 1) + ' · TARGET ' + Number(entry.target) + '%</span><h3><span class="roulette-rank ' + rankTier(rank) + '">#' + (rank || '—') + '</span> · ' + escapeHtml(entry.name) + '</h3><p>by ' + escapeHtml(entry.author || 'Unknown creator') + (safeId ? ' · Level ID ' + escapeHtml(safeId) : '') + '</p>' + (verification ? '<a href="' + escapeHtml(verification) + '" target="_blank" rel="noreferrer">Watch verification ↗</a>' : '') + '</div><div class="roulette-detail-result ' + (entry.cleared === false && !entry.inProgress ? 'missed' : '') + '"><span>' + Number(entry.achieved) + '%</span><small>' + progressLabel + '</small></div></article>';
+  }).join('');
+  $('#roulette-archive-content').innerHTML = (fromHistory ? '<button class="roulette-archive-back" type="button" data-archive-back>← Run History</button>' : '<span class="roulette-kicker">PERSONAL BEST</span>') + '<span class="roulette-kicker">' + escapeHtml(runStatusLabel(savedRun).toUpperCase()) + '</span><h2 id="roulette-archive-title">Run details</h2><p class="roulette-archive-intro">' + escapeHtml(formatRunDate(savedRun.startedAt)) + ' · ' + escapeHtml(poolNames) + ' pool' + (poolNames.includes(',') ? 's' : '') + '</p><div class="roulette-detail-summary"><div><span>HIGH SCORE</span><b>' + runScore(savedRun) + '%</b></div><div><span>LEVELS ATTEMPTED</span><b>' + entries.length + '</b></div><div><span>RUN RESULT</span><b>' + escapeHtml(runStatusLabel(savedRun)) + '</b></div></div><div class="roulette-detail-levels">' + (levelRows || '<p class="roulette-archive-empty">No level progress was recorded for this run.</p>') + '</div>';
+  $('#roulette-archive-content').querySelectorAll('.roulette-detail-thumb img').forEach((image) => image.addEventListener('error', () => image.remove(), { once: true }));
+}
+
+function openArchive(view = 'history') {
+  const modal = $('#roulette-archive-modal');
+  if (view === 'best') {
+    const best = savedRuns().sort((a, b) => runScore(b) - runScore(a))[0];
+    if (best) showRunDetails(best.id);
+    else showRunList();
+  } else {
+    showRunList();
+  }
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  $('#roulette-archive-close').focus();
+}
+
+function closeArchive() {
+  const modal = $('#roulette-archive-modal');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
 export function renderRoulette() {
   const setup = $('#roulette-ready');
   if (!setup) return;
+  renderArchiveControls();
   if (!state.levels.length) {
     $('#roulette-start').disabled = true;
     $('#roulette-ready-message').textContent = 'The current SRDL list is still loading.';
@@ -216,7 +331,7 @@ export function renderRoulette() {
       run.status = 'exhausted';
       run.currentPath = null;
       run.notice = 'The current level is no longer available in the live SRDL data. Start a new run to continue.';
-      saveRun();
+      archiveCurrentRun();
       return renderRoulette();
     }
     const highest = run.history.reduce((max, entry) => Math.max(max, Number(entry.achieved) || 0), 0);
@@ -225,7 +340,7 @@ export function renderRoulette() {
     const track = $('.roulette-progress-track');
     track.setAttribute('aria-valuenow', String(highest));
     $('#roulette-progress-fill').style.width = highest + '%';
-    $('#roulette-achieved').value = String(run.targetPercent);
+    $('#roulette-achieved').value = run.pendingProgress ?? String(run.targetPercent);
     $('#roulette-achieved').min = String(run.targetPercent);
     $('#roulette-achieved').max = '100';
     $('#roulette-feedback').textContent = run.notice;
@@ -250,11 +365,29 @@ export function renderRoulette() {
 export function initRoulette() {
   $('#roulette-start').addEventListener('click', beginRun);
   $('#roulette-done').addEventListener('click', recordProgress);
+  $('#roulette-achieved').addEventListener('input', (event) => {
+    if (run.status !== 'active') return;
+    run.pendingProgress = event.target.value;
+    saveRun();
+    renderArchiveControls();
+  });
   $('#roulette-achieved').addEventListener('keydown', (event) => {
     if (event.key === 'Enter') recordProgress();
   });
   $('#roulette-give-up').addEventListener('click', giveUp);
   $('#roulette-new-run').addEventListener('click', startAnotherRun);
+  $('#roulette-high-score').addEventListener('click', () => openArchive('best'));
+  $('#roulette-run-history').addEventListener('click', () => openArchive('history'));
+  $('#roulette-archive-close').addEventListener('click', closeArchive);
+  $('#roulette-archive-scrim').addEventListener('click', closeArchive);
+  $('#roulette-archive-content').addEventListener('click', (event) => {
+    if (event.target.closest('[data-archive-back]')) return showRunList();
+    const runButton = event.target.closest('[data-run-id]');
+    if (runButton) showRunDetails(runButton.dataset.runId, true);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && $('#roulette-archive-modal').classList.contains('open')) closeArchive();
+  });
   for (const id of ['roulette-main', 'roulette-extended', 'roulette-legacy']) {
     $('#' + id).addEventListener('change', () => {
       if (run.status === 'active') return;
