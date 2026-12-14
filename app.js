@@ -38,7 +38,7 @@ function playerFlag(user) {
   if (normalized === 'mathgenius') return '<img class="player-flag custom-player-flag" src="dashword-flag.jpeg" alt="Dashword" title="Dashword">';
   if (normalized === 'blaze') return '<img class="player-flag custom-player-flag" src="brat-flag.png" alt="BRAT" title="BRAT">';
   if (normalized === 'whitechocolate') return '<img class="player-flag custom-player-flag" src="BLM-flag.webp" alt="Black Lives Matter" title="Black Lives Matter">';
-  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : normalized === 'thegoldenbo' ? ['kp', 'North Korea'] : normalized === 'hallow' ? ['in', 'India'] : normalized === 'altaspooneus' ? ['mz', 'Mozambique'] : ['us', 'United States'];
+  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : normalized === 'thegoldenbo' ? ['kp', 'North Korea'] : normalized === 'hallow' ? ['in', 'India'] : normalized === 'altaspooneus' ? ['mz', 'Mozambique'] : normalized === 'milkisgood' ? ['cn', 'China'] : ['us', 'United States'];
   return `<span class="fi fi-${country[0]} player-flag" role="img" aria-label="${country[1]} flag" title="${country[1]}"></span>`;
 }
 
