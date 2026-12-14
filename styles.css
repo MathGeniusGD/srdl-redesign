@@ -137,31 +137,6 @@ input:focus-visible {
   gap: 14px;
 }
 
-.live-dot,
-.loading-dot,
-.status-error-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.live-dot {
-  font-size: 11px;
-  letter-spacing: .12em;
-  color: var(--cyan);
-}
-
-.live-dot:before,
-.loading-dot:before,
-.status-error-dot:before {
-  content: '';
-  height: 8px;
-  width: 8px;
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 12px #7ea9ff75;
-}
-
 .icon-button {
   width: 39px;
   height: 39px;
@@ -223,12 +198,6 @@ input:focus-visible {
   gap: 10px;
 }
 
-.eyebrow-line {
-  width: 24px;
-  height: 1px;
-  background: var(--cyan);
-}
-
 h1,
 h2,
 h3,
@@ -267,8 +236,7 @@ h1 span {
   gap: 24px;
 }
 
-.text-button,
-.small-link {
+.text-button {
   background: none;
   border: 0;
   color: var(--tan);
@@ -300,8 +268,7 @@ h1 span {
 
 .stat-card>span,
 .detail-meta span,
-.detail-rank,
-.cover-bottom {
+.detail-rank {
   color: var(--muted);
   font-size: 11px;
   letter-spacing: .1em;
@@ -323,31 +290,6 @@ h1 span {
 
 .accent-stat strong {
   color: var(--tan);
-}
-
-.orbit {
-  position: absolute;
-  border: 1px solid #94c5ea1a;
-  border-radius: 50%;
-  width: 250px;
-  height: 250px;
-  right: 0;
-  top: -8px;
-}
-
-.orbit-two {
-  width: 185px;
-  height: 185px;
-  right: 32px;
-  top: 25px;
-}
-
-.hero-cube {
-  position: absolute;
-  right: 23px;
-  top: 4px;
-  color: var(--tan);
-  font-size: 20px;
 }
 
 .page-shell {
@@ -382,19 +324,6 @@ h1 span {
   color: var(--muted);
   letter-spacing: .09em;
   white-space: nowrap;
-}
-
-.loading-dot:before {
-  animation: pulse 1.3s infinite;
-}
-
-.status-error-dot {
-  color: #ffb9a8;
-}
-
-.status-error-dot:before {
-  background: #ff9478;
-  box-shadow: 0 0 12px #ff947875;
 }
 
 .toolbar {
@@ -441,8 +370,7 @@ h1 span {
   flex: 1;
 }
 
-.filter,
-.sort-button {
+.filter {
   white-space: nowrap;
   background: none;
   border: 1px solid transparent;
@@ -468,12 +396,6 @@ h1 span {
 
 .filter.active i {
   color: var(--tan);
-}
-
-.sort-button {
-  border-color: var(--line);
-  background: var(--panel);
-  color: var(--text);
 }
 
 .table-card,
@@ -720,46 +642,6 @@ h1 span {
   isolation: isolate;
 }
 
-.cover-chip {
-  font-size: 12px;
-  letter-spacing: .1em;
-  color: #fff;
-  background: #071426c9;
-  border: 1px solid #ffffff2a;
-  padding: 8px 11px;
-  border-radius: 7px;
-}
-
-.cover-art {
-  position: absolute;
-  right: 60px;
-  top: 45px;
-  text-align: center;
-  font: 700 clamp(24px,5vw,46px)/.92 'Space Grotesk';
-  letter-spacing: -.06em;
-  transform: skew(-8deg);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #ffffffdd;
-  text-shadow: 0 5px 25px #091526;
-}
-
-.cover-art i {
-  color: var(--tan);
-  font-size: .52em;
-  letter-spacing: .04em;
-}
-
-.cover-bottom {
-  position: absolute;
-  bottom: 17px;
-  left: 20px;
-  right: 20px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-}
-
 .detail-body {
   padding: 25px 30px 30px;
 }
@@ -874,11 +756,6 @@ h1 span {
   font-size: 18px;
 }
 
-.record-no-link {
-  color: var(--muted-2);
-  text-align: center;
-}
-
 .watch-button {
   display: block;
   text-align: center;
@@ -980,12 +857,6 @@ h1 span {
 .player-profile h3 {
   font-size: 28px;
   margin: 5px 0;
-}
-
-.profile-caption {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 0;
 }
 
 .profile-total {
@@ -1114,18 +985,6 @@ h1 span {
   display: inline-block;
   padding: 12px 15px;
   margin-top: 17px;
-}
-
-.progress-formula {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  color: var(--blue);
-}
-
-.progress-formula small {
-  font: 400 12px 'DM Sans';
-  color: var(--muted);
 }
 
 .coreboard-note {
@@ -1368,13 +1227,6 @@ body.light .detail-record strong {
   color: var(--text);
 }
 
-@keyframes pulse {
-  50% {
-    opacity: .45;
-    box-shadow: 0 0 3px #7ea9ff40;
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -1382,9 +1234,6 @@ body.light .detail-record strong {
 }
 
 @media (max-width:1050px) {
-  .top-actions .live-dot {
-    display: none;
-  }
 
   .hero {
     grid-template-columns: 1fr .9fr;
@@ -1539,10 +1388,6 @@ body.light .detail-record strong {
     font-size: 12px;
   }
 
-  .sort-button {
-    margin-left: auto;
-  }
-
   .table-head {
     grid-template-columns: 54px minmax(130px,1fr) 79px 74px;
     padding: 12px 10px;
@@ -1588,19 +1433,6 @@ body.light .detail-record strong {
   .level-dialog {
     max-height: 94vh;
     border-radius: 15px;
-  }
-
-  .cover-art {
-    right: 25px;
-    top: 47px;
-    max-width: 48%;
-  }
-
-  .cover-bottom {
-    left: 13px;
-    right: 13px;
-    bottom: 12px;
-    font-size: 9px;
   }
 
   .detail-body {
@@ -2028,16 +1860,6 @@ body.light .verified-by {
   z-index: 0;
 }
 
-.cover-chip,
-.cover-art,
-.cover-bottom {
-  z-index: 1;
-}
-
-.cover-chip {
-  position: relative;
-}
-
 .verified-icon {
   flex: none;
 }
@@ -2063,10 +1885,6 @@ body.light .verified-by {
 .record-link:hover {
   background: var(--panel-3);
   transform: translateY(-1px);
-}
-
-.record-link-empty {
-  width: 32px;
 }
 
 .achievement-level {
@@ -2106,8 +1924,7 @@ body.light .record-link {
     height: 38px;
   }
 
-  .record-link,
-  .record-link-empty {
+  .record-link {
     width: 28px;
     height: 28px;
   }
@@ -2126,12 +1943,6 @@ body.light .record-link {
     height: 18px;
     margin-left: 5px;
   }
-}
-
-.cover-art {
-  font-size: clamp(26px,5vw,48px);
-  max-width: 62%;
-  overflow-wrap: anywhere;
 }
 
 .detail-rank {
@@ -2181,16 +1992,6 @@ body.light .record-link {
 .sort-select option {
   background: var(--panel);
   color: var(--text);
-}
-
-.record-name-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.record-name-link:hover {
-  color: var(--blue);
-  text-decoration: underline;
 }
 
 .profile-counts {
@@ -2314,12 +2115,6 @@ body.light .profile-counts span {
 
 .detail-cover::after {
   background: linear-gradient(90deg,#10243d62 0%,#14294442 48%,#0b172842 100%);
-}
-
-.detail-cover .cover-chip,
-.detail-cover .cover-art,
-.detail-cover .cover-bottom {
-  display: none;
 }
 
 .detail-placement-badge {
@@ -2541,20 +2336,6 @@ body.light .level-list .level-row.tier-apex .level-points {
   text-align: left;
 }
 
-.detail-record>a.record-name-link {
-  display: block;
-  justify-self: start;
-  min-width: 0;
-  color: inherit;
-  font-size: 15px;
-  text-decoration: none;
-}
-
-.detail-record>a.record-name-link:hover {
-  color: var(--blue);
-  text-decoration: underline;
-}
-
 .detail-record>.record-badge {
   justify-self: end;
 }
@@ -2594,8 +2375,7 @@ body.light .level-list .level-row.tier-apex .level-points {
     gap: 6px;
   }
 
-  .detail-record>.record-player-name,
-  .detail-record>a.record-name-link {
+  .detail-record>.record-player-name {
     font-size: 13px;
   }
 
@@ -3084,20 +2864,6 @@ body.light .cb-record-rank.tier-apex {
   stroke-linejoin: round;
 }
 
-.verified-icon svg {
-  width: 62%;
-  height: 62%;
-  overflow: visible;
-}
-
-.verified-icon path {
-  fill: none;
-  stroke: #062918;
-  stroke-width: 4.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .level-list .level-row.tier-apex .rank-pill,
 .detail-placement-badge.tier-apex {
   background: linear-gradient(120deg,#18394a,#27223f,#3d2036,#40331e,#1e3a2c) padding-box,linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93) border-box;
@@ -3186,11 +2952,6 @@ body.light .cb-record .cb-record-rank.tier-common {
   .player-flag {
     font-size: 21px;
   }
-
-  .verified-icon svg {
-    width: 65%;
-    height: 65%;
-  }
 }
 
 /* Stats Viewer player rows, profile heading and achievement text sizes */
@@ -3234,10 +2995,6 @@ body.light .cb-record .cb-record-rank.tier-common {
   font-weight: 600;
   line-height: 1;
   overflow: hidden;
-}
-
-.verified-icon svg {
-  display: none;
 }
 
 .accent-stat strong {
@@ -3562,23 +3319,17 @@ body.light .core-profile-row {
 }
 
 .core-profile-level small,
-.core-profile-influence small,
-.core-profile-impact small {
+.core-profile-influence small {
   display: block;
   color: var(--muted);
   font-size: 11px;
   margin-top: 3px;
 }
 
-.core-profile-influence,
-.core-profile-impact {
+.core-profile-influence {
   text-align: right;
   font: 700 15px 'Space Grotesk';
   color: var(--text);
-}
-
-.core-profile-impact {
-  color: var(--tan);
 }
 
 @media (max-width:700px) {
@@ -3642,13 +3393,11 @@ body.light .core-profile-row {
     padding: 11px 4px;
   }
 
-  .core-profile-influence,
-  .core-profile-impact {
+  .core-profile-influence {
     font-size: 12px;
   }
 
-  .core-profile-influence small,
-  .core-profile-impact small {
+  .core-profile-influence small {
     font-size: 9px;
   }
 }
@@ -3741,10 +3490,6 @@ body.light .core-profile-row {
   .detail-meta .qualify-points {
     font-size: 10px;
   }
-
-  .core-profile-impact {
-    display: none;
-  }
 }
 
 /* CoreBoard point totals and per-record point share */
@@ -3767,19 +3512,6 @@ body.light .core-profile-row {
 
 .core-profile-influence {
   color: var(--tan);
-}
-
-.core-profile-share {
-  text-align: right;
-  font: 700 15px 'Space Grotesk';
-  color: var(--text);
-}
-
-.core-profile-share small {
-  display: block;
-  color: var(--muted);
-  font: 400 11px 'DM Sans';
-  margin-top: 3px;
 }
 
 .core-profile-footnote {
@@ -3809,13 +3541,11 @@ body.light .core-profile-row {
     font-size: 9px;
   }
 
-  .core-profile-influence,
-  .core-profile-share {
+  .core-profile-influence {
     font-size: 11px;
   }
 
-  .core-profile-influence small,
-  .core-profile-share small {
+  .core-profile-influence small {
     font-size: 9px;
   }
 }

@@ -1,6 +1,6 @@
 # SRDL refactor notes
 
-## One change you must make
+## One change you must make (already done in the index.html included here)
 `app.js` is now a one-line entry that imports `./js/main.js`, so in `index.html` the script tag needs `type="module"`:
 
     <script type="module" src="app.js"></script>
@@ -40,5 +40,6 @@ Other changes:
 - Reformatted from dense one-liners to multi-line rules.
 - Rule order is otherwise unchanged, so the cascade is unchanged. Not checked in a browser: please click through
   the list, a level popup, Stats Viewer, CoreBoard and the light theme.
-- Possibly dead rules to confirm against `index.html`: `.verified-icon svg`, `.verified-icon path`
-  (the checkmark is now drawn with CSS borders).
+- Checked against your index.html and the JS: 59 selectors for classes that nothing uses anymore (e.g. `.live-dot`, `.orbit`,
+  `.cover-art`, `.sort-button`, `.core-profile-share`) and the `.verified-icon svg/path` rules were removed, along with
+  the `@keyframes pulse` they were the only users of. `tier-*` and flag-icons classes are built dynamically and kept.
