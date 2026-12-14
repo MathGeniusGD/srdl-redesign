@@ -1,3 +1,82 @@
 {
-  "records": []
+  "records": [
+    {
+      "user": "Iconic",
+      "level": "MIND RUSH",
+      "percent": 42,
+      "harderAnchor": "Tunnel of Despair",
+      "easierAnchor": "Eyes in the Water",
+      "anchorPosition": 0.666666,
+      "source": "Global Demonlist",
+      "proof": "",
+      "id": "N/A"
+    },
+    {
+      "user": "Iconic",
+      "level": "Calibrate",
+      "percent": 48,
+      "harderAnchor": "poocubed",
+      "easierAnchor": "MINUSdry",
+      "anchorPosition": 0.5,
+      "source": "Global Demonlist",
+      "proof": "",
+      "id": "N/A"
+    },
+    {
+      "user": "TheGoldenBo",
+      "level": "i n j u r y",
+      "percent": 49,
+      "harderAnchor": "Tidal Wave",
+      "easierAnchor": "Ashley Wave Trials",
+      "anchorPosition": 0.772727,
+      "source": "Global Demonlist",
+      "proof": "",
+      "id": "153273269"
+    },
+    {
+      "user": "FireXY",
+      "level": "Jigsaw",
+      "percent": 64,
+      "harderAnchor": "Tartarus",
+      "easierAnchor": "Delta",
+      "anchorPosition": 0.666666,
+      "source": "Global Demonlist",
+      "proof": "",
+      "id": "95031870"
+    },
+    {
+      "user": "Draconyx",
+      "level": "Every End",
+      "startPercent": 14,
+      "endPercent": 65,
+      "harderAnchor": "Tidal Wave",
+      "easierAnchor": "Ashley Wave Trials",
+      "anchorPosition": 0.9090909,
+      "source": "Global Demonlist",
+      "proof": "",
+      "id": "116174063"
+    },
+    {
+      "user": "fusion425",
+      "level": "Anathema",
+      "percent": 67,
+      "harderAnchor": "Ultra Paracosm",
+      "easierAnchor": "Defeated Circles",
+      "anchorPosition": 0.666666,
+      "source": "Global Demonlist",
+      "proof": "",
+      "id": "112313819"
+    },
+    {
+      "user": "Altaspooneus",
+      "level": "LIMBO",
+      "percent": 64,
+      "harderAnchor": "Mayhem",
+      "easierAnchor": "CHROMACAVE",
+      "anchorPosition": 0.2,
+      "source": "Global Demonlist",
+      "proof": "",
+      "id": "86084399"
+    }
+  ]
 }
