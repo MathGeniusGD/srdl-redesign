@@ -3831,3 +3831,71 @@ footer .inspiration-link:focus-visible {
 .coreboard-method>.eyebrow {
   letter-spacing: .08em;
 }
+
+
+/* SDL Roulette run interface. */
+.roulette-view{display:block;min-height:0}
+.roulette-view .content-heading{margin-bottom:22px}
+.roulette-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:18px;align-items:start}
+.roulette-game-card,.roulette-history-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:0 12px 38px #02091425}
+.roulette-game-card{padding:22px}
+.roulette-list-options{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:0 0 18px;border-bottom:1px solid #b9d5ed16}
+.roulette-list-options>div{margin-right:auto}
+.roulette-kicker{display:block;color:var(--muted-2);font-size:10px;font-weight:700;letter-spacing:.13em}
+.roulette-list-options p{color:var(--muted);font-size:12px;margin:4px 0 0}
+.roulette-list-options label{display:flex;align-items:center;gap:7px;color:var(--text);font-size:13px;font-weight:600;cursor:pointer}
+.roulette-list-options input{accent-color:var(--blue-strong);width:16px;height:16px;margin:0}
+.roulette-list-options label small{display:block;color:var(--muted-2);font-size:10px;font-weight:500}
+.roulette-ready,.roulette-ended{text-align:center;padding:28px 14px 10px}
+.roulette-target{display:flex;align-items:center;flex-direction:column;gap:3px}
+.roulette-target strong{color:var(--blue);font:800 62px/1 'Space Grotesk';letter-spacing:-.06em}
+.roulette-target small{color:var(--muted);font-size:13px}
+.roulette-ready>p,.roulette-ended>p{max-width:510px;margin:19px auto;color:var(--muted);font-size:14px;line-height:1.65}
+.roulette-start-button{min-width:190px}
+.roulette-active{padding-top:20px}
+.roulette-active-heading{display:flex;align-items:end;justify-content:space-between;gap:15px}
+.roulette-active-heading>div:first-child{display:flex;flex-direction:column;gap:3px}
+.roulette-active-heading strong{font:800 48px/1 'Space Grotesk';color:var(--blue);letter-spacing:-.05em}
+.roulette-current-step{text-align:right}
+.roulette-current-step b{display:block;color:var(--tan);font:700 19px/1.2 'Space Grotesk'}
+.roulette-current-step small{color:var(--muted);font-size:11px}
+.roulette-progress-track{height:8px;margin:12px 0 19px;border:1px solid var(--line);border-radius:99px;background:var(--bg-soft);overflow:hidden}
+.roulette-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--blue-strong),var(--cyan));transition:width .3s ease}
+.roulette-level-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:17px;align-items:center;padding:13px;border:1px solid #b9d5ed1c;border-radius:12px;background:#ffffff04}
+.roulette-level-art{position:relative;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center;border-radius:8px;background:linear-gradient(140deg,#305b7c,#11295a);color:var(--tan);font:700 19px 'Space Grotesk'}
+.roulette-level-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.roulette-level-art img.thumbnail-error{display:none}
+.roulette-level-copy{min-width:0}
+.roulette-level-rank{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em}
+.roulette-level-copy h3{font-size:23px;line-height:1.15;margin:4px 0 3px;overflow-wrap:anywhere}
+.roulette-level-copy p{color:var(--muted);font-size:13px;margin:0}
+.roulette-level-copy small{display:block;color:var(--muted-2);font-size:11px;margin-top:5px}
+.roulette-level-copy a{display:inline-block;color:var(--tan);font-size:12px;font-weight:600;margin-top:7px;text-decoration:none}
+.roulette-level-copy a:hover{text-decoration:underline}
+.roulette-percent-field{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;color:var(--muted);font-size:13px;font-weight:600}
+.roulette-percent-input{display:flex;align-items:center;gap:7px}
+.roulette-percent-input input{width:92px;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--text);font:700 18px 'Space Grotesk';text-align:center}
+.roulette-percent-input b{color:var(--text);font-size:15px}
+.roulette-feedback{min-height:20px;margin:10px 0 6px;color:var(--muted);font-size:12px}
+.roulette-feedback.error{color:#ff9d87}
+.roulette-actions{display:flex;align-items:center;gap:12px}
+.roulette-done-button{flex:1}
+.roulette-give-up{padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.roulette-give-up:hover{color:var(--text);border-color:var(--muted)}
+.roulette-autosave{text-align:center;color:var(--muted-2);font-size:11px;margin:12px 0 0}
+.roulette-ended{padding-top:32px}
+.roulette-ended h3{font-size:30px;margin:8px 0}
+.roulette-history-card{padding:20px;max-height:640px;overflow:auto}
+.roulette-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.roulette-history-heading h3{font-size:21px;margin:3px 0 0}
+.roulette-history-count{color:var(--muted);font-size:11px;white-space:nowrap}
+.roulette-history-empty{color:var(--muted);font-size:13px;margin:0}
+.roulette-history-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.roulette-history-list li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 11px;border:1px solid #b9d5ed14;border-radius:9px;background:#ffffff03}
+.roulette-history-level{min-width:0}
+.roulette-history-level b{display:block;color:var(--text);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roulette-history-level small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.roulette-history-percent{color:var(--tan);font:700 14px 'Space Grotesk';white-space:nowrap}
+@media(max-width:850px){.roulette-layout{grid-template-columns:1fr}.roulette-history-card{max-height:420px}}
+@media(max-width:560px){.roulette-game-card{padding:16px}.roulette-list-options{gap:11px}.roulette-list-options>div{flex:1 0 100%}.roulette-level-card{grid-template-columns:105px minmax(0,1fr);gap:11px;padding:9px}.roulette-level-copy h3{font-size:18px}.roulette-active-heading strong{font-size:42px}.roulette-actions{align-items:stretch;flex-direction:column}.roulette-done-button{width:100%}.roulette-give-up{width:100%}.roulette-history-card{padding:16px}}
+

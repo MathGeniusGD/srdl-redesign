@@ -8,6 +8,7 @@ import { copyTextToClipboard } from './clipboard.js';
 import { closeLevel, renderLevels } from './views/levels.js';
 import { renderPlayers } from './views/players.js';
 import { closeCoreProfile, openCoreProfile, renderCoreBoard } from './views/coreboard.js';
+import { initRoulette } from './views/roulette.js';
 
 
 // Runs once the level data is in state: builds the rankings, fills the hero numbers, renders every view.
@@ -28,7 +29,7 @@ async function showLoadedData() {
   renderLevels();
   renderPlayers();
   renderCoreBoard();
-  $('#spin').disabled = false;
+  initRoulette();
 }
 
 function showPage(page) {
@@ -80,20 +81,6 @@ document.addEventListener('keydown', (event) => {
   if ($('#level-modal').classList.contains('open')) closeLevel();
   if ($('#coreboard-modal').classList.contains('open')) closeCoreProfile();
 });
-$('#spin').disabled = true;
-$('#spin').addEventListener('click', () => {
-  if (!state.levels.length) return;
-  const button = $('#spin');
-  const result = $('#roulette-result');
-  button.disabled = true;
-  result.textContent = 'Choosing…';
-  window.setTimeout(() => {
-    const level = state.levels[Math.floor(Math.random() * state.levels.length)];
-    result.textContent = `#${level.rank} · ${level.name}`;
-    button.disabled = false;
-  }, 650);
-});
-
 const heroVideo = $('.hero-video');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 if (heroVideo && motionPreference.matches) heroVideo.pause();
@@ -104,3 +91,4 @@ motionPreference.addEventListener('change', (event) => {
 });
 
 loadLiveData(showLoadedData);
+
