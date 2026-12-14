@@ -256,6 +256,16 @@ function equivalentBasePoints(rank) {
   return round3(number(lower.basePoints) + (number(upper.basePoints) - number(lower.basePoints)) * ratio);
 }
 
+function resolveCoreAnchor(reference) {
+  const key = String(reference || '').trim().toLocaleLowerCase();
+  if (!key) return null;
+  const matches = state.levels.filter((level) =>
+    String(level.path || '').trim().toLocaleLowerCase() === key ||
+    String(level.name || '').trim().toLocaleLowerCase() === key
+  );
+  return matches.length === 1 ? matches[0] : null;
+}
+
 function coreRankLabel(record) {
   const rank = Number.isInteger(record.rank) ? record.rank : Number(record.rank.toFixed(2));
   return `${record.isOffList ? '≈' : ''}#${rank}`;
@@ -273,7 +283,13 @@ function buildCorePlayers(achievementMap, extraRecords = []) {
   extraRecords.forEach((record) => {
     const user = String(record.user || '').trim();
     const level = String(record.level || '').trim();
-    const rank = number(record.srdlEquivalentRank, NaN);
+    const harderAnchor = resolveCoreAnchor(record.harderAnchor);
+    const easierAnchor = resolveCoreAnchor(record.easierAnchor);
+    const anchorPosition = number(record.anchorPosition, 0.5);
+    const hasValidAnchors = harderAnchor && easierAnchor && harderAnchor.rank < easierAnchor.rank && anchorPosition >= 0 && anchorPosition <= 1;
+    const rank = hasValidAnchors
+      ? harderAnchor.rank + (easierAnchor.rank - harderAnchor.rank) * anchorPosition
+      : NaN;
     const hasRange = record.startPercent !== undefined || record.endPercent !== undefined;
     const startPercent = hasRange ? number(record.startPercent, NaN) : undefined;
     const endPercent = hasRange ? number(record.endPercent, NaN) : undefined;

@@ -36,7 +36,9 @@ This is a presentation layer. The source SRDL JSON is authoritative. Player rank
 
 ### Add off-list CoreBoard records
 
-Edit `coreboard-extra-records.json` and add records to its `records` array. Each entry needs a player name, level name, and `srdlEquivalentRank`: the rank the level would have if it were placed on the SRDL list. The rank can be a decimal. Use either `percent` for a run from 0% to that point, or `startPercent` and `endPercent` for a continuous run between those points. A range is scored by its length (`endPercent - startPercent`), so 35–100% counts as 65% progress and is displayed as `35–100%`; only 0–100% counts as a full clear. Use a consistent difficulty reference and compare against levels already on the SRDL list when assigning equivalent ranks. The site maps that rank to an interpolated SRDL point value. `source`, `proof`, and `id` are optional; `id` lets you distinguish two off-list levels with the same name.
+Edit `coreboard-extra-records.json` and add records to its `records` array. Each entry needs a player name, level name, and two SRDL anchor levels: `harderAnchor` and `easierAnchor`. Use the exact SRDL level name or its data filename (the entry from `data/_list.json`, without `.json`). The page finds their current ranks whenever it refreshes SRDL data (which may be cached for up to 20 minutes), so when SRDL levels are inserted above them, the off-list level's estimated rank updates automatically. `anchorPosition` is optional and ranges from `0` (at the harder anchor's rank) to `1` (at the easier anchor's rank); it defaults to `0.5`, halfway between them. Choose anchors that bracket the off-list level's estimated difficulty. If a new SRDL level is inserted between the anchors, review the estimate and adjust the anchors if needed.
+
+Use either `percent` for a run from 0% to that point, or `startPercent` and `endPercent` for a continuous run between those points. A range is scored by its length (`endPercent - startPercent`), so 35–100% counts as 65% progress and is displayed as `35–100%`; only 0–100% counts as a full clear. The site maps the calculated rank to an interpolated SRDL point value. `source`, `proof`, and `id` are optional; `id` lets you distinguish two off-list levels with the same name.
 
 Example entry:
 
@@ -46,7 +48,9 @@ Example entry:
   "level": "Off-list level",
   "startPercent": 35,
   "endPercent": 100,
-  "srdlEquivalentRank": 20,
+  "harderAnchor": "Exact SRDL level name or data filename",
+  "easierAnchor": "Exact SRDL level name or data filename",
+  "anchorPosition": 0.5,
   "source": "Global Demonlist",
   "proof": "https://example.com/record-proof",
   "id": "off-list-level-id"
