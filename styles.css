@@ -192,9 +192,9 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 .coreboard-detail-body{padding:30px}
 .core-profile-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-right:55px}
 .core-profile-heading>div:first-child{display:flex;align-items:center;gap:17px;min-width:0}
-.core-profile-heading h2{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:30px;margin:0;overflow-wrap:anywhere}
-.core-profile-heading h2 .player-flag{flex:none;font-size:.65em;vertical-align:initial;margin:0}
-.core-profile-heading p{color:var(--muted);margin:4px 0 0}
+.core-profile-heading h2{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:32px;margin:0;overflow-wrap:anywhere}
+.core-profile-heading h2 .player-flag{flex:none;font-size:.72em;vertical-align:initial;margin:0}
+.core-profile-heading p{color:var(--muted);margin:1px 0 0}
 .core-profile-score{text-align:right;flex:none}
 .core-profile-score span,.core-profile-score small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em}
 .core-profile-score b{display:block;color:var(--tan);font:700 31px 'Space Grotesk'}
@@ -224,7 +224,7 @@ body.light .core-profile-row{border-bottom-color:var(--line)}
   .core-profile-heading{align-items:flex-start;padding-right:38px;gap:10px}
   .core-profile-heading>div:first-child{gap:10px}
   .core-profile-heading .profile-rank-badge{width:55px;height:55px;font-size:21px}
-  .core-profile-heading h2{font-size:21px}
+  .core-profile-heading h2{font-size:23px}
   .core-profile-score b{font-size:23px}
   .core-profile-summary{grid-template-columns:1fr 1fr;gap:7px;margin-top:16px}
   .core-profile-summary>div{padding:10px}
