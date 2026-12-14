@@ -9,7 +9,7 @@ const CUSTOM_FLAGS = {
   fusion425: { file: 'humilau-city-flag.png', label: 'Humilau City' },
   mathgenius: { file: 'dashword-flag.jpeg', label: 'Dashword' },
   blaze: { file: 'brat-flag.png', label: 'BRAT' },
-  whitechocolate: { file: 'BLM-flag.webp', label: 'Black Lives Matter' },
+  whitechocolate: { file: 'BLM-flag.jpeg', label: 'Black Lives Matter' },
 };
 
 // Everyone else gets a country flag (flag-icons classes). Format: [country code, display name].
