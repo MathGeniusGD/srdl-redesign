@@ -19,6 +19,7 @@ A responsive front-end for the Server Reunion Demonlist. The page reads the curr
 - Chronological source order for the level's records, with verifier/clear/progress badges and the original record-video arrow links.
 - Stats Viewer groups completions before a separate progress section and summarizes Main, Extended, Legacy, and progress counts.
 - CoreBoard keeps its original lower-is-better fractional-placement score and generalized mean for the ten strongest distinct levels. There is no qualify cutoff: any progress can contribute to fractional placement. CoreBoard Points are shown separately and rise proportionally from progress, reaching 90% of base points at 99%; clears earn full points.
+- CoreBoard-only off-list progress can be added in `coreboard-extra-records.json`; those entries do not change the SRDL list, point totals, or Stats Viewer.
 - Local browser cache for 20 minutes to avoid reloading every level file on every visit.
 
 ## Run locally
@@ -32,3 +33,23 @@ The existing Cloudflare Worker deployment can continue using `npx wrangler deplo
 ## Data and scoring notes
 
 This is a presentation layer. The source SRDL JSON is authoritative. Player ranking totals use the existing SRDL level-value formula and achievement decay: full value for the first 20 achievements, then a smooth retention multiplier of `0.71068712` per 20 additional positions. CoreBoard ranking continues to use fractional placements averaged with the generalized mean of power −1/3. CoreBoard Points are separate from Core Score: for progress below 100%, the award is `base level points × 0.9 × progress / 99`; at 100%, the award is the full base level points.
+
+### Add off-list CoreBoard records
+
+Edit `coreboard-extra-records.json` and add records to its `records` array. Each entry needs a player name, level name, percent, and `srdlEquivalentRank`: the rank the level would have if it were placed on the SRDL list. The rank can be a decimal. Use a consistent difficulty reference and compare against levels already on the SRDL list when assigning it. The site maps that equivalent rank to an interpolated SRDL point value. `source`, `proof`, and `id` are optional; `id` lets you distinguish two off-list levels with the same name.
+
+Example entry:
+
+```json
+{
+  "user": "PlayerName",
+  "level": "Off-list level",
+  "percent": 80,
+  "srdlEquivalentRank": 20,
+  "source": "Global Demonlist",
+  "proof": "https://example.com/record-proof",
+  "id": "off-list-level-id"
+}
+```
+
+Separate multiple records with commas. Off-list placements are shown with `≈` to mark that they are equivalent estimates. After saving and deploying the JSON file beside `index.html`, reload the site; CoreBoard fetches this file without using the SRDL list cache.

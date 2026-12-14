@@ -2,7 +2,7 @@ const SOURCE = 'https://raw.githubusercontent.com/The-MathGenius-Demon-List/SRDL
 const CACHE_KEY = 'srdl-redesign-live-data-v2';
 const CACHE_TTL = 20 * 60 * 1000;
 const CORE_PROGRESS_CAP = 99;
-const state = { levels: [], players: [], corePlayers: [], activeFilter: 'all', selectedPlayer: 0, sortMode: 'rank-asc' };
+const state = { levels: [], players: [], corePlayers: [], coreExtraRecords: [], activeFilter: 'all', selectedPlayer: 0, sortMode: 'rank-asc' };
 const $ = (selector) => document.querySelector(selector);
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const number = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
@@ -30,16 +30,9 @@ function safeExternalUrl(url) {
 
 function playerFlag(user) {
   const normalized = String(user || '').trim().toLocaleLowerCase();
-  if (normalized === 'matsuba') return '<img class="player-flag custom-player-flag" src="navajo-flag.webp" alt="Navajo" title="Navajo">';
-  if (normalized === 'hydra') return '<img class="player-flag custom-player-flag" src="super-straight-flag.png" alt="Super Straight" title="Super Straight">';
-  if (normalized === 'fusion425') return '<img class="player-flag custom-player-flag" src="humilau-city-flag.png" alt="Humilau City" title="Humilau City">';
-  if (normalized === 'blaze') return '<img class="player-flag custom-player-flag" src="brat-flag.png" alt="BRAT" title="BRAT">';
-  if (normalized === 'draconyx') return '<img class="player-flag custom-player-flag" src="ohio-flag.webp" alt="Ohio" title="Ohio">';
-  if (normalized === 'firexy') return '<img class="player-flag custom-player-flag" src="gay-men-flag.webp" alt="Gay Men Pride" title="Gay Men Pride">';
-  if (normalized === 'whitechocolate') return '<img class="player-flag custom-player-flag" src="BLM-flag.webp" alt="Black Lives Matter" title="Black Lives Matter">';
-  if (normalized === 'matsuba') return '<img class="player-flag custom-player-flag" src="native-american-flag.webp" alt="Indigenous Peoples of North America" title="Indigenous Peoples of North America">';
-  if (normalized === 'mathgenius') return '<img class="player-flag custom-player-flag" src="dashword-flag.jpeg" alt="Dashword" title="Dashword">';
-  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : normalized === 'thegoldenbo' ? ['kp', 'North Korea'] : normalized === 'hallow' ? ['in', 'India'] : normalized === 'proudgiraffe' ? ['mx', 'Mexico'] : normalized === 'milkisgood' ? ['cn', 'China'] :  normalized === 'altaspooneus' ? ['mz', 'Mozambique'] : ['us', 'United States'];
+  if (normalized === 'matsuba') return '<img class="player-flag custom-player-flag" src="navajo-flag.webp" alt="Navajo flag" title="Navajo flag">';
+  if (normalized === 'hydra') return '<img class="player-flag custom-player-flag" src="super-straight-flag.png" alt="Super-Straight flag" title="Super-Straight flag">';
+  const country = normalized === 'whitechocolate' ? ['ca', 'Canada'] : normalized === 'killer' ? ['de', 'Germany'] : normalized === 'zenmode' ? ['au', 'Australia'] : normalized === 'iconic' ? ['jm', 'Jamaica'] : normalized === 'thegoldenbo' ? ['kp', 'North Korea'] : ['us', 'United States'];
   return `<span class="fi fi-${country[0]} player-flag" role="img" aria-label="${country[1]} flag" title="${country[1]}"></span>`;
 }
 
@@ -114,7 +107,7 @@ async function loadLiveData() {
       const parsed = JSON.parse(cached);
       if (Date.now() - parsed.savedAt < CACHE_TTL && parsed.levels?.length) {
         state.levels = parsed.levels;
-        finishDataLoad();
+        await finishDataLoad();
         return;
       }
     }
@@ -145,7 +138,7 @@ async function loadLiveData() {
     if (!loaded.some((level) => !level.loadError)) throw new Error('No individual level files could be loaded.');
     state.levels = assignLevelPoints(loaded);
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), levels: state.levels })); } catch { /* The site still works when storage is full or disabled. */ }
-    finishDataLoad();
+    await finishDataLoad();
   } catch (error) {
     $('#level-list').innerHTML = `<div class="error-panel"><b>Could not load the live SRDL data.</b><span>${escapeHtml(error.message || 'Check your connection and reload the page.')}</span><button class="primary-button" id="retry-load">Try again</button><small>This prototype reads the current data files from the original SRDL GitHub repository.</small></div>`;
     $('#retry-load')?.addEventListener('click', loadLiveData);
@@ -182,11 +175,12 @@ function assignLevelPoints(levels) {
   });
 }
 
-function finishDataLoad() {
+async function finishDataLoad() {
   const levels = state.levels;
   const achievements = buildPlayerAchievements(levels);
   state.players = rankPlayers(achievements);
-  state.corePlayers = buildCorePlayers(achievements);
+  state.coreExtraRecords = await getCoreExtraRecords();
+  state.corePlayers = buildCorePlayers(achievements, state.coreExtraRecords);
   $('#hero-level-count').textContent = levels.length.toLocaleString();
   $('#hero-player-count').textContent = state.players.length.toLocaleString();
   const recordCount = levels.reduce((count, level) => count + level.records.length + (level.verifier ? 1 : 0), 0);
@@ -199,6 +193,19 @@ function finishDataLoad() {
   renderPlayers();
   renderCoreBoard();
   $('#spin').disabled = false;
+}
+
+async function getCoreExtraRecords() {
+  try {
+    const response = await fetch('./coreboard-extra-records.json', { cache: 'no-cache' });
+    if (response.status === 404) return [];
+    if (!response.ok) throw new Error(`Could not load optional CoreBoard records (${response.status})`);
+    const data = await response.json();
+    return Array.isArray(data.records) ? data.records : [];
+  } catch (error) {
+    console.warn('Optional off-list CoreBoard records unavailable', error);
+    return [];
+  }
 }
 
 function buildPlayerAchievements(levels) {
@@ -239,9 +246,49 @@ function rankPlayers(achievementMap) {
   }).sort((a, b) => b.total - a.total || a.user.localeCompare(b.user));
 }
 
-function buildCorePlayers(achievementMap) {
+function equivalentBasePoints(rank) {
+  const ranked = state.levels.filter((level) => Number.isFinite(level.basePoints)).sort((a, b) => a.rank - b.rank);
+  if (!ranked.length) return 0;
+  const lower = [...ranked].reverse().find((level) => level.rank <= rank) || ranked[0];
+  const upper = ranked.find((level) => level.rank >= rank) || ranked.at(-1);
+  if (lower.rank === upper.rank) return number(lower.basePoints);
+  const ratio = (rank - lower.rank) / (upper.rank - lower.rank);
+  return round3(number(lower.basePoints) + (number(upper.basePoints) - number(lower.basePoints)) * ratio);
+}
+
+function coreRankLabel(record) {
+  const rank = Number.isInteger(record.rank) ? record.rank : Number(record.rank.toFixed(2));
+  return `${record.isOffList ? '≈' : ''}#${rank}`;
+}
+
+function buildCorePlayers(achievementMap, extraRecords = []) {
   const fallbackRank = Math.max(1, state.levels.length);
-  const byPlayer = [...achievementMap.values()].map((player) => {
+  const coreAchievements = new Map([...achievementMap.entries()].map(([key, player]) => [key, { ...player, achievements: [...player.achievements] }]));
+  extraRecords.forEach((record) => {
+    const user = String(record.user || '').trim();
+    const level = String(record.level || '').trim();
+    const percent = number(record.percent, NaN);
+    const rank = number(record.srdlEquivalentRank, NaN);
+    if (!user || !level || !Number.isFinite(percent) || percent <= 0 || percent > 100 || !Number.isFinite(rank) || rank < 1 || rank > fallbackRank) return;
+    const key = user.toLocaleLowerCase();
+    if (!coreAchievements.has(key)) coreAchievements.set(key, { user, achievements: [] });
+    const player = coreAchievements.get(key);
+    const stableId = String(record.id || level).trim().toLocaleLowerCase();
+    player.achievements.push({
+      rank,
+      path: `off-list:${stableId}`,
+      level,
+      percent,
+      qualify: 0,
+      points: 0,
+      basePoints: equivalentBasePoints(rank),
+      type: percent === 100 ? 'completed' : 'progress',
+      link: safeExternalUrl(record.proof || ''),
+      isOffList: true,
+      source: String(record.source || 'Off-list').trim()
+    });
+  });
+  const byPlayer = [...coreAchievements.values()].map((player) => {
     const bestByLevel = new Map();
     player.achievements.forEach((achievement) => {
       const placement = corePlacement(achievement.rank, achievement.percent, fallbackRank);
@@ -397,7 +444,7 @@ function renderPlayers() {
 }
 
 function renderCoreBoard() {
-  $('#coreboard-list').innerHTML = state.corePlayers.length ? state.corePlayers.map((player, index) => `<button class="coreboard-row" type="button" data-core-player="${index}" aria-label="Open CoreBoard profile for ${escapeHtml(player.user)}"><span class="cb-rank">#${index + 1}</span><b class="cb-player">${playerFlag(player.user)}${escapeHtml(player.user)}</b><strong class="cb-score">${player.score.toFixed(2)}</strong><strong class="cb-points">${formatCorePoints(player.corePoints)} <small>pts</small></strong><span class="cb-records">${player.top.map((record) => `<span class="cb-record" title="SRDL #${record.rank} · ${record.percent}% · ${formatCorePoints(record.points)} CoreBoard pts"><b class="cb-record-rank tier-${rankTier(record.rank)}">#${record.rank}</b> ${escapeHtml(record.level)}${record.percent < 100 ? ` <em>${record.percent}%</em>` : ''}</span>`).join('')}${player.top.length < 10 ? `<span class="cb-missing">${10 - player.top.length} open top-10 slot${player.top.length === 9 ? '' : 's'} counted at #${player.fallbackRank}</span>` : ''}</span></button>`).join('') : '<div class="empty-state">No progress records are available for the CoreBoard yet.</div>';
+  $('#coreboard-list').innerHTML = state.corePlayers.length ? state.corePlayers.map((player, index) => `<button class="coreboard-row" type="button" data-core-player="${index}" aria-label="Open CoreBoard profile for ${escapeHtml(player.user)}"><span class="cb-rank">#${index + 1}</span><b class="cb-player">${playerFlag(player.user)}${escapeHtml(player.user)}</b><strong class="cb-score">${player.score.toFixed(2)}</strong><strong class="cb-points">${formatCorePoints(player.corePoints)} <small>pts</small></strong><span class="cb-records">${player.top.map((record) => `<span class="cb-record" title="${record.isOffList ? `Off-list · ${escapeHtml(record.source)} equivalent ${coreRankLabel(record)}` : `SRDL ${coreRankLabel(record)}`} · ${record.percent}% · ${formatCorePoints(record.points)} CoreBoard pts"><b class="cb-record-rank tier-${rankTier(record.rank)}">${coreRankLabel(record)}</b> ${escapeHtml(record.level)}${record.percent < 100 ? ` <em>${record.percent}%</em>` : ''}</span>`).join('')}${player.top.length < 10 ? `<span class="cb-missing">${10 - player.top.length} open top-10 slot${player.top.length === 9 ? '' : 's'} counted at #${player.fallbackRank}</span>` : ''}</span></button>`).join('') : '<div class="empty-state">No progress records are available for the CoreBoard yet.</div>';
 }
 
 function openCoreProfile(index) {
@@ -410,7 +457,8 @@ function openCoreProfile(index) {
   const openSlots = 10 - player.top.length;
   const rows = player.top.map((record) => {
     const share = inverseRootSum ? Math.pow(record.placement, -1 / 3) / inverseRootSum * 100 : 0;
-    return `<div class="core-profile-row"><span class="core-profile-placement">${record.placement.toFixed(2)}</span><span class="core-profile-level"><b><i class="cb-record-rank tier-${rankTier(record.rank)}">#${record.rank}</i> ${escapeHtml(record.level)}</b><small>${record.percent}% · ${formatCorePoints(record.points)} pts earned of ${formatCorePoints(record.basePoints)}</small></span><span class="core-profile-influence">${share.toFixed(1)}%<small>formula share</small></span></div>`;
+    const offListNote = record.isOffList ? ` · off-list${record.source ? ` · ${escapeHtml(record.source)}` : ''}` : '';
+    return `<div class="core-profile-row"><span class="core-profile-placement">${record.placement.toFixed(2)}</span><span class="core-profile-level"><b><i class="cb-record-rank tier-${rankTier(record.rank)}">${coreRankLabel(record)}</i> ${escapeHtml(record.level)}</b><small>${record.percent}% · ${formatCorePoints(record.points)} pts earned of ${formatCorePoints(record.basePoints)}${offListNote}</small></span><span class="core-profile-influence">${share.toFixed(1)}%<small>formula share</small></span></div>`;
   });
   $('#coreboard-profile-content').innerHTML = `<div class="core-profile-heading"><div><span class="profile-rank-badge">#${rank}</span><div><h2 id="coreboard-profile-title">${escapeHtml(player.user)}${playerFlag(player.user)}</h2><p>CoreBoard Performance Breakdown</p></div></div><div class="core-profile-score"><span>CORE SCORE</span><b>${player.score.toFixed(2)}</b><small>lower is stronger</small></div></div><div class="core-profile-summary"><div><span>RANK</span><b>#${rank}</b></div><div><span>ELIGIBLE RECORDS</span><b>${player.eligibleCount}</b></div><div><span>TOP 10 RECORDS</span><b>${player.top.length} / 10</b></div><div><span>POINTS FROM TOP 10</span><b>${formatCorePoints(player.corePoints)}</b></div></div><div class="core-profile-explainer">Core Score uses the inverse cube root mean of the ten strongest fractional placements; lower is stronger. A fractional placement is the level rank divided by progress squared, so 80% on the #20 level maps to #31.25; a clear uses its actual rank. There is no qualify cutoff. Core Points increase proportionally with progress, reaching 90% of the level value at 99%; a clear earns full points. “Formula share” shows each record’s contribution to Core Score. Core Points are a separate sum for these same counted achievements.</div><div class="core-profile-columns"><span>FRACTIONAL PLACEMENT</span><span>ACHIEVEMENT · AWARDED / POSSIBLE POINTS</span><span>FORMULA SHARE</span></div><div class="core-profile-records">${rows.join('') || '<div class="empty-state">No eligible records.</div>'}</div>${openSlots ? `<p class="core-profile-footnote">${openSlots} open top-10 slot${openSlots === 1 ? '' : 's'} use the bottom list placement (#${baseline}) and add 0 Core Points.</p>` : ''}`;
   $('#coreboard-modal').classList.add('open');
