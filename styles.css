@@ -332,3 +332,4 @@ footer .inspiration-link:hover,footer .inspiration-link:focus-visible{opacity:1}
 .editor-icon.editor-owner{fill:var(--tan);stroke:none}
 .hero-actions{margin-top:20px}
 .player-flag.custom-player-flag{width:1.333em;height:1em;object-fit:cover;border-radius:2px;vertical-align:middle}
+.coreboard-method>.eyebrow{letter-spacing:.08em}
