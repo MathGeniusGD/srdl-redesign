@@ -179,7 +179,7 @@ body.light .coreboard-row:hover,body.light .coreboard-row:focus-visible{backgrou
 /* Use a clean geometric tick instead of a font check glyph. */
 .verified-icon{font-size:0!important}
 .verified-icon .clean-check,.record-badge .clean-check,.achievement-verifier-check::after{display:inline-block;width:8px;height:13px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);}
-.verified-icon .clean-check{width:7.5px;height:12.5px;border-width:0 2.75px 2.75px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.verified-icon .clean-check{width:7.5px;height:12.5px;border-width:0 2.75px 2.75px 0;transform:rotate(45deg)}
 .achievement-verifier-check{font-size:0!important}
 .achievement-verifier-check::after{content:"";width:7px;height:11px;border-width:0 2.5px 2.5px 0;}
 .record-badge .clean-check{width:6px;height:10px;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 1px 0}
@@ -257,7 +257,7 @@ body.light .core-profile-row{border-bottom-color:var(--line)}
 
 /* CoreBoard now displays additive point totals and top-10 point shares. */
 .cb-score small{font:400 12px 'DM Sans',sans-serif;color:var(--muted)}
-.cb-points{font:700 15px 'Space Grotesk';color:var(--tan);white-space:nowrap}
+.cb-points{font:700 15px 'Space Grotesk';color:var(--text);white-space:nowrap}
 .cb-points small{font:400 11px 'DM Sans';color:var(--muted)}
 .core-profile-columns,.core-profile-row{grid-template-columns:125px minmax(170px,1fr) 135px}
 .core-profile-level i{margin-right:5px}
