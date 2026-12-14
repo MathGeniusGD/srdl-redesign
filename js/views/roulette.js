@@ -60,6 +60,16 @@ function availableLevels() {
   return state.levels.filter((level) => inScope(level) && !used.has(String(level.path)));
 }
 
+function rankTier(rank) {
+  if (rank === 1) return 'tier-apex';
+  if (rank <= 20) return 'tier-mythic';
+  if (rank <= 50) return 'tier-legendary';
+  if (rank <= 100) return 'tier-epic';
+  if (rank <= 200) return 'tier-rare';
+  if (rank <= 350) return 'tier-uncommon';
+  return 'tier-common';
+}
+
 function selectNextLevel() {
   const candidates = availableLevels();
   if (!candidates.length) {
@@ -109,7 +119,7 @@ function recordProgress() {
   }
 
   const completedTarget = run.targetPercent;
-  run.history.push({ path: run.currentPath, rank: level.rank, name: level.name, target: completedTarget, achieved: achieved });
+  run.history.push({ path: run.currentPath, id: level.id, rank: level.rank, name: level.name, target: completedTarget, achieved: achieved });
   if (achieved >= 100) {
     run.status = 'complete';
     run.currentPath = null;
@@ -149,11 +159,16 @@ function renderHistory() {
   const entries = [...run.history].reverse();
   $('#roulette-history-count').textContent = run.history.length + ' ' + (run.history.length === 1 ? 'level' : 'levels');
   $('#roulette-history-empty').classList.toggle('hidden', entries.length > 0);
-  history.innerHTML = entries.map((entry) =>
-    '<li><span class="roulette-history-level"><b>#' + (Number(entry.rank) || '—') + ' · ' + escapeHtml(entry.name) +
-    '</b><small>Target ' + Number(entry.target) + '% · reached ' + Number(entry.achieved) +
-    '%</small></span><span class="roulette-history-percent">' + Number(entry.achieved) + '%</span></li>'
-  ).join('');
+  history.innerHTML = entries.map((entry) => {
+    const rank = Number(entry.rank) || 0;
+    const liveLevel = state.levels.find((level) => String(level.path) === entry.path);
+    const id = /^\d+$/.test(String(entry.id ?? liveLevel?.id ?? '')) ? String(entry.id ?? liveLevel.id) : '';
+    const thumbnail = id ? '<img src="https://levelthumbs.prevter.me/thumbnail/' + id + '" alt="" loading="lazy" />' : '';
+    return '<li><span class="roulette-history-thumb">' + thumbnail + '</span><span class="roulette-history-level"><b><span class="roulette-rank ' + rankTier(rank) + '">#' + (rank || '—') + '</span> · ' + escapeHtml(entry.name) +
+      '</b><small>Target ' + Number(entry.target) + '% · reached ' + Number(entry.achieved) +
+      '%</small></span><span class="roulette-history-percent">' + Number(entry.achieved) + '%</span></li>';
+  }).join('');
+  history.querySelectorAll('.roulette-history-thumb img').forEach((image) => image.addEventListener('error', () => image.remove(), { once: true }));
 }
 
 function renderCurrentLevel(level) {
@@ -161,8 +176,8 @@ function renderCurrentLevel(level) {
   const verification = safeExternalUrl(level.verification);
   const image = safeId ? '<img id="roulette-level-thumb" src="https://levelthumbs.prevter.me/thumbnail/' + safeId + '" alt="" />' : '';
   $('#roulette-level-card').innerHTML =
-    '<div class="roulette-level-art"><span>#' + (Number(level.rank) || '—') + '</span>' + image + '</div>' +
-    '<div class="roulette-level-copy"><span class="roulette-level-rank">SRDL RANK #' + (Number(level.rank) || '—') + '</span>' +
+    '<div class="roulette-level-art"><span class="roulette-rank ' + rankTier(Number(level.rank) || 0) + '">#' + (Number(level.rank) || '—') + '</span>' + image + '</div>' +
+    '<div class="roulette-level-copy"><span class="roulette-level-rank roulette-rank ' + rankTier(Number(level.rank) || 0) + '">#' + (Number(level.rank) || '—') + '</span>' +
     '<h3>' + escapeHtml(level.name) + '</h3><p>by ' + escapeHtml(level.author || 'Unknown creator') + '</p>' +
     '<small>Level ID: ' + escapeHtml(level.id || '—') + '</small>' +
     (verification ? '<a href="' + escapeHtml(verification) + '" target="_blank" rel="noreferrer">Watch verification ↗</a>' : '') +

@@ -3899,3 +3899,27 @@ footer .inspiration-link:focus-visible {
 @media(max-width:850px){.roulette-layout{grid-template-columns:1fr}.roulette-history-card{max-height:420px}}
 @media(max-width:560px){.roulette-game-card{padding:16px}.roulette-list-options{gap:11px}.roulette-list-options>div{flex:1 0 100%}.roulette-level-card{grid-template-columns:105px minmax(0,1fr);gap:11px;padding:9px}.roulette-level-copy h3{font-size:18px}.roulette-active-heading strong{font-size:42px}.roulette-actions{align-items:stretch;flex-direction:column}.roulette-done-button{width:100%}.roulette-give-up{width:100%}.roulette-history-card{padding:16px}}
 
+/* Roulette refinements: use the available page width and match list rank colors. */
+.roulette-view{max-width:1760px;padding-left:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px)}
+.roulette-layout{grid-template-columns:minmax(0,2fr) minmax(360px,.95fr);gap:20px}
+.roulette-list-options{display:grid;grid-template-columns:minmax(230px,1fr) repeat(3,max-content);column-gap:22px;row-gap:12px;align-items:center}
+.roulette-list-options>div{margin-right:0}
+.roulette-rank{font-weight:800;letter-spacing:0;color:var(--tier-color,var(--blue))}
+.roulette-rank.tier-apex{background:linear-gradient(100deg,#54d7ff,#b487ff,#ff7f9a,#f2c85f,#58df93);color:transparent;background-clip:text;-webkit-background-clip:text}
+.roulette-rank.tier-mythic{--tier-color:#ff718d}
+.roulette-rank.tier-legendary{--tier-color:#f0c757}
+.roulette-rank.tier-epic{--tier-color:#d08aff}
+.roulette-rank.tier-rare{--tier-color:#75adff}
+.roulette-rank.tier-uncommon{--tier-color:#68d98f}
+.roulette-rank.tier-common{--tier-color:#c2cbd4}
+.roulette-level-art .roulette-rank{position:relative;z-index:1;font-size:19px;text-shadow:0 1px 5px #000}
+.roulette-level-art img:not(.thumbnail-error)~.roulette-rank{display:none}
+.roulette-history-list li{grid-template-columns:76px minmax(0,1fr) auto;gap:11px}
+.roulette-history-thumb{width:76px;aspect-ratio:16/9;border-radius:6px;background:linear-gradient(140deg,#305b7c,#11295a);overflow:hidden;display:block}
+.roulette-history-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.roulette-history-level b{display:flex;align-items:center;gap:5px}
+.roulette-history-rank{flex:none}
+@media(max-width:1050px){.roulette-layout{grid-template-columns:minmax(0,1.6fr) minmax(300px,.9fr)}.roulette-list-options{grid-template-columns:repeat(3,max-content);justify-content:start}.roulette-list-options>div{grid-column:1/-1}}
+@media(max-width:850px){.roulette-layout{grid-template-columns:1fr}.roulette-history-card{max-height:420px}.roulette-list-options{grid-template-columns:repeat(3,max-content)}.roulette-list-options>div{grid-column:1/-1}}
+@media(max-width:560px){.roulette-view{padding-left:16px;padding-right:16px}.roulette-layout{gap:14px}.roulette-list-options{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}.roulette-list-options label{font-size:12px}.roulette-list-options label small{font-size:9px}.roulette-history-list li{grid-template-columns:64px minmax(0,1fr) auto;gap:8px;padding:9px}.roulette-history-thumb{width:64px}.roulette-history-level b{font-size:12px}}
+
