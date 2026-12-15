@@ -192,7 +192,8 @@ async function finishDataLoad() {
   renderLevels();
   renderPlayers();
   renderCoreBoard();
-  $('#spin').disabled = false;
+  const legacySpinButton = $('#spin');
+  if (legacySpinButton) legacySpinButton.disabled = false;
 }
 
 async function getCoreExtraRecords() {
@@ -580,19 +581,23 @@ document.addEventListener('keydown', (event) => {
   if ($('#level-modal').classList.contains('open')) closeLevel();
   if ($('#coreboard-modal').classList.contains('open')) closeCoreProfile();
 });
-$('#spin').disabled = true;
-$('#spin').addEventListener('click', () => {
-  if (!state.levels.length) return;
-  const button = $('#spin');
-  const result = $('#roulette-result');
-  button.disabled = true;
-  result.textContent = 'Choosing…';
-  window.setTimeout(() => {
-    const level = state.levels[Math.floor(Math.random() * state.levels.length)];
-    result.textContent = `#${level.rank} · ${level.name}`;
-    button.disabled = false;
-  }, 650);
-});
+// The current roulette UI uses its own controls. Keep the legacy spin control
+// optional so its absence cannot stop the Demonlist data loader from starting.
+const legacySpinButton = $('#spin');
+if (legacySpinButton) {
+  legacySpinButton.disabled = true;
+  legacySpinButton.addEventListener('click', () => {
+    if (!state.levels.length) return;
+    const result = $('#roulette-result');
+    legacySpinButton.disabled = true;
+    result.textContent = 'Choosing…';
+    window.setTimeout(() => {
+      const level = state.levels[Math.floor(Math.random() * state.levels.length)];
+      result.textContent = `#${level.rank} · ${level.name}`;
+      legacySpinButton.disabled = false;
+    }, 650);
+  });
+}
 
 const heroVideo = $('.hero-video');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
