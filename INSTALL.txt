@@ -1,9 +1,10 @@
-SDL roulette interface and leaderboard update
+SDL website and roulette update
 
 Replace these files at the matching paths in MathGeniusGD/srdl-redesign:
 
 Website files:
 - index.html
+- app.js
 - styles.css
 - js/views/roulette.js
 
@@ -12,4 +13,6 @@ Cloudflare Worker files (repository root):
 - roulette-community.js
 - roulette-community.css
 
-Keep the rest of the repository and your existing Cloudflare secrets/bindings. After committing, let the connected Cloudflare deployment finish. No D1 migration or SQL changes are needed. The Worker now returns the IDs of runs already submitted by the signed-in Discord account, so those runs disappear from the Finished Run dropdown on this browser and other signed-in browsers. The interface update also changes the roulette labels, centers the page heading, hides the success notice, and keeps the level-history panel the same height as the active game panel on desktop.
+Keep the rest of the repository and your existing Cloudflare secrets/bindings. After committing, let the connected Cloudflare deployment finish. No D1 migration or SQL changes are needed.
+
+This update title-cases the Submit a Record button, standardizes small-label tracking at 0.055em, centers the verifier checkmarks, and applies each level's difficulty tier color to its Stats Viewer rank, progress/clear percentage, and verifier badge. It also includes the current roulette and leaderboard interface updates.

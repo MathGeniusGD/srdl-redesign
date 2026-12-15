@@ -3997,8 +3997,122 @@ footer .inspiration-link:focus-visible {
 .roulette-view .content-heading { margin: 0; }
 .roulette-stats-bar { margin: 0; }
 .roulette-feedback:empty { display: none; }
-.roulette-history-heading .roulette-kicker { letter-spacing: .025em; }
-.roulette-history-level small b { color: var(--text); font-weight: 800; }
+.roulette-actions { margin-top: 16px; }
+.roulette-history-heading .roulette-kicker,
+.roulette-stat-button > span { letter-spacing: .055em; }
+.roulette-history-level > .roulette-history-reached {
+  display: block;
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* One consistent tracking value for compact section labels and table headers. */
+.eyebrow,
+.stat-card > span,
+.detail-meta span,
+.updated,
+.profile-total span,
+.table-head,
+.achievement-heading,
+.player-table-heading,
+.achievement-section-heading,
+.coreboard-table-head,
+.core-profile-columns,
+.core-profile-summary span,
+.core-profile-score span,
+.profile-counts button,
+.record-badge,
+.roulette-kicker,
+.roulette-stat-button > span,
+.roulette-detail-summary span,
+.roulette-detail-step,
+.roulette-community th,
+.roulette-community-score-card-top span,
+.roulette-community-detail-total > span {
+  letter-spacing: .055em;
+}
+.coreboard-method > .eyebrow { letter-spacing: .055em; }
+
+/* Stats Viewer achievements use the same difficulty colors as their SDL ranks. */
+.achievement-rank.tier-apex,
+.achievement-percent.tier-apex {
+  background: linear-gradient(100deg,#54d7ff,#b487ff,#ff7f9a,#f2c85f,#58df93);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.achievement-verifier-check.tier-apex {
+  background: linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93);
+  color: #071525;
+  box-shadow: 0 0 10px #9b7eff35;
+}
+.achievement-rank.tier-mythic,
+.achievement-percent.tier-mythic,
+.achievement-verifier-check.tier-mythic { --achievement-tier: #ff718d; }
+.achievement-rank.tier-legendary,
+.achievement-percent.tier-legendary,
+.achievement-verifier-check.tier-legendary { --achievement-tier: #f0c757; }
+.achievement-rank.tier-epic,
+.achievement-percent.tier-epic,
+.achievement-verifier-check.tier-epic { --achievement-tier: #d08aff; }
+.achievement-rank.tier-rare,
+.achievement-percent.tier-rare,
+.achievement-verifier-check.tier-rare { --achievement-tier: #75adff; }
+.achievement-rank.tier-uncommon,
+.achievement-percent.tier-uncommon,
+.achievement-verifier-check.tier-uncommon { --achievement-tier: #68d98f; }
+.achievement-rank.tier-common,
+.achievement-percent.tier-common,
+.achievement-verifier-check.tier-common { --achievement-tier: #c2cbd4; }
+.achievement-rank[class*="tier-"],
+.achievement-percent[class*="tier-"] { color: var(--achievement-tier); }
+.achievement-verifier-check[class*="tier-"] {
+  background: color-mix(in srgb,var(--achievement-tier) 20%,transparent);
+  color: var(--achievement-tier);
+  box-shadow: 0 0 9px color-mix(in srgb,var(--achievement-tier) 24%,transparent);
+}
+.achievement-verifier-check.tier-apex {
+  background: linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93);
+  box-shadow: 0 0 10px #9b7eff35;
+}
+.achievement-rank.tier-apex,
+.achievement-percent.tier-apex { color: transparent; }
+.achievement-verifier-check.tier-apex { color: #071525; }
+body.light .achievement-rank.tier-mythic,
+body.light .achievement-percent.tier-mythic,
+body.light .achievement-verifier-check.tier-mythic { --achievement-tier: #b22141; }
+body.light .achievement-rank.tier-legendary,
+body.light .achievement-percent.tier-legendary,
+body.light .achievement-verifier-check.tier-legendary { --achievement-tier: #805d00; }
+body.light .achievement-rank.tier-epic,
+body.light .achievement-percent.tier-epic,
+body.light .achievement-verifier-check.tier-epic { --achievement-tier: #71339a; }
+body.light .achievement-rank.tier-rare,
+body.light .achievement-percent.tier-rare,
+body.light .achievement-verifier-check.tier-rare { --achievement-tier: #1d58ac; }
+body.light .achievement-rank.tier-uncommon,
+body.light .achievement-percent.tier-uncommon,
+body.light .achievement-verifier-check.tier-uncommon { --achievement-tier: #1e713e; }
+body.light .achievement-rank.tier-common,
+body.light .achievement-percent.tier-common,
+body.light .achievement-verifier-check.tier-common { --achievement-tier: #64717e; }
+.achievement-verifier-check svg {
+  display: block;
+  width: 72%;
+  height: 72%;
+  margin: 0;
+  transform: none;
+  transform-origin: center;
+}
+.achievement-verifier-check path { stroke-linecap: round; stroke-linejoin: round; }
+.verified-icon .clean-check { margin: 0; transform: rotate(45deg); transform-origin: center; }
+
+/* Match small header/version and editor-role labels to the shared tracking. */
+.brand-version,
+.editor-copy small { letter-spacing: .055em; }
 
 .kofi-button {
   display: grid;

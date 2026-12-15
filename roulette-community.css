@@ -470,9 +470,22 @@ body.light .roulette-community-rank.tier-common { color: #64717e; }
   padding-left: 0;
 }
 .roulette-community {
-  margin: 0;
-  padding: 28px 0 0;
+  margin: 0 -12px;
+  padding: 20px 0 0;
   border-top: 1px solid rgba(150, 180, 230, .18);
+  gap: 20px;
+}
+.roulette-community-heading {
+  align-items: center;
+  min-height: 46px;
+  margin: 0;
+}
+.roulette-community-heading h3 {
+  margin: 0;
+  line-height: 1.15;
+}
+.roulette-community-refresh {
+  align-self: center;
 }
 .roulette-community-detail-identity {
   grid-template-columns: auto minmax(0, 1fr);

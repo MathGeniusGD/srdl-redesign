@@ -229,8 +229,8 @@ function renderHistory() {
     const id = /^\d+$/.test(String(entry.id ?? liveLevel?.id ?? '')) ? String(entry.id ?? liveLevel.id) : '';
     const thumbnail = id ? '<img src="https://levelthumbs.prevter.me/thumbnail/' + id + '" alt="" loading="lazy" />' : '';
     return '<li><span class="roulette-history-thumb">' + thumbnail + '</span><span class="roulette-history-level"><b><span class="roulette-rank ' + rankTier(rank) + '">#' + (rank || '—') + '</span> · ' + escapeHtml(entry.name) +
-      '</b><small>Target ' + Number(entry.target) + '% · <b>Reached ' + Number(entry.achieved) +
-      '%</b></small></span><span class="roulette-history-percent">' + Number(entry.achieved) + '%</span></li>';
+      '</b><small>Target ' + Number(entry.target) + '%</small><b class="roulette-history-reached">Reached ' + Number(entry.achieved) +
+      '%</b></span><span class="roulette-history-percent">' + Number(entry.achieved) + '%</span></li>';
   }).join('');
   history.querySelectorAll('.roulette-history-thumb img').forEach((image) => image.addEventListener('error', () => image.remove(), { once: true }));
 }
