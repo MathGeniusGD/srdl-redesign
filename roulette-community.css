@@ -417,3 +417,55 @@ body.light .roulette-community-rank.tier-common { color: #64717e; }
   .roulette-community-score-legend b { font-size: .76rem; }
   .roulette-community-detail-identity b { font-size: 1.55rem; }
 }
+
+/* Center the weighting keys under their bar segments and align run details. */
+.roulette-community-score-legend > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  text-align: center;
+}
+.roulette-community-score-legend i {
+  flex: none;
+}
+.roulette-community-score-legend small { grid-column: auto; }
+.roulette-community th { letter-spacing: .025em; }
+.roulette-community-sort-note {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 14px;
+}
+.roulette-community-sort-note b { color: var(--text, #f2f5fb); }
+.roulette-community-detail-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.roulette-community-detail-player-rank {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid rgba(119, 168, 255, .2);
+  border-radius: 10px;
+  background: rgba(71, 126, 220, .16);
+  color: #75adff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.roulette-community-details-row ol {
+  list-style: none;
+  padding-left: 0;
+}
+.roulette-community-details-row li {
+  padding-left: 0;
+}
+@media (max-width: 760px) {
+  .roulette-community-detail-player { gap: 9px; }
+  .roulette-community-detail-player-rank { min-width: 42px; min-height: 40px; font-size: 1.05rem; }
+}
