@@ -13,11 +13,14 @@ const CUSTOM_FLAGS = {
   ghastly: { file: 'sprigatito-flag.jpeg', label: 'Sprigatito' },
   dreamlight: { file: 'mesmalie-flag.jpeg', label: 'Mesmalie' },
   jumanji: { file: 'assumption-flag.jpeg', label: 'Assumption University' },
+  rectic: { file: 'emo-pride-flag.jpeg', label: 'Emo Pride' },
+  killer: { file: 'nazi-flag.jpeg', label: 'National Socialist German Workers Party' },
+  hallow: { file: 'katy-tx-flag.jpeg', label: 'Katy, TX' },
+  vertex: { file: 'kentucky-flag.jpeg', label: 'Kentucky' },
 };
 
 // Everyone else gets a country flag (flag-icons classes). Format: [country code, display name].
 const COUNTRY_FLAGS = {
-  killer: ['de', 'Germany'],
   zenmode: ['il', 'Israel'],
   iconic: ['jm', 'Jamaica'],
   thegoldenbo: ['kp', 'North Korea'],
