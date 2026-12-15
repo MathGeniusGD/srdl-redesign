@@ -4229,3 +4229,42 @@ body.light .roulette-rank.tier-common,
 body.light .roulette-level-rank.tier-common {
   color: #64717e;
 }
+
+/* Recreated as a centered vector to keep the popup's verifier check crisp. */
+.level-modal .verified-icon {
+  display: grid;
+  place-items: center;
+}
+.level-modal .verified-icon .verified-check-svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  overflow: visible;
+}
+.level-modal .verified-icon .verified-check-svg path {
+  fill: none;
+  stroke: #062918;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Make the roulette shortcut cards easier to read and tap. */
+.roulette-stat-button {
+  min-width: 205px;
+  padding: 14px 18px;
+  column-gap: 16px;
+}
+.roulette-stat-button > span { font-size: 10px; }
+.roulette-stat-button strong { font-size: 27px; }
+.roulette-stat-button small { font-size: 12px; }
+@media (max-width: 560px) {
+  .roulette-stat-button { min-width: 0; padding: 11px 12px; }
+  .roulette-stat-button strong { font-size: 23px; }
+  .roulette-stat-button small { font-size: 11px; }
+}
+
+/* Slight optical adjustment for the Stats Viewer verification badges. */
+.players-view .achievement-verifier-check svg {
+  transform: translateX(-1.5px) !important;
+}

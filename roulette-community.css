@@ -578,3 +578,17 @@ body.light .roulette-community-score,
 body.light .roulette-community-percent {
   color: #80631b;
 }
+
+/* Larger, consistent typography for the run selector and submission action. */
+.roulette-community-card h4 { font-size: 1.2rem; }
+.roulette-community-field { font-size: 1rem; }
+.roulette-community-field select,
+.roulette-community-field select option {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+}
+.roulette-community-field select { min-height: 52px; }
+.roulette-community-card .primary-button {
+  padding: 12px 16px;
+  font-size: 1rem;
+}
