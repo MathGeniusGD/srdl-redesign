@@ -3989,3 +3989,29 @@ footer .inspiration-link:focus-visible {
   .roulette-history-card { height: auto !important; }
 }
 
+/* Keep roulette heading, stat buttons, and game panels evenly spaced. */
+.roulette-view {
+  display: grid;
+  gap: 22px;
+}
+.roulette-view .content-heading { margin: 0; }
+.roulette-stats-bar { margin: 0; }
+
+.kofi-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.kofi-button svg { width: 21px; height: 21px; overflow: visible; }
+.kofi-cup {
+  fill: none;
+  stroke: #77a8ff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kofi-heart { fill: #ff6b75; }
+

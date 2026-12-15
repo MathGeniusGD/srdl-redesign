@@ -427,6 +427,9 @@ body.light .roulette-community-rank.tier-common { color: #64717e; }
   gap: 3px;
   text-align: center;
 }
+.roulette-community-score-legend {
+  grid-template-columns: 50% 30% 20%;
+}
 .roulette-community-score-legend i {
   flex: none;
 }
@@ -465,7 +468,36 @@ body.light .roulette-community-rank.tier-common { color: #64717e; }
 .roulette-community-details-row li {
   padding-left: 0;
 }
+.roulette-community {
+  margin: 0;
+  padding: 28px 0 0;
+  border-top: 1px solid rgba(150, 180, 230, .18);
+}
+.roulette-community-detail-identity {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 4px;
+}
+.roulette-community-detail-identity > .roulette-community-detail-player-rank {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  min-width: 60px;
+  min-height: 0;
+  font-size: 1.35rem;
+}
+.roulette-community-detail-identity > b {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+}
+.roulette-community-detail-identity > span:not(.roulette-community-detail-player-rank) {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+}
 @media (max-width: 760px) {
-  .roulette-community-detail-player { gap: 9px; }
-  .roulette-community-detail-player-rank { min-width: 42px; min-height: 40px; font-size: 1.05rem; }
+  .roulette-community-detail-identity { column-gap: 9px; }
+  .roulette-community-detail-identity > .roulette-community-detail-player-rank { min-width: 48px; font-size: 1.05rem; }
 }
