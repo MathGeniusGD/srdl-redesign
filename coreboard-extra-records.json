@@ -36,8 +36,7 @@
     {
       "user": "FireXY",
       "level": "Jigsaw",
-      "startPercent": 21,
-      "endPercent": 100,
+      "percent": 77,
       "harderAnchor": "Tartarus",
       "easierAnchor": "Delta",
       "anchorPosition": 0.666666,
