@@ -368,10 +368,14 @@ async function route(request, env) {
   if (pathname === "/api/auth/me" && request.method === "GET") {
     const auth = await requireUser(request, env);
     if (!auth) return json({ user: null, isAdmin: false });
+    const submitted = await env.DB.prepare(
+      "SELECT id FROM roulette_runs WHERE discord_id = ?"
+    ).bind(auth.session.sub).all();
     return json({
       user: { id: auth.session.sub, username: auth.session.username, avatar: auth.session.avatar },
       account: auth.account,
       isAdmin: adminIds(env).has(auth.session.sub),
+      submittedRunIds: (submitted.results || []).map((row) => String(row.id)),
     });
   }
 

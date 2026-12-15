@@ -36,7 +36,8 @@ async function api(path, options = {}) {
 function localFinishedRuns() {
   try {
     const saved = JSON.parse(localStorage.getItem(RUN_STORAGE_KEY) || "null");
-    return (Array.isArray(saved?.runs) ? saved.runs : []).filter((run) => finished(run) && Array.isArray(run.history) && run.history.length);
+    const submitted = new Set((accountSnapshot?.submittedRunIds || []).map(String));
+    return (Array.isArray(saved?.runs) ? saved.runs : []).filter((run) => finished(run) && Array.isArray(run.history) && run.history.length && !submitted.has(String(run.id)));
   } catch {
     return [];
   }
@@ -54,12 +55,12 @@ function renderIdentity() {
     return;
   }
 
-  let body = `<p>Signed in as <b>${esc(user.username)}</b> <button class="roulette-community-link-button" data-action="logout" type="button">Sign out</button></p>`;
+  let body = `<p>Signed in as <b>${esc(user.username)}</b> <button class="roulette-community-link-button" data-action="logout" type="button">Sign Out</button></p>`;
   if (account?.link_status === "approved" && account?.linked_player_name) {
     body += `<p class="roulette-community-status success">Linked to <b>${esc(account.linked_player_name)}</b>. You can submit your saved runs.</p>`;
     const runs = localFinishedRuns();
     body += runs.length
-      ? `<label class="roulette-community-field">Finished run<select id="roulette-submit-run">${runs.map((run) => `<option value="${esc(run.id)}">${esc(runOptionLabel(run))}</option>`).join("")}</select></label><button class="primary-button" id="roulette-submit-run-button" type="button">Submit run to leaderboard <span>↑</span></button>`
+      ? `<label class="roulette-community-field">Finished Run<select id="roulette-submit-run">${runs.map((run) => `<option value="${esc(run.id)}">${esc(runOptionLabel(run))}</option>`).join("")}</select></label><button class="primary-button" id="roulette-submit-run-button" type="button">Submit run to leaderboard <span>↑</span></button>`
       : '<p class="roulette-community-status">No finished local runs are saved in this browser yet.</p>';
   } else if (account?.link_status === "pending" && account?.linked_player_name) {
     body += `<p class="roulette-community-status">Player link request pending admin approval: <b>${esc(account.linked_player_name)}</b></p>`;
@@ -73,7 +74,7 @@ function renderIdentity() {
 function renderAdmin() {
   const host = $("#roulette-community-admin");
   if (!accountSnapshot?.isAdmin) { host.innerHTML = ""; return; }
-  host.innerHTML = '<h4>Player link requests</h4><div class="roulette-community-requests">Loading…</div>';
+  host.innerHTML = '<h4>Player Link Requests</h4><div class="roulette-community-requests">Loading…</div>';
   api("/api/admin/link-requests").then(({ requests }) => {
     const list = $(".roulette-community-requests");
     if (!list) return;
@@ -97,7 +98,7 @@ async function renderLeaderboard() {
     const personalSection = personalBest
       ? `<tr class="roulette-community-personal-divider"><td colspan="7">Your best run outside the Top 20</td></tr>${row(personalBest, true)}`
       : "";
-    host.innerHTML = `<div class="roulette-community-sort-note">All submitted runs are saved. Showing the Top 20 player bests${personalBest ? " plus your best outside the Top 20" : ""} · ${Number(totalPlayers)} ranked players</div><div class="roulette-community-score-method"><b>Run score</b> = 50% reach + 30% levels passed (out of 100) + 20% difficulty. Difficulty uses the average rank of cleared levels; #1 is hardest.</div><div class="roulette-community-table-wrap"><table><thead><tr><th>#</th><th>PLAYER</th><th>SCORE</th><th>REACH</th><th>AVG. CLEARED RANK</th><th>LEVELS PASSED</th><th></th></tr></thead><tbody>${entries.map((entry) => row(entry)).join("")}${personalSection}</tbody></table></div>`;
+    host.innerHTML = `<div class="roulette-community-sort-note">All submitted runs are saved. Showing the Top 20 player bests${personalBest ? " plus your best outside the Top 20" : ""} · ${Number(totalPlayers)} ranked players</div><div class="roulette-community-score-method"><div class="roulette-community-score-composition" role="img" aria-label="Run score weighting: Reach 50 percent, Levels Passed 30 percent, Difficulty 20 percent"><span class="roulette-community-score-segment reach">50%</span><span class="roulette-community-score-segment passed">30%</span><span class="roulette-community-score-segment difficulty">20%</span></div><div class="roulette-community-score-legend"><span><i class="reach"></i><b>Reach</b><small>50% of score</small></span><span><i class="passed"></i><b>Levels Passed</b><small>30% of score</small></span><span><i class="difficulty"></i><b>Difficulty</b><small>20% of score</small></span></div></div><div class="roulette-community-table-wrap"><table><thead><tr><th>#</th><th>PLAYER</th><th>SCORE</th><th>REACH</th><th>AVG. LEVEL DIFFICULTY</th><th>LEVELS PASSED</th><th></th></tr></thead><tbody>${entries.map((entry) => row(entry)).join("")}${personalSection}</tbody></table></div>`;
   } catch (error) {
     host.innerHTML = `<div class="roulette-community-loading error">${esc(error.message)}</div>`;
   }
@@ -112,7 +113,7 @@ function mount() {
   mounted = true;
   const section = document.createElement("section");
   section.className = "roulette-community";
-  section.innerHTML = `<div class="roulette-community-heading"><div><span class="roulette-kicker">COMMUNITY</span><h3>Roulette Leaderboard</h3><p>Best submitted run per player. Runs are self-reported; player names require admin approval.</p></div><button class="roulette-community-refresh" data-action="refresh" type="button">Refresh</button></div><div class="roulette-community-columns"><section class="roulette-community-card"><h4>Discord account</h4><div id="roulette-community-account">Checking sign-in…</div></section><section class="roulette-community-card roulette-community-admin" id="roulette-community-admin"></section></div><section class="roulette-community-card"><div id="roulette-community-board"></div></section>`;
+  section.innerHTML = `<div class="roulette-community-heading"><div><h3>Roulette Leaderboard</h3><p>Best submitted run per player. Runs are self-reported; player names require admin approval.</p></div><button class="roulette-community-refresh" data-action="refresh" type="button">Refresh</button></div><div class="roulette-community-columns"><section class="roulette-community-card"><h4 class="roulette-community-discord-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.1a18.5 18.5 0 0 0-4.6-1.4l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.5 18.5 0 0 0-4.6 1.4C1.4 9.3.6 13.4 1 17.5a18.7 18.7 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.7 18.7 0 0 0 5.7-2.9c.5-4.8-.8-8.8-3.3-12.4ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>Discord Account</h4><div id="roulette-community-account">Checking sign-in…</div></section><section class="roulette-community-card roulette-community-admin" id="roulette-community-admin"></section></div><section class="roulette-community-card"><div id="roulette-community-board"></div></section>`;
   $("#roulette .roulette-layout").insertAdjacentElement("afterend", section);
   section.addEventListener("click", onAction);
   renderLeaderboard();
@@ -161,7 +162,9 @@ async function onAction(event) {
       const run = localFinishedRuns().find((entry) => entry.id === id);
       if (!run) throw new Error("That finished run is no longer saved in this browser.");
       await api("/api/runs", { method: "POST", body: JSON.stringify({ run }) });
+      accountSnapshot.submittedRunIds = [...new Set([...(accountSnapshot.submittedRunIds || []), String(id)])];
       button.textContent = "Submitted!";
+      renderIdentity();
       await renderLeaderboard();
     } else if (action === "review-link") {
       await api("/api/admin/link-requests", { method: "POST", body: JSON.stringify({ discordId: button.dataset.discordId, decision: button.dataset.decision }) });

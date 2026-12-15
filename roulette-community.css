@@ -346,3 +346,74 @@ body.light .roulette-community-rank.tier-common { color: #64717e; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Leaderboard score weighting graphic and account heading polish. */
+.roulette-community-score-method {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 18px;
+}
+.roulette-community-score-composition {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(150, 180, 230, .18);
+  border-radius: 999px;
+  background: rgba(3, 10, 22, .35);
+}
+.roulette-community-score-segment {
+  display: grid;
+  place-items: center;
+  color: #071525;
+  font-size: .68rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.roulette-community-score-segment.reach { width: 50%; background: #4c8dff; }
+.roulette-community-score-segment.passed { width: 30%; background: #66d49a; }
+.roulette-community-score-segment.difficulty { width: 20%; background: #c585f4; }
+.roulette-community-score-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.roulette-community-score-legend > span {
+  display: grid;
+  grid-template-columns: 9px minmax(0, auto);
+  align-items: center;
+  column-gap: 7px;
+  row-gap: 1px;
+  min-width: 0;
+}
+.roulette-community-score-legend i {
+  grid-row: 1 / span 2;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.roulette-community-score-legend i.reach { background: #4c8dff; }
+.roulette-community-score-legend i.passed { background: #66d49a; }
+.roulette-community-score-legend i.difficulty { background: #c585f4; }
+.roulette-community-score-legend b { color: var(--text, #f2f5fb); font-size: .86rem; }
+.roulette-community-score-legend small { grid-column: 2; color: var(--muted, #a8b4c9); font-size: .74rem; }
+.roulette-community-discord-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.roulette-community-discord-title svg {
+  width: 23px;
+  height: 23px;
+  flex: none;
+  fill: #7ea9ff;
+  filter: drop-shadow(0 3px 8px rgba(73, 133, 255, .22));
+}
+.roulette-community-detail-identity b { font-size: 2rem; line-height: 1.1; }
+.roulette-community-detail-total strong { font-size: 2rem; }
+.roulette-community-score-card-top span { letter-spacing: .025em; }
+@media (max-width: 760px) {
+  .roulette-community-score-legend { gap: 8px; }
+  .roulette-community-score-legend b { font-size: .76rem; }
+  .roulette-community-detail-identity b { font-size: 1.55rem; }
+}

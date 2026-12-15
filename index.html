@@ -51,12 +51,12 @@
       <section class="coreboard-view page-shell hidden" id="coreboard"><div class="content-heading"><div><h2>CoreBoard</h2><p>Ranks players by their strongest fractional placements, with progress-adjusted points shown alongside.</p></div><span class="updated">TOP 10 ACHIEVEMENTS · LOWER CORE SCORE IS STRONGER</span></div><div class="coreboard-intro"><div class="coreboard-method"><div class="eyebrow">HOW THE SCORE WORKS</div><h3>Ten best achievements. One Core Score.</h3><p>Each player's ten strongest distinct achievements are converted to fractional placements and combined with the original inverse cube root mean. Lower Core Scores rank higher. CoreBoard Points are displayed separately for these same records.</p></div><div class="coreboard-note"><span class="note-icon">↘</span><div><b>Progress point rule</b><p>There is no qualify cutoff. Progress earns points proportionally up to 90% of the level value at 99%; a 100% clear earns the full value. Fractional placements continue to determine Core Score.</p></div></div></div><div class="coreboard-table-wrap"><div class="coreboard-table-head"><span>RANK</span><span>PLAYER</span><span>CORE SCORE</span><span>CORE POINTS</span><span>TOP 10 ACHIEVEMENTS</span></div><div id="coreboard-list"><div class="loading-panel">Loading SRDL player data…</div></div></div><p class="coreboard-footnote">Core Score keeps the original fractional-placement formula. CoreBoard Points show the progress-adjusted value of each counted achievement; they do not replace the Core Score.</p></section>
 
       <section class="roulette-view page-shell hidden" id="roulette">
-        <div class="content-heading"><div><h2 id="roulette-game-title">SDL Extreme Demon Roulette</h2><p>Clear one randomly chosen level at each target, from 1% up to 100%.</p></div></div>
+        <div class="content-heading roulette-page-heading"><div><h2 id="roulette-game-title">SDL Extreme Demon Roulette</h2></div></div>
         <div class="roulette-stats-bar"><button class="roulette-stat-button" id="roulette-high-score" type="button"><span>HIGH SCORE</span><strong id="roulette-high-score-value">—</strong><small>View best run</small></button><button class="roulette-stat-button" id="roulette-run-history" type="button"><span>RUN HISTORY</span><strong id="roulette-run-count">0</strong><small>View every attempt</small></button></div>
         <div class="roulette-layout">
           <section class="roulette-game-card" aria-labelledby="roulette-game-title">
             <div class="roulette-list-options" id="roulette-list-options">
-              <div><span class="roulette-kicker">LEVEL POOLS</span><p>Choose which ranks can appear in this run.</p></div>
+              <div><span class="roulette-kicker">CHOOSE YOUR DIFFICULTY</span><p>Select which levels can appear in your roulette run.</p></div>
               <label><input id="roulette-main" type="checkbox" checked /> <span>Main <small>1–75</small></span></label>
               <label><input id="roulette-extended" type="checkbox" checked /> <span>Extended <small>76–300</small></span></label>
               <label><input id="roulette-legacy" type="checkbox" /> <span>Legacy <small>301+</small></span></label>
@@ -70,11 +70,11 @@
               <div class="roulette-active-heading"><div><span class="roulette-kicker">CURRENT TARGET</span><strong id="roulette-target">1%</strong></div><div class="roulette-current-step"><b id="roulette-highest">0%</b><small>highest reached</small></div></div>
               <div class="roulette-progress-track" role="progressbar" aria-label="Roulette progress toward 100 percent" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="roulette-progress-fill"></span></div>
               <div class="roulette-level-card" id="roulette-level-card"></div>
-              <label class="roulette-percent-field" for="roulette-achieved">Best progress on this level
+              <label class="roulette-percent-field" for="roulette-achieved">Enter your progress (%):
                 <span class="roulette-percent-input"><input id="roulette-achieved" type="number" min="1" max="100" step="1" value="1" inputmode="numeric" /><b>%</b></span>
               </label>
               <p class="roulette-feedback" id="roulette-feedback" role="status"></p>
-              <div class="roulette-actions"><button class="primary-button roulette-done-button" id="roulette-done" type="button">Record progress &amp; draw next level <span>→</span></button><button class="roulette-give-up" id="roulette-give-up" type="button">Give up</button></div>
+              <div class="roulette-actions"><button class="primary-button roulette-done-button" id="roulette-done" type="button">Record Progress &amp; Draw Next Level <span>→</span></button><button class="roulette-give-up" id="roulette-give-up" type="button">Give Up</button></div>
               <p class="roulette-autosave">Your run saves automatically in this browser.</p>
             </div>
             <div class="roulette-ended hidden" id="roulette-ended" role="status"><span class="roulette-kicker" id="roulette-ended-kicker">RUN OVER</span><h3 id="roulette-ended-title">Run complete</h3><p id="roulette-ended-message"></p><button class="primary-button" id="roulette-new-run" type="button">Start a new run <span>⟳</span></button></div>

@@ -1,9 +1,15 @@
-Roulette run-details score display update
+SDL roulette interface and leaderboard update
 
-Replace these two existing files in the website repository with the matching files in this folder:
+Replace these files at the matching paths in MathGeniusGD/srdl-redesign:
+
+Website files:
+- index.html
+- styles.css
+- js/views/roulette.js
+
+Cloudflare Worker files (repository root):
+- worker.js
 - roulette-community.js
 - roulette-community.css
 
-No Worker, database, migration, or environment-variable changes are needed. Commit the two replacements and deploy the website as usual.
-
-The run detail view now presents the player and total score in a right-aligned score panel, with Reach, Levels Passed, and Difficulty shown as separate weighted cards. Each card includes its weight, value, visual meter, and contribution to the final score.
+Keep the rest of the repository and your existing Cloudflare secrets/bindings. After committing, let the connected Cloudflare deployment finish. No D1 migration or SQL changes are needed. The Worker now returns the IDs of runs already submitted by the signed-in Discord account, so those runs disappear from the Finished Run dropdown on this browser and other signed-in browsers. The interface update also changes the roulette labels, centers the page heading, hides the success notice, and keeps the level-history panel the same height as the active game panel on desktop.
