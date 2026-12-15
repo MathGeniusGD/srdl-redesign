@@ -3,10 +3,18 @@
   "name": "srdl-redesign",
   "main": "./worker.js",
   "compatibility_date": "2026-12-15",
+  "keep_vars": true,
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"],
     "not_found_handling": "single-page-application"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "srdl-roulette",
+      "database_id": "4ef5b1b1-d05e-4431-a1d9-2b98bbd3b900"
+    }
+  ]
 }
