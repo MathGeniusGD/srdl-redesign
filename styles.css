@@ -4036,6 +4036,40 @@ footer .inspiration-link:focus-visible {
 }
 .coreboard-method > .eyebrow { letter-spacing: .055em; }
 
+/* Keep the copy action's label aligned with the site's small-label tracking. */
+.copy-id-button,
+.copy-id-button span { letter-spacing: .055em; }
+
+/* Keep the demonlist verifier mark independent from Stats Viewer badges. */
+.level-modal .verified-icon {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.level-modal .verified-icon .clean-check {
+  display: block;
+  width: 7px;
+  height: 10px;
+  margin: 0;
+  border-width: 0 2.7px 2.7px 0;
+  transform: translate(-1px, -1px) rotate(45deg);
+  transform-origin: center;
+}
+
+/* Stats Viewer: use the vivid tier color for the badge and a dark check. */
+.achievement-verifier-check[class*="tier-"] {
+  background: var(--achievement-tier);
+  color: #071525;
+  box-shadow: 0 0 9px color-mix(in srgb,var(--achievement-tier) 35%,transparent);
+}
+.achievement-verifier-check[class*="tier-"] path {
+  stroke: currentColor;
+}
+.achievement-verifier-check.tier-apex {
+  background: linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93);
+  color: #071525;
+}
+
 /* Stats Viewer achievements use the same difficulty colors as their SDL ranks. */
 .achievement-rank.tier-apex,
 .achievement-percent.tier-apex {
