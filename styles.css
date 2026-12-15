@@ -4266,5 +4266,5 @@ body.light .roulette-level-rank.tier-common {
 
 /* Slight optical adjustment for the Stats Viewer verification badges. */
 .players-view .achievement-verifier-check svg {
-  transform: translateX(-1.5px) !important;
+  transform: translateX(-0.5px) !important;
 }
