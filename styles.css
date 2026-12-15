@@ -4166,3 +4166,31 @@ body.light .achievement-verifier-check.tier-common { --achievement-tier: #64717e
 }
 .kofi-heart { fill: #ff6b75; }
 
+
+/* Final overrides: larger level-popup check; bright Stats Viewer badge, dark check. */
+.level-modal .verified-icon {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.level-modal .verified-icon .clean-check {
+  display: block;
+  width: 10px;
+  height: 15px;
+  margin: 0;
+  border-width: 0 3.5px 3.5px 0;
+  transform: translate(-1.5px, -1px) rotate(45deg);
+  transform-origin: center;
+}
+.achievement-verifier-check[class*="tier-"] {
+  background: var(--achievement-tier) !important;
+  color: #071525 !important;
+  box-shadow: 0 0 9px color-mix(in srgb,var(--achievement-tier) 36%,transparent);
+}
+.achievement-verifier-check[class*="tier-"] svg path {
+  stroke: currentColor !important;
+}
+.achievement-verifier-check.tier-apex {
+  background: linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93) !important;
+  color: #071525 !important;
+}
