@@ -629,3 +629,13 @@ body.light .roulette-community-player-link:focus-visible {
   font-weight: 800;
   text-align: left;
 }
+
+/* Preserve the larger player-name size in expanded run details. */
+.roulette-community-card .roulette-community-detail-identity button.roulette-community-player-link {
+  font: 800 2rem/1.1 'DM Sans', sans-serif;
+}
+@media (max-width: 760px) {
+  .roulette-community-card .roulette-community-detail-identity button.roulette-community-player-link {
+    font-size: 1.55rem;
+  }
+}
