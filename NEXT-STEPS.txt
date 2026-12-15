@@ -1,0 +1,36 @@
+SRDL Roulette leaderboard: install guide
+
+This patch adds Discord login, an admin-approved Stats Viewer name link, run submissions, and a public best-run leaderboard. The leaderboard uses this order: highest percentage reached first; hardest average current SRDL rank next (lower rank is harder); levels passed next. It displays one best run per player.
+
+Before applying
+- Work in MathGeniusGD/srdl-redesign.
+- Use server-demonlist.xyz for the site and Discord callback. Do not test OAuth from the workers.dev hostname because the callback URL must match the Discord Developer Portal redirect URI.
+- Keep DISCORD_CLIENT_SECRET and SESSION_SECRET as Cloudflare secrets. The Worker expects SESSION_SECRET to be at least 32 characters. ADMIN_DISCORD_IDS is a comma-separated list of Discord numeric user IDs.
+- The SQL migration was already run manually in D1 Console. Do not run it again now; keep the migration file in the repository for tracked schema history.
+
+Files to add or replace in the repository root
+1. Replace worker.js with this bundle's worker.js.
+2. Replace wrangler.jsonc with this bundle's wrangler.jsonc (it includes the database ID and DB binding).
+3. Replace .assetsignore with this bundle's .assetsignore.
+4. Add roulette-community.js and roulette-community.css to the repository root.
+5. Keep migrations/0001_create_roulette_leaderboard.sql in a migrations folder at the root. It was already executed; no need to paste it into D1 again.
+
+Two small index.html edits
+A. In the head section, immediately after the existing styles.css link, add:
+   <link rel="stylesheet" href="roulette-community.css" />
+B. At the bottom of body, immediately after the existing app.js module script, add:
+   <script type="module" src="roulette-community.js"></script>
+
+Deploy
+- If Cloudflare Workers Builds is connected to this GitHub repository, commit the files to its production branch and let the build deploy.
+- If the Worker is not connected to GitHub Builds, deploy from a local clone of the repository root using Wrangler: npx wrangler@latest login, then npx wrangler@latest deploy. The existing Worker name is srdl-redesign.
+- Do not create a second Worker or change nameservers.
+
+After deployment
+1. Open https://server-demonlist.xyz/api/health and confirm databaseBound is true.
+2. Open https://server-demonlist.xyz/api/db-check and confirm ok is true.
+3. Visit https://server-demonlist.xyz/#roulette and select Sign in with Discord.
+4. Sign in, choose your Stats Viewer name, and submit a link request. An account whose Discord ID appears in ADMIN_DISCORD_IDS can approve requests in the new Roulette Leaderboard panel.
+5. After approval, finish a roulette run in that browser and select Submit run to leaderboard. The run is self-reported: the Worker checks that levels and progress sequence match the current SRDL list/game rules, but it cannot verify gameplay footage.
+
+The GitHub connector used here can read the repository but could not create or push a branch, so the files must be applied to GitHub by you.

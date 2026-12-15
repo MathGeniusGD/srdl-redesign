@@ -16,3 +16,9 @@ Do not create a second Worker or change domain nameservers. After the Worker wit
 - GET /api/db-check (runs SELECT 1 after DB is bound)
 
 This is only the Worker/D1 foundation. Discord OAuth and leaderboard submission endpoints are a subsequent step. The D1 database ID and Discord secrets should be added through Cloudflare configuration; never commit secrets to GitHub.
+
+Database schema
+
+The migrations/0001_create_roulette_leaderboard.sql file defines the starter schema for Discord accounts/player-link approval, runs, and per-level progress. To apply it manually: Cloudflare dashboard > D1 SQL database > srdl-roulette > Console; paste the contents of that SQL file and select Execute. It only creates tables/indexes and does not insert, update, or delete user records.
+
+The Wrangler config now includes the existing D1 database ID and migrations directory. Future deployments will keep the D1 binding in source control.
