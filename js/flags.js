@@ -18,13 +18,15 @@ const CUSTOM_FLAGS = {
   hallow: { file: 'katy-tx-flag.jpeg', label: 'Katy, TX' },
   vertex: { file: 'kentucky-flag.jpeg', label: 'Kentucky' },
   zyphyr: { file: 'brewers-flag.jpeg', label: 'Milwaukee Brewers' },
+  nothunter: { file: 'north-carolina-flag.webp', label: 'North Carolina' },
+  jamar: { file: 'iowa-flag.webp', label: 'Iowa' }
 };
 
 // Everyone else gets a country flag (flag-icons classes). Format: [country code, display name].
 const COUNTRY_FLAGS = {
   xeiro: ['il', 'Israel'],
   killer: ['de', 'Germany'],
-  proudgirafee: ['mx', 'Mexico'],
+  proudgiraffe: ['mx', 'Mexico'],
   iconic: ['jm', 'Jamaica'],
   thegoldenbo: ['kp', 'North Korea'],
   altaspooneus: ['mz', 'Mozambique'],
