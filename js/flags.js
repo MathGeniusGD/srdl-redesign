@@ -5,7 +5,7 @@ const CUSTOM_FLAGS = {
   matsuba: { file: 'native-american-flag.webp', label: 'Indigenous Peoples of North America' },
   firexy: { file: 'gay-men-flag.webp', label: 'Gay Men Pride' },
   hydra: { file: 'super-straight-flag.png', label: 'Super-Straight' },
-  draconyx: { file: 'ohio-flag.png', label: 'Ohio' },
+  draconyx: { file: 'ohio-flag.webp', label: 'Ohio' },
   fusion425: { file: 'humilau-city-flag.png', label: 'Humilau City' },
   mathgenius: { file: 'dashword-flag.jpeg', label: 'Dashword' },
   blaze: { file: 'brat-flag.png', label: 'BRAT' },
