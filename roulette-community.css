@@ -429,6 +429,7 @@ body.light .roulette-community-rank.tier-common { color: #64717e; }
 }
 .roulette-community-score-legend {
   grid-template-columns: 50% 30% 20%;
+  gap: 0;
 }
 .roulette-community-score-legend i {
   flex: none;

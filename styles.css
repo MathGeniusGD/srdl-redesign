@@ -3996,6 +3996,9 @@ footer .inspiration-link:focus-visible {
 }
 .roulette-view .content-heading { margin: 0; }
 .roulette-stats-bar { margin: 0; }
+.roulette-feedback:empty { display: none; }
+.roulette-history-heading .roulette-kicker { letter-spacing: .025em; }
+.roulette-history-level small b { color: var(--text); font-weight: 800; }
 
 .kofi-button {
   display: grid;

@@ -174,6 +174,7 @@ async function onAction(event) {
       const cell = row?.querySelector("td");
       if (!row || !cell) return;
       if (!row.classList.contains("hidden")) { row.classList.add("hidden"); return; }
+      document.querySelectorAll(".roulette-community-details-row:not(.hidden)").forEach((openRow) => openRow.classList.add("hidden"));
       const { run, levels } = await api("/api/runs/" + encodeURIComponent(button.dataset.runId));
       const overallRank = Number(button.closest("tr")?.querySelector("td")?.textContent) || 0;
       const reach = Math.max(0, Math.min(100, Number(run.furthest_target) || 0));
