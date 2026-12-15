@@ -172,7 +172,15 @@ async function onAction(event) {
       if (!row || !cell) return;
       if (!row.classList.contains("hidden")) { row.classList.add("hidden"); return; }
       const { run, levels } = await api("/api/runs/" + encodeURIComponent(button.dataset.runId));
-      cell.innerHTML = `<b>${esc(run.player_name)} · ${Number(run.furthest_target)}% Reached · Score ${Number(run.score).toFixed(2)}</b><p class="roulette-community-score-breakdown">Depth ${Number(run.furthest_target)} × 50% + cleared levels ${Number(run.levels_passed)}/100 × 30% + difficulty ${Number(run.difficulty_score).toFixed(1)}/100 × 20%</p><ol>${levels.map((level) => `<li><span class="roulette-community-level-title"><b class="roulette-community-rank ${rankTier(Number(level.level_rank))}">#${Number(level.level_rank)}</b><span class="roulette-community-level-name">${esc(level.level_name)}</span></span><span>Target ${Number(level.target_percent)}% · <b class="${level.passed ? "" : "failed"}">${level.passed ? "Reached " : "Failed at "}${Number(level.achieved_percent)}%</b></span></li>`).join("")}</ol>`;
+      const reach = Math.max(0, Math.min(100, Number(run.furthest_target) || 0));
+      const cleared = Math.max(0, Math.min(100, Number(run.levels_passed) || 0));
+      const difficulty = Math.max(0, Math.min(100, Number(run.difficulty_score) || 0));
+      const scoreParts = [
+        { label: "Reach", value: `${reach}%`, detail: "highest progress reached", weight: 50, progress: reach, points: reach * 0.5 },
+        { label: "Levels passed", value: `${cleared} / 100`, detail: "roulette levels cleared", weight: 30, progress: cleared, points: cleared * 0.3 },
+        { label: "Difficulty", value: `${difficulty.toFixed(1)} / 100`, detail: "average rank of cleared levels", weight: 20, progress: difficulty, points: difficulty * 0.2 },
+      ];
+      cell.innerHTML = `<div class="roulette-community-detail-header"><div class="roulette-community-detail-identity"><b>${esc(run.player_name)}</b><span>${Number(run.furthest_target)}% Reached</span></div><div class="roulette-community-detail-total"><span>RUN SCORE</span><strong>${Number(run.score).toFixed(2)}</strong><small>out of 100</small></div></div><div class="roulette-community-score-breakdown">${scoreParts.map((part) => `<div class="roulette-community-score-card"><div class="roulette-community-score-card-top"><span>${part.label}</span><b>${part.weight}% weight</b></div><strong>${part.value}</strong><small>${part.detail}</small><div class="roulette-community-score-meter" role="progressbar" aria-label="${part.label} score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${part.progress}"><span style="width:${part.progress}%"></span></div><small class="roulette-community-score-points">${part.points.toFixed(2)} score points</small></div>`).join("")}</div><ol>${levels.map((level) => `<li><span class="roulette-community-level-title"><b class="roulette-community-rank ${rankTier(Number(level.level_rank))}">#${Number(level.level_rank)}</b><span class="roulette-community-level-name">${esc(level.level_name)}</span></span><span>Target ${Number(level.target_percent)}% · <b class="${level.passed ? "" : "failed"}">${level.passed ? "Reached " : "Failed at "}${Number(level.achieved_percent)}%</b></span></li>`).join("")}</ol>`;
       row.classList.remove("hidden");
     }
   } catch (error) {

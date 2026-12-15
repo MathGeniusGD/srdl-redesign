@@ -229,3 +229,120 @@ body.light .roulette-community-rank.tier-common { color: #64717e; }
 @media (max-width: 760px) {
   .roulette-community table { min-width: 760px; }
 }
+
+/* Run detail score summary and its three weighted components. */
+.roulette-community-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+.roulette-community-detail-identity {
+  display: grid;
+  gap: 4px;
+}
+.roulette-community-detail-identity b {
+  color: var(--text, #f2f5fb);
+  font-size: 1.2rem;
+}
+.roulette-community-detail-identity span,
+.roulette-community-detail-total small {
+  color: var(--muted, #a8b4c9);
+}
+.roulette-community-detail-total {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  padding: 10px 16px;
+  border: 1px solid rgba(240, 199, 87, .24);
+  border-radius: 14px;
+  background: rgba(240, 199, 87, .07);
+  text-align: right;
+}
+.roulette-community-detail-total > span {
+  color: var(--muted, #a8b4c9);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.roulette-community-detail-total strong {
+  color: #f0d99a;
+  font-size: 2rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.roulette-community-score-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 20px;
+  color: inherit;
+  font-size: inherit;
+}
+.roulette-community-score-card {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(150, 180, 230, .14);
+  border-radius: 13px;
+  background: rgba(3, 10, 22, .26);
+}
+.roulette-community-score-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.roulette-community-score-card-top span {
+  color: var(--muted, #a8b4c9);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.roulette-community-score-card-top b {
+  color: #91b8ff;
+  font-size: .74rem;
+  white-space: nowrap;
+}
+.roulette-community-score-card > strong {
+  color: var(--text, #f2f5fb);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.roulette-community-score-card > small {
+  color: var(--muted, #a8b4c9);
+  line-height: 1.4;
+}
+.roulette-community-score-meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(150, 180, 230, .14);
+}
+.roulette-community-score-meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3980f4, #8bbaff);
+}
+.roulette-community-score-card > .roulette-community-score-points {
+  color: #f0d99a;
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .roulette-community-detail-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .roulette-community-detail-total {
+    justify-items: start;
+    text-align: left;
+  }
+  .roulette-community-score-breakdown {
+    grid-template-columns: 1fr;
+  }
+}

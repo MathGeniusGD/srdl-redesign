@@ -1,19 +1,9 @@
-Roulette leaderboard scoring and Top 20 update
+Roulette run-details score display update
 
-Replace these three files in the root of MathGeniusGD/srdl-redesign:
-- worker.js
+Replace these two existing files in the website repository with the matching files in this folder:
 - roulette-community.js
 - roulette-community.css
 
-Then commit to the Cloudflare production branch and wait for deployment. No index.html edits, Cloudflare variable changes, or D1 migration are required.
+No Worker, database, migration, or environment-variable changes are needed. Commit the two replacements and deploy the website as usual.
 
-Behavior:
-- Every unique submitted run remains stored in D1.
-- The public table shows each player's best run, limited to the Top 20.
-- A signed-in, approved player outside the Top 20 sees their best run after the Top 20 with their actual overall rank.
-- The leaderboard refreshes after a successful submission.
-- Difficulty score is 0–100 based on the average SRDL rank of cleared levels: rank #1 maps to 100 and the last current rank maps to 0. No clears maps to 0.
-- Final score = 0.50 × highest reached percentage + 0.30 × min(levels cleared, 100) + 0.20 × difficulty score.
-- Run details show capitalized Reached/Failed at, tier-colored rank numbers, and no bullet between the rank and level name.
-
-The difficulty value is stored with each submitted run, using SRDL ranks at submission time. Existing runs without a stored score are scored from their stored level records when the leaderboard is loaded.
+The run detail view now presents the player and total score in a right-aligned score panel, with Reach, Levels Passed, and Difficulty shown as separate weighted cards. Each card includes its weight, value, visual meter, and contribution to the final score.
