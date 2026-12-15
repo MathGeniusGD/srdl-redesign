@@ -4328,3 +4328,90 @@ body.light .roulette-level-rank.tier-common {
     grid-template-columns: 55px minmax(100px, 1fr) 112px 76px;
   }
 }
+
+/* Put proof links in a dedicated final column so Record and Points stay clear. */
+.achievement-heading,
+.achievement-row {
+  grid-template-columns: 95px minmax(140px, 1fr) 80px 112px 40px;
+}
+.achievement-heading > span:nth-child(3),
+.achievement-row > .achievement-percent {
+  text-align: right;
+}
+.achievement-proof-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.achievement-proof-cell .achievement-proof-link {
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  font-size: 16px;
+}
+.achievement-proof-cell .achievement-proof-link.record-link-unavailable {
+  display: grid;
+  place-items: center;
+  opacity: .3;
+  pointer-events: none;
+}
+@media (max-width: 1100px) {
+  .achievement-heading,
+  .achievement-row {
+    grid-template-columns: 70px minmax(120px, 1fr) 76px 90px 36px;
+  }
+}
+@media (max-width: 700px) {
+  .achievement-heading,
+  .achievement-row {
+    grid-template-columns: 55px minmax(100px, 1fr) 64px 76px 30px;
+    gap: 5px;
+  }
+  .achievement-proof-cell .achievement-proof-link {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+  }
+}
+
+/* Stats Viewer: reserve a right-edge proof column and keep full progress ranges visible. */
+.players-view .achievement-heading,
+.players-view .achievement-row {
+  grid-template-columns: 95px minmax(140px, 1fr) 132px 112px 40px;
+}
+.players-view .achievement-heading > span:nth-child(3),
+.players-view .achievement-row > .achievement-percent {
+  text-align: right;
+  white-space: nowrap;
+}
+.players-view .achievement-proof-cell {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.players-view .achievement-proof-cell .achievement-proof-link {
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  font-size: 16px;
+}
+@media (max-width: 1100px) {
+  .players-view .achievement-heading,
+  .players-view .achievement-row {
+    grid-template-columns: 70px minmax(120px, 1fr) 126px 90px 36px;
+  }
+}
+@media (max-width: 700px) {
+  .players-view .achievement-heading,
+  .players-view .achievement-row {
+    grid-template-columns: 55px minmax(100px, 1fr) 112px 76px 30px;
+    gap: 5px;
+  }
+  .players-view .achievement-proof-cell .achievement-proof-link {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+  }
+}
