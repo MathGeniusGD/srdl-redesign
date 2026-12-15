@@ -148,3 +148,16 @@
   .roulette-community-card { padding: 16px; }
   .roulette-community table { min-width: 640px; }
 }
+
+.roulette-community-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.roulette-community-columns > .roulette-community-card {
+  width: 100%;
+}
+
+.roulette-community-admin:empty {
+  display: none;
+}
