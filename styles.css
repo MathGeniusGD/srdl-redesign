@@ -4268,3 +4268,41 @@ body.light .roulette-level-rank.tier-common {
 .players-view .achievement-verifier-check svg {
   transform: translateX(-0.5px) !important;
 }
+
+/* Show each Stats Viewer record's proof link immediately before its percent. */
+.achievement-record-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-width: 0;
+}
+.achievement-record-cell .achievement-percent {
+  white-space: nowrap;
+}
+.achievement-record-cell .achievement-proof-link {
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  font-size: 16px;
+}
+.achievement-record-cell .achievement-proof-link.record-link-unavailable {
+  display: grid;
+  place-items: center;
+  opacity: .3;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .achievement-heading,
+  .achievement-row {
+    grid-template-columns: 55px minmax(100px, 1fr) 70px 76px;
+    gap: 5px;
+  }
+  .achievement-record-cell { gap: 4px; }
+  .achievement-record-cell .achievement-proof-link {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+  }
+}
