@@ -13,8 +13,8 @@ const CUSTOM_FLAGS = {
   ghastly: { file: 'sprigatito-flag.jpeg', label: 'Sprigatito' },
   dreamlight: { file: 'mesmalie-flag.jpeg', label: 'Mesmalie' },
   jumanji: { file: 'assumption-flag.jpeg', label: 'Assumption University' },
-  rectic: { file: 'emo-pride-flag.jpeg', label: 'Emo Pride' },
-  killer: { file: 'nazi-flag.jpeg', label: 'National Socialist German Workers Party' },
+  rectic: { file: 'emo-pride-flag.png', label: 'Emo Pride' },
+  killer: { file: 'nazi-flag.webp', label: 'National Socialist German Workers Party' },
   hallow: { file: 'katy-tx-flag.jpeg', label: 'Katy, TX' },
   vertex: { file: 'kentucky-flag.jpeg', label: 'Kentucky' },
 };
@@ -24,7 +24,6 @@ const COUNTRY_FLAGS = {
   zenmode: ['il', 'Israel'],
   iconic: ['jm', 'Jamaica'],
   thegoldenbo: ['kp', 'North Korea'],
-  hallow: ['in', 'India'],
   altaspooneus: ['mz', 'Mozambique'],
   milkisgood: ['cn', 'China'],
 };
