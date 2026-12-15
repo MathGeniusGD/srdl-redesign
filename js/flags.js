@@ -17,6 +17,7 @@ const CUSTOM_FLAGS = {
   killer: { file: 'nazi-flag.webp', label: 'National Socialist German Workers Party' },
   hallow: { file: 'katy-tx-flag.jpeg', label: 'Katy, TX' },
   vertex: { file: 'kentucky-flag.jpeg', label: 'Kentucky' },
+  zyphyr: { file: 'brewers-flag.jpeg', label: 'Milwaukee Brewers' },
 };
 
 // Everyone else gets a country flag (flag-icons classes). Format: [country code, display name].
