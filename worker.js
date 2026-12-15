@@ -235,9 +235,19 @@ async function saveRun(request, env, auth) {
   const startedAt = new Date(Number(run.startedAt) || Date.now()).toISOString();
   const furthest = Math.max(1, ...entries.map((entry) => entry.achieved));
   const passed = entries.filter((entry) => entry.cleared).length;
+  const clearedRanks = entries.filter((entry) => entry.cleared).map((entry) => entry.rank);
+  const averageClearedRank = clearedRanks.length
+    ? clearedRanks.reduce((sum, rank) => sum + rank, 0) / clearedRanks.length
+    : null;
+  const difficultyScore = averageClearedRank === null
+    ? 0
+    : ranks.size <= 1
+      ? 100
+      : Math.max(0, Math.min(100, 100 * (ranks.size - averageClearedRank) / (ranks.size - 1)));
+  const score = 0.5 * furthest + 0.3 * Math.min(100, passed) + 0.2 * difficultyScore;
   const runInsert = env.DB.prepare(
-    "INSERT INTO roulette_runs (id, discord_id, player_name, result, started_at, finished_at, furthest_target, levels_passed) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-  ).bind(String(run.id), auth.session.sub, auth.account.linked_player_name, run.status === "complete" ? "completed" : "gave_up", startedAt, finishedAt, furthest, passed);
+    "INSERT INTO roulette_runs (id, discord_id, player_name, result, started_at, finished_at, furthest_target, levels_passed, score, score_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 2)"
+  ).bind(String(run.id), auth.session.sub, auth.account.linked_player_name, run.status === "complete" ? "completed" : "gave_up", startedAt, finishedAt, furthest, passed, score);
   try {
     await env.DB.batch([runInsert]);
     for (let offset = 0; offset < entries.length; offset += 40) {
@@ -249,45 +259,91 @@ async function saveRun(request, env, auth) {
   } catch {
     return json({ error: "This run may already have been submitted. Refresh the leaderboard to check." }, 409);
   }
-  return json({ ok: true, runId: String(run.id), furthestPercent: furthest, levelsPassed: passed }, 201);
+  return json({ ok: true, runId: String(run.id), furthestPercent: furthest, levelsPassed: passed, score: Number(score.toFixed(2)) }, 201);
 }
-async function leaderboard(env) {
+async function leaderboard(request, env) {
+  const ranks = await currentRanks();
   const result = await env.DB.prepare(`
     WITH run_metrics AS (
       SELECT r.id, r.discord_id, r.player_name, r.result, r.started_at, r.finished_at,
-             r.furthest_target, r.levels_passed,
-             AVG(l.level_rank) AS average_rank,
+             r.furthest_target, r.levels_passed, r.score,
+             AVG(CASE WHEN l.passed = 1 THEN l.level_rank END) AS average_cleared_rank,
              MIN(l.level_rank) AS hardest_rank,
              COUNT(l.step_number) AS levels_attempted
       FROM roulette_runs r
       LEFT JOIN roulette_run_levels l ON l.run_id = r.id
       GROUP BY r.id
     ),
+    scored_runs AS (
+      SELECT *,
+        CASE WHEN average_cleared_rank IS NULL THEN 0
+             WHEN ? <= 1 THEN 100
+             ELSE MAX(0, MIN(100, 100.0 * (? - average_cleared_rank) / (? - 1)))
+        END AS difficulty_score
+      FROM run_metrics
+    ),
+    calculated_runs AS (
+      SELECT *, COALESCE(score,
+        0.50 * furthest_target + 0.30 * MIN(100, levels_passed) + 0.20 * difficulty_score
+      ) AS final_score
+      FROM scored_runs
+    ),
     personal_best AS (
       SELECT *, ROW_NUMBER() OVER (
         PARTITION BY discord_id
-        ORDER BY furthest_target DESC, average_rank ASC, levels_passed DESC, finished_at ASC
+        ORDER BY final_score DESC, furthest_target DESC, average_cleared_rank ASC, levels_passed DESC, finished_at ASC
       ) AS player_order
-      FROM run_metrics
+      FROM calculated_runs
+    ),
+    ranked_players AS (
+      SELECT *, ROW_NUMBER() OVER (
+        ORDER BY final_score DESC, furthest_target DESC, average_cleared_rank ASC, levels_passed DESC, finished_at ASC
+      ) AS overall_rank
+      FROM personal_best
+      WHERE player_order = 1
     )
     SELECT id, discord_id, player_name, result, started_at, finished_at, furthest_target,
-           levels_passed, average_rank, hardest_rank, levels_attempted
-    FROM personal_best
-    WHERE player_order = 1
-    ORDER BY furthest_target DESC, average_rank ASC, levels_passed DESC, finished_at ASC
-    LIMIT 100
-  `).all();
-  return json({ entries: result.results || [], ordering: ["furthest_percent", "hardest_average_rank", "levels_passed"] });
+           levels_passed, average_cleared_rank, hardest_rank, levels_attempted,
+           final_score AS score, difficulty_score, overall_rank
+    FROM ranked_players
+    ORDER BY overall_rank
+  `).bind(ranks.size, ranks.size, ranks.size).all();
+  const allPlayers = result.results || [];
+  const top20 = allPlayers.filter((entry) => Number(entry.overall_rank) <= 20);
+  const session = await readSession(request, env.SESSION_SECRET);
+  const account = session ? await accountFor(env, session.sub) : null;
+  const viewerBest = account?.link_status === "approved" && account?.linked_player_name
+    ? allPlayers.find((entry) => entry.discord_id === session.sub) || null
+    : null;
+  const personalBest = viewerBest && Number(viewerBest.overall_rank) > 20 ? viewerBest : null;
+  return json({
+    entries: top20,
+    personalBest,
+    totalPlayers: allPlayers.length,
+    ordering: ["50% highest percentage", "30% levels passed out of 100", "20% average cleared-level difficulty"],
+  });
 }
 async function runDetails(env, runId) {
   const run = await env.DB.prepare(
-    "SELECT id, player_name, result, started_at, finished_at, furthest_target, levels_passed FROM roulette_runs WHERE id = ?"
+    "SELECT id, player_name, result, started_at, finished_at, furthest_target, levels_passed, score, score_version FROM roulette_runs WHERE id = ?"
   ).bind(runId).first();
   if (!run) return json({ error: "Run not found." }, 404);
   const levels = await env.DB.prepare(
     "SELECT step_number, level_id, level_name, level_rank, pool, target_percent, achieved_percent, passed FROM roulette_run_levels WHERE run_id = ? ORDER BY step_number"
   ).bind(runId).all();
-  return json({ run, levels: levels.results || [] });
+  const rows = levels.results || [];
+  const clearedRanks = rows.filter((level) => Number(level.passed) === 1).map((level) => Number(level.level_rank));
+  const averageClearedRank = clearedRanks.length ? clearedRanks.reduce((sum, rank) => sum + rank, 0) / clearedRanks.length : null;
+  const totalRanks = (await currentRanks()).size;
+  const difficultyScore = averageClearedRank === null
+    ? 0
+    : totalRanks <= 1
+      ? 100
+      : Math.max(0, Math.min(100, 100 * (totalRanks - averageClearedRank) / (totalRanks - 1)));
+  const score = run.score == null
+    ? 0.5 * Number(run.furthest_target) + 0.3 * Math.min(100, Number(run.levels_passed)) + 0.2 * difficultyScore
+    : Number(run.score);
+  return json({ run: { ...run, average_cleared_rank: averageClearedRank, difficulty_score: difficultyScore, score }, levels: rows });
 }
 async function route(request, env) {
   const url = new URL(request.url);
@@ -332,7 +388,7 @@ async function route(request, env) {
     const auth = await requireUser(request, env);
     return auth ? saveRun(request, env, auth) : json({ error: "Sign in with Discord first." }, 401);
   }
-  if (pathname === "/api/leaderboard" && request.method === "GET") return leaderboard(env);
+  if (pathname === "/api/leaderboard" && request.method === "GET") return leaderboard(request, env);
   const detailMatch = pathname.match(/^\/api\/runs\/([a-zA-Z0-9_-]{6,80})$/);
   if (detailMatch && request.method === "GET") return runDetails(env, detailMatch[1]);
   return json({ error: "API route not found." }, 404);

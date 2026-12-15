@@ -149,6 +149,7 @@
   .roulette-community table { min-width: 640px; }
 }
 
+/* Keep account and admin panels as wide as the community section above. */
 .roulette-community-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -160,4 +161,71 @@
 
 .roulette-community-admin:empty {
   display: none;
+}
+
+.roulette-community-score-method {
+  margin: 0 0 14px;
+  color: var(--muted, #a8b4c9);
+  line-height: 1.5;
+}
+.roulette-community-score-method b {
+  color: var(--text, #f2f5fb);
+}
+.roulette-community-score {
+  color: #f2dda0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.roulette-community-personal-divider td {
+  padding-top: 22px;
+  color: var(--muted, #a8b4c9);
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.roulette-community-personal-row td {
+  background: rgba(68, 119, 198, .12);
+}
+.roulette-community-you {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted, #a8b4c9);
+  font-size: .78em;
+  font-weight: 600;
+}
+.roulette-community-score-breakdown {
+  margin: 8px 0 12px;
+  color: var(--muted, #a8b4c9);
+  font-size: .92rem;
+}
+.roulette-community-level-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.roulette-community-rank {
+  flex: 0 0 auto;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.roulette-community-rank.tier-apex { color: #75e7e8; }
+.roulette-community-rank.tier-mythic { color: #ff8ca3; }
+.roulette-community-rank.tier-legendary { color: #f0c757; }
+.roulette-community-rank.tier-epic { color: #d08aff; }
+.roulette-community-rank.tier-rare { color: #75adff; }
+.roulette-community-rank.tier-uncommon { color: #68d98f; }
+.roulette-community-rank.tier-common { color: #c2cbd4; }
+body.light .roulette-community-rank.tier-apex { color: #318ab4; }
+body.light .roulette-community-rank.tier-mythic { color: #b22141; }
+body.light .roulette-community-rank.tier-legendary { color: #805d00; }
+body.light .roulette-community-rank.tier-epic { color: #71339a; }
+body.light .roulette-community-rank.tier-rare { color: #1d58ac; }
+body.light .roulette-community-rank.tier-uncommon { color: #1e713e; }
+body.light .roulette-community-rank.tier-common { color: #64717e; }
+.roulette-community-level-name {
+  margin-left: 0;
+}
+@media (max-width: 760px) {
+  .roulette-community table { min-width: 760px; }
 }

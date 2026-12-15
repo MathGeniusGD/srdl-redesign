@@ -10,6 +10,15 @@ const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
 }[character]));
 const percent = (run) => Math.max(0, ...(run.history || []).map((entry) => Number(entry.achieved) || 0));
 const finished = (run) => ["complete", "gave-up", "exhausted"].includes(run?.status);
+function rankTier(rank) {
+  if (rank === 1) return "tier-apex";
+  if (rank <= 20) return "tier-mythic";
+  if (rank <= 50) return "tier-legendary";
+  if (rank <= 100) return "tier-epic";
+  if (rank <= 200) return "tier-rare";
+  if (rank <= 350) return "tier-uncommon";
+  return "tier-common";
+}
 const dateLabel = (stamp) => {
   const date = new Date(Number(stamp) || stamp || Date.now());
   return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
@@ -79,12 +88,16 @@ async function renderLeaderboard() {
   const host = $("#roulette-community-board");
   host.innerHTML = '<div class="roulette-community-loading">Loading submitted runs…</div>';
   try {
-    const { entries } = await api("/api/leaderboard");
+    const { entries, personalBest, totalPlayers } = await api("/api/leaderboard");
     if (!entries.length) {
       host.innerHTML = '<div class="roulette-community-loading">No runs have been submitted yet.</div>';
       return;
     }
-    host.innerHTML = `<div class="roulette-community-sort-note">Best run per player · sorted by furthest reach, hardest average level rank, then levels passed</div><div class="roulette-community-table-wrap"><table><thead><tr><th>#</th><th>PLAYER</th><th>REACH</th><th>AVG. RANK</th><th>LEVELS PASSED</th><th></th></tr></thead><tbody>${entries.map((entry, index) => `<tr><td>${index + 1}</td><td><b>${esc(entry.player_name)}</b></td><td class="roulette-community-percent">${Number(entry.furthest_target)}%</td><td>${entry.average_rank == null ? "—" : `#${Math.round(Number(entry.average_rank))}`}</td><td>${Number(entry.levels_passed)}</td><td><button type="button" data-action="run-details" data-run-id="${esc(entry.id)}">Details</button></td></tr><tr class="roulette-community-details-row hidden" data-details-for="${esc(entry.id)}"><td colspan="6"></td></tr>`).join("")}</tbody></table></div>`;
+    const row = (entry, personal = false) => `<tr class="${personal ? "roulette-community-personal-row" : ""}"><td>${Number(entry.overall_rank)}</td><td><b>${esc(entry.player_name)}</b>${personal ? '<small class="roulette-community-you">Your best</small>' : ""}</td><td class="roulette-community-score">${Number(entry.score).toFixed(2)}</td><td class="roulette-community-percent">${Number(entry.furthest_target)}%</td><td>${entry.average_cleared_rank == null ? "—" : `#${Number(entry.average_cleared_rank).toFixed(1)}`}</td><td>${Number(entry.levels_passed)}</td><td><button type="button" data-action="run-details" data-run-id="${esc(entry.id)}">Details</button></td></tr><tr class="roulette-community-details-row hidden" data-details-for="${esc(entry.id)}"><td colspan="7"></td></tr>`;
+    const personalSection = personalBest
+      ? `<tr class="roulette-community-personal-divider"><td colspan="7">Your best run outside the Top 20</td></tr>${row(personalBest, true)}`
+      : "";
+    host.innerHTML = `<div class="roulette-community-sort-note">All submitted runs are saved. Showing the Top 20 player bests${personalBest ? " plus your best outside the Top 20" : ""} · ${Number(totalPlayers)} ranked players</div><div class="roulette-community-score-method"><b>Run score</b> = 50% reach + 30% levels passed (out of 100) + 20% difficulty. Difficulty uses the average rank of cleared levels; #1 is hardest.</div><div class="roulette-community-table-wrap"><table><thead><tr><th>#</th><th>PLAYER</th><th>SCORE</th><th>REACH</th><th>AVG. CLEARED RANK</th><th>LEVELS PASSED</th><th></th></tr></thead><tbody>${entries.map((entry) => row(entry)).join("")}${personalSection}</tbody></table></div>`;
   } catch (error) {
     host.innerHTML = `<div class="roulette-community-loading error">${esc(error.message)}</div>`;
   }
@@ -159,7 +172,7 @@ async function onAction(event) {
       if (!row || !cell) return;
       if (!row.classList.contains("hidden")) { row.classList.add("hidden"); return; }
       const { run, levels } = await api("/api/runs/" + encodeURIComponent(button.dataset.runId));
-      cell.innerHTML = `<b>${esc(run.player_name)} · ${Number(run.furthest_target)}% reached</b><ol>${levels.map((level) => `<li><span>#${Number(level.level_rank)} · ${esc(level.level_name)}</span><span>Target ${Number(level.target_percent)}% · ${level.passed ? "reached " : "failed at "}<b class="${level.passed ? "" : "failed"}">${Number(level.achieved_percent)}%</b></span></li>`).join("")}</ol>`;
+      cell.innerHTML = `<b>${esc(run.player_name)} · ${Number(run.furthest_target)}% Reached · Score ${Number(run.score).toFixed(2)}</b><p class="roulette-community-score-breakdown">Depth ${Number(run.furthest_target)} × 50% + cleared levels ${Number(run.levels_passed)}/100 × 30% + difficulty ${Number(run.difficulty_score).toFixed(1)}/100 × 20%</p><ol>${levels.map((level) => `<li><span class="roulette-community-level-title"><b class="roulette-community-rank ${rankTier(Number(level.level_rank))}">#${Number(level.level_rank)}</b><span class="roulette-community-level-name">${esc(level.level_name)}</span></span><span>Target ${Number(level.target_percent)}% · <b class="${level.passed ? "" : "failed"}">${level.passed ? "Reached " : "Failed at "}${Number(level.achieved_percent)}%</b></span></li>`).join("")}</ol>`;
       row.classList.remove("hidden");
     }
   } catch (error) {
