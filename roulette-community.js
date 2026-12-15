@@ -1,4 +1,5 @@
 import { state } from "./js/state.js";
+import { renderPlayers } from "./js/views/players.js";
 
 const RUN_STORAGE_KEY = "srdl-roulette-run-v2";
 let accountSnapshot = null;
@@ -94,7 +95,7 @@ async function renderLeaderboard() {
       host.innerHTML = '<div class="roulette-community-loading">No runs have been submitted yet.</div>';
       return;
     }
-    const row = (entry, personal = false) => `<tr class="${personal ? "roulette-community-personal-row" : ""}"><td>${Number(entry.overall_rank)}</td><td><b>${esc(entry.player_name)}</b>${personal ? '<small class="roulette-community-you">Your best</small>' : ""}</td><td class="roulette-community-score">${Number(entry.score).toFixed(2)}</td><td class="roulette-community-percent">${Number(entry.furthest_target)}%</td><td>${entry.average_cleared_rank == null ? "—" : `#${Number(entry.average_cleared_rank).toFixed(1)}`}</td><td>${Number(entry.levels_passed)}</td><td><button type="button" data-action="run-details" data-run-id="${esc(entry.id)}">Details</button></td></tr><tr class="roulette-community-details-row hidden" data-details-for="${esc(entry.id)}"><td colspan="7"></td></tr>`;
+    const row = (entry, personal = false) => `<tr class="${personal ? "roulette-community-personal-row" : ""}"><td>${Number(entry.overall_rank)}</td><td><button class="roulette-community-player-link" data-action="player-profile" data-player-name="${esc(entry.player_name)}" type="button">${esc(entry.player_name)}</button>${personal ? '<small class="roulette-community-you">Your best</small>' : ""}</td><td class="roulette-community-score">${Number(entry.score).toFixed(2)}</td><td class="roulette-community-percent">${Number(entry.furthest_target)}%</td><td>${entry.average_cleared_rank == null ? "—" : `#${Number(entry.average_cleared_rank).toFixed(1)}`}</td><td>${Number(entry.levels_passed)}</td><td><button type="button" data-action="run-details" data-run-id="${esc(entry.id)}">Details</button></td></tr><tr class="roulette-community-details-row hidden" data-details-for="${esc(entry.id)}"><td colspan="7"></td></tr>`;
     const personalSection = personalBest
       ? `<tr class="roulette-community-personal-divider"><td colspan="7">Your best run outside the Top 20</td></tr>${row(personalBest, true)}`
       : "";
@@ -149,6 +150,13 @@ async function onAction(event) {
   try {
     if (action === "refresh") {
       await Promise.all([renderLeaderboard(), refreshAccount()]);
+    } else if (action === "player-profile") {
+      const playerName = button.dataset.playerName || "";
+      const index = (state.players || []).findIndex((player) => player.user.trim().toLocaleLowerCase() === playerName.trim().toLocaleLowerCase());
+      if (index < 0) throw new Error("That player is not available in the Stats Viewer.");
+      state.selectedPlayer = index;
+      renderPlayers();
+      document.querySelector('[data-page="players"]')?.click();
     } else if (action === "logout") {
       await api("/api/auth/logout", { method: "POST" });
       await refreshAccount();
@@ -185,7 +193,7 @@ async function onAction(event) {
         { label: "Levels passed", value: `${cleared} / 100`, detail: "roulette levels cleared", weight: 30, progress: cleared, points: cleared * 0.3 },
         { label: "Difficulty", value: `${difficulty.toFixed(1)} / 100`, detail: "average rank of cleared levels", weight: 20, progress: difficulty, points: difficulty * 0.2 },
       ];
-      cell.innerHTML = `<div class="roulette-community-detail-header"><div class="roulette-community-detail-identity"><span class="roulette-community-detail-player-rank">#${overallRank}</span><b>${esc(run.player_name)}</b><span>${Number(run.furthest_target)}% Reached</span></div><div class="roulette-community-detail-total"><span>RUN SCORE</span><strong>${Number(run.score).toFixed(2)}</strong><small>out of 100</small></div></div><div class="roulette-community-score-breakdown">${scoreParts.map((part) => `<div class="roulette-community-score-card"><div class="roulette-community-score-card-top"><span>${part.label}</span><b>${part.weight}% weight</b></div><strong>${part.value}</strong><small>${part.detail}</small><div class="roulette-community-score-meter" role="progressbar" aria-label="${part.label} score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${part.progress}"><span style="width:${part.progress}%"></span></div><small class="roulette-community-score-points">${part.points.toFixed(2)} score points</small></div>`).join("")}</div><ol>${levels.map((level) => `<li><span class="roulette-community-level-title"><b class="roulette-community-rank ${rankTier(Number(level.level_rank))}">#${Number(level.level_rank)}</b><span class="roulette-community-level-name">${esc(level.level_name)}</span></span><span>Target ${Number(level.target_percent)}% · <b class="${level.passed ? "" : "failed"}">${level.passed ? "Reached " : "Failed at "}${Number(level.achieved_percent)}%</b></span></li>`).join("")}</ol>`;
+      cell.innerHTML = `<div class="roulette-community-detail-header"><div class="roulette-community-detail-identity"><span class="roulette-community-detail-player-rank">#${overallRank}</span><button class="roulette-community-player-link" data-action="player-profile" data-player-name="${esc(run.player_name)}" type="button">${esc(run.player_name)}</button><span>${Number(run.furthest_target)}% Reached</span></div><div class="roulette-community-detail-total"><span>RUN SCORE</span><strong>${Number(run.score).toFixed(2)}</strong><small>out of 100.00</small></div></div><div class="roulette-community-score-breakdown">${scoreParts.map((part) => `<div class="roulette-community-score-card"><div class="roulette-community-score-card-top"><span>${part.label}</span><b>${part.weight}% weight</b></div><strong>${part.value}</strong><small>${part.detail}</small><div class="roulette-community-score-meter" role="progressbar" aria-label="${part.label} score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${part.progress}"><span style="width:${part.progress}%"></span></div><small class="roulette-community-score-points">${part.points.toFixed(2)} score points</small></div>`).join("")}</div><ol>${levels.map((level) => `<li><span class="roulette-community-level-title"><b class="roulette-community-rank ${rankTier(Number(level.level_rank))}">#${Number(level.level_rank)}</b><span class="roulette-community-level-name">${esc(level.level_name)}</span></span><span>Target ${Number(level.target_percent)}% · <b class="${level.passed ? "" : "failed"}">${level.passed ? "Reached " : "Failed at "}${Number(level.achieved_percent)}%</b></span></li>`).join("")}</ol>`;
       row.classList.remove("hidden");
     }
   } catch (error) {

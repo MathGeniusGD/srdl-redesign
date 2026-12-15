@@ -592,3 +592,40 @@ body.light .roulette-community-percent {
   padding: 12px 16px;
   font-size: 1rem;
 }
+
+/* Treat leaderboard player names as inline links into the Stats Viewer. */
+.roulette-community-player-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text, #f2f5fb);
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.roulette-community-player-link:hover,
+.roulette-community-player-link:focus-visible {
+  color: var(--blue, #77a8ff);
+  text-decoration: underline;
+}
+body.light .roulette-community-player-link {
+  color: var(--text, #17243c);
+}
+body.light .roulette-community-player-link:hover,
+body.light .roulette-community-player-link:focus-visible {
+  color: var(--blue, #326eea);
+}
+.roulette-community-card button.roulette-community-player-link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+}
