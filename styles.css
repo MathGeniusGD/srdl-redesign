@@ -4194,3 +4194,38 @@ body.light .achievement-verifier-check.tier-common { --achievement-tier: #64717e
   background: linear-gradient(120deg,#54d7ff,#a66cff,#ff5f86,#f2c85f,#58df93) !important;
   color: #071525 !important;
 }
+
+/* Final alignment and tracking corrections. */
+.level-modal .verified-icon {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.level-modal .verified-icon .clean-check {
+  display: block;
+  width: 7px;
+  height: 11px;
+  margin: 0;
+  border-width: 0 2.5px 2.5px 0;
+  transform: translate(-1px, -1px) rotate(45deg);
+  transform-origin: center;
+}
+.level-modal .copy-id-button #copy-id-label {
+  letter-spacing: .055em !important;
+}
+
+/* Roulette target and progress input typography/alignment. */
+.roulette-target strong,
+.roulette-active-heading > div > strong {
+  letter-spacing: 0;
+}
+.roulette-percent-input input {
+  display: block;
+  padding: 0 10px;
+  text-align: center;
+  line-height: 40px;
+}
+body.light .roulette-rank.tier-common,
+body.light .roulette-level-rank.tier-common {
+  color: #64717e;
+}

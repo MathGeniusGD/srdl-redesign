@@ -515,3 +515,66 @@ body.light .roulette-community-rank.tier-common { color: #64717e; }
   .roulette-community-detail-identity { column-gap: 9px; }
   .roulette-community-detail-identity > .roulette-community-detail-player-rank { min-width: 48px; font-size: 1.05rem; }
 }
+
+/* Match the community roulette cards to the site's light theme. */
+body.light .roulette-community-card {
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--line);
+  box-shadow: 0 10px 28px rgba(32, 62, 110, .07);
+}
+body.light .roulette-community-card h4,
+body.light .roulette-community-score-method b,
+body.light .roulette-community-score-legend b,
+body.light .roulette-community-sort-note b {
+  color: var(--text);
+}
+body.light .roulette-community-card p,
+body.light .roulette-community-card small,
+body.light .roulette-community-status,
+body.light .roulette-community-field,
+body.light .roulette-community-sort-note,
+body.light .roulette-community-loading,
+body.light .roulette-community-score-method,
+body.light .roulette-community-score-breakdown,
+body.light .roulette-community-score-legend small,
+body.light .roulette-community-you,
+body.light .roulette-community td,
+body.light .roulette-community th {
+  color: var(--muted);
+}
+body.light .roulette-community-refresh,
+body.light .roulette-community-card button:not(.primary-button) {
+  color: var(--text);
+  background: var(--panel-2);
+  border-color: var(--line);
+}
+body.light .roulette-community-field select {
+  color: var(--text);
+  background: var(--panel-2);
+  border-color: var(--line);
+}
+body.light .roulette-community td,
+body.light .roulette-community-request {
+  border-color: var(--line);
+}
+body.light .roulette-community-details-row td,
+body.light .roulette-community-score-card {
+  background: var(--panel-2);
+  border-color: var(--line);
+}
+body.light .roulette-community-personal-row td {
+  background: #dce8ff;
+}
+body.light .roulette-community-score-meter {
+  background: #cbd8ee;
+}
+body.light .roulette-community-detail-total {
+  background: #f7f1df;
+  border-color: #d6bf83;
+}
+body.light .roulette-community-detail-total strong,
+body.light .roulette-community-score,
+body.light .roulette-community-percent {
+  color: #80631b;
+}
