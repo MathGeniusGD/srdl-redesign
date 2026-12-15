@@ -17,7 +17,7 @@ const CUSTOM_FLAGS = {
 // Everyone else gets a country flag (flag-icons classes). Format: [country code, display name].
 const COUNTRY_FLAGS = {
   killer: ['de', 'Germany'],
-  zenmode: ['au', 'Australia'],
+  zenmode: ['il', 'Israel'],
   iconic: ['jm', 'Jamaica'],
   thegoldenbo: ['kp', 'North Korea'],
   hallow: ['in', 'India'],
