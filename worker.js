@@ -149,7 +149,9 @@ async function requestPlayerLink(request, env, auth) {
   const body = await readJson(request);
   const playerName = String(body.playerName || "").trim();
   if (!playerName || playerName.length > 80) return json({ error: "Choose a valid Stats Viewer name." }, 400);
-  if (auth.account?.link_status === "approved") return json({ error: "Your player name is already approved." }, 409);
+  if (auth.account?.link_status === "approved" && auth.account?.linked_player_name) {
+    return json({ error: "Your player name is already approved." }, 409);
+  }
   const claimed = await env.DB.prepare(
     "SELECT discord_id FROM roulette_accounts WHERE lower(linked_player_name) = lower(?) AND link_status IN ('pending', 'approved') AND discord_id <> ?"
   ).bind(playerName, auth.session.sub).first();

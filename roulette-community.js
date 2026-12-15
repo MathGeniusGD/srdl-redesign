@@ -46,13 +46,13 @@ function renderIdentity() {
   }
 
   let body = `<p>Signed in as <b>${esc(user.username)}</b> <button class="roulette-community-link-button" data-action="logout" type="button">Sign out</button></p>`;
-  if (account?.link_status === "approved") {
+  if (account?.link_status === "approved" && account?.linked_player_name) {
     body += `<p class="roulette-community-status success">Linked to <b>${esc(account.linked_player_name)}</b>. You can submit your saved runs.</p>`;
     const runs = localFinishedRuns();
     body += runs.length
       ? `<label class="roulette-community-field">Finished run<select id="roulette-submit-run">${runs.map((run) => `<option value="${esc(run.id)}">${esc(runOptionLabel(run))}</option>`).join("")}</select></label><button class="primary-button" id="roulette-submit-run-button" type="button">Submit run to leaderboard <span>↑</span></button>`
       : '<p class="roulette-community-status">No finished local runs are saved in this browser yet.</p>';
-  } else if (account?.link_status === "pending") {
+  } else if (account?.link_status === "pending" && account?.linked_player_name) {
     body += `<p class="roulette-community-status">Player link request pending admin approval: <b>${esc(account.linked_player_name)}</b></p>`;
   } else {
     const players = [...new Set((state.players || []).map((player) => player.user).filter(Boolean))].sort((a, b) => a.localeCompare(b));
@@ -104,7 +104,28 @@ function mount() {
   section.addEventListener("click", onAction);
   renderLeaderboard();
   refreshAccount().catch((error) => { $("#roulette-community-account").textContent = error.message; });
+  observeFinishedRuns();
   if (location.hash === "#roulette") document.querySelector('[data-page="roulette"]')?.click();
+}
+function observeFinishedRuns() {
+  const endedPanel = $("#roulette-ended");
+  if (!endedPanel) return;
+  let refreshedRunId = "";
+  const refreshForFinishedRun = () => {
+    if (endedPanel.classList.contains("hidden")) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(RUN_STORAGE_KEY) || "null");
+      const run = saved?.runs?.find((entry) => entry?.id === saved?.id) || saved;
+      if (!run || !finished(run) || !run.id || run.id === refreshedRunId) return;
+      refreshedRunId = run.id;
+      renderIdentity();
+      renderLeaderboard();
+    } catch (error) {
+      console.warn("Could not refresh the roulette community panel after a run ended.", error);
+    }
+  };
+  new MutationObserver(refreshForFinishedRun).observe(endedPanel, { attributes: true, attributeFilter: ["class"] });
+  refreshForFinishedRun();
 }
 async function onAction(event) {
   const button = event.target.closest("[data-action],#roulette-submit-run-button,#roulette-link-player-button");
