@@ -10,6 +10,8 @@ const CUSTOM_FLAGS = {
   mathgenius: { file: 'dashword-flag.jpeg', label: 'Dashword' },
   blaze: { file: 'brat-flag.png', label: 'BRAT' },
   whitechocolate: { file: 'BLM-flag.jpeg', label: 'Black Lives Matter' },
+  ghastly: { file: 'sprigatito-flag.jpeg', label: 'Sprigatito' },
+  dreamlight: { file: 'mesmalie-flag.jpeg', label: 'Mesmalie' },
 };
 
 // Everyone else gets a country flag (flag-icons classes). Format: [country code, display name].
