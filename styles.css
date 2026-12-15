@@ -4211,7 +4211,7 @@ body.light .achievement-verifier-check.tier-common { --achievement-tier: #64717e
   transform-origin: center;
 }
 .level-modal .copy-id-button #copy-id-label {
-  letter-spacing: .055em !important;
+  letter-spacing: 0 !important;
 }
 
 /* Roulette target and progress input typography/alignment. */
