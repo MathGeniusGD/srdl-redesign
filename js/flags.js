@@ -12,6 +12,7 @@ const CUSTOM_FLAGS = {
   whitechocolate: { file: 'BLM-flag.jpeg', label: 'Black Lives Matter' },
   ghastly: { file: 'sprigatito-flag.jpeg', label: 'Sprigatito' },
   dreamlight: { file: 'mesmalie-flag.jpeg', label: 'Mesmalie' },
+  jumanji: { file: 'assumption-flag.jpeg', label: 'Assumption University' },
 };
 
 // Everyone else gets a country flag (flag-icons classes). Format: [country code, display name].
