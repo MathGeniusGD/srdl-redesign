@@ -4375,25 +4375,26 @@ body.light .roulette-level-rank.tier-common {
   }
 }
 
-/* Stats Viewer: equal gaps between record, points, and the right-edge proof link. */
+/* Center Level Points between Record and the right-edge proof link. */
 .players-view .achievement-heading,
 .players-view .achievement-row {
-  grid-template-columns: 95px minmax(140px, 1fr) 132px 112px 27px;
-  column-gap: 12px;
+  grid-template-columns: 95px minmax(140px, 1fr) 100px max-content 100px;
+  column-gap: 20px;
 }
 .players-view .achievement-heading > span:nth-child(3),
 .players-view .achievement-row > .achievement-percent {
-  text-align: right;
+  text-align: center;
   white-space: nowrap;
 }
 .players-view .achievement-heading > span:nth-child(4),
 .players-view .achievement-row > .achievement-points {
-  text-align: left;
+  text-align: center;
+  justify-self: center;
   white-space: nowrap;
 }
 .players-view .achievement-proof-cell {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
 }
 .players-view .achievement-proof-cell .achievement-proof-link {
@@ -4412,13 +4413,14 @@ body.light .roulette-level-rank.tier-common {
 @media (max-width: 1100px) {
   .players-view .achievement-heading,
   .players-view .achievement-row {
-    grid-template-columns: 70px minmax(120px, 1fr) 126px 90px 27px;
+    grid-template-columns: 70px minmax(120px, 1fr) 90px max-content 90px;
+    column-gap: 12px;
   }
 }
 @media (max-width: 700px) {
   .players-view .achievement-heading,
   .players-view .achievement-row {
-    grid-template-columns: 55px minmax(100px, 1fr) 112px 76px 22px;
+    grid-template-columns: 55px minmax(100px, 1fr) 70px max-content 70px;
     column-gap: 5px;
   }
   .players-view .achievement-proof-cell .achievement-proof-link {
@@ -4427,3 +4429,4 @@ body.light .roulette-level-rank.tier-common {
     font-size: 14px;
   }
 }
+

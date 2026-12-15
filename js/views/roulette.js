@@ -63,7 +63,7 @@ function readScope() {
 
 function inScope(level) {
   if (level.loadError || !level.path) return false;
-  if (level.rank <= 75) return run.scope.main;
+  if (level.rank <= 100) return run.scope.main;
   if (level.rank <= 300) return run.scope.extended;
   return run.scope.legacy;
 }
@@ -444,4 +444,5 @@ export function initRoulette() {
   }
   renderRoulette();
 }
+
 

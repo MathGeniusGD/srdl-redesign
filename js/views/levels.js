@@ -10,7 +10,7 @@ import { levelScore, normalizeRecordProgress, percentFor, victorCount } from '..
 export function renderLevels() {
   const query = $('#search').value.trim().toLocaleLowerCase();
   const filtered = state.levels.filter((level) => {
-    const inFilter = state.activeFilter === 'all' || (state.activeFilter === 'top75' && level.rank <= 75) || (state.activeFilter === 'extended' && level.rank > 75 && level.rank <= 300) || (state.activeFilter === 'rest' && level.rank > 300);
+    const inFilter = state.activeFilter === 'all' || (state.activeFilter === 'top75' && level.rank <= 100) || (state.activeFilter === 'extended' && level.rank > 100 && level.rank <= 300) || (state.activeFilter === 'rest' && level.rank > 300);
     return inFilter && (!query || `${level.name} ${level.author} ${level.creators?.join(' ') || ''}`.toLocaleLowerCase().includes(query));
   });
   const sorted = [...filtered].sort((a, b) => {
@@ -105,3 +105,4 @@ export function closeLevel() {
   document.body.classList.remove('modal-open');
   $('#verification-iframe').removeAttribute('src');
 }
+

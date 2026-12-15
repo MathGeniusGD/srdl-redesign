@@ -42,7 +42,7 @@
 
       <section class="page-shell list-view" id="list">
         <section class="content-heading"><div><h2 id="section-title">The Demonlist</h2><p id="section-subtitle">Browse every ranked level, its records, and point value.</p></div></section>
-        <div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search levels or creators…" /></label><div class="filters" id="filters"><button class="filter active" data-filter="all">All levels <i id="filter-all-count">—</i></button><button class="filter" data-filter="top75">Main <i>1–75</i></button><button class="filter" data-filter="extended">Extended <i>76–300</i></button><button class="filter" data-filter="rest">Legacy <i>301+</i></button></div><label class="sort-control"><span>Sort</span><select class="sort-select" id="sort-select" aria-label="Sort levels"><option value="rank-asc">Rank: lowest first</option><option value="rank-desc">Rank: highest first</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option><option value="victors-desc">Victors: most first</option><option value="victors-asc">Victors: fewest first</option></select></label></div>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search levels or creators…" /></label><div class="filters" id="filters"><button class="filter active" data-filter="all">All levels <i id="filter-all-count">—</i></button><button class="filter" data-filter="top75">Main <i>1–100</i></button><button class="filter" data-filter="extended">Extended <i>101–300</i></button><button class="filter" data-filter="rest">Legacy <i>301+</i></button></div><label class="sort-control"><span>Sort</span><select class="sort-select" id="sort-select" aria-label="Sort levels"><option value="rank-asc">Rank: lowest first</option><option value="rank-desc">Rank: highest first</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option><option value="victors-desc">Victors: most first</option><option value="victors-asc">Victors: fewest first</option></select></label></div>
         <section class="table-card"><div class="table-head"><span>RANK</span><span>LEVEL</span><span>POINTS</span><span>VICTORS</span></div><div id="level-list" class="level-list"><div class="loading-panel"><span class="loading-spinner"></span><b>Loading the full SRDL list</b><span id="load-progress">Connecting to the current list…</span></div></div><div class="list-footer">Showing <b id="shown-count">0</b> of <b id="total-count">0</b> levels <span>·</span> Select any level to see full-screen details</div></section>
       </section>
 
@@ -57,8 +57,8 @@
           <section class="roulette-game-card" aria-labelledby="roulette-game-title">
             <div class="roulette-list-options" id="roulette-list-options">
               <div><span class="roulette-kicker">CHOOSE YOUR DIFFICULTY</span><p>Select which levels can appear in your roulette run.</p></div>
-              <label><input id="roulette-main" type="checkbox" checked /> <span>Main <small>1–75</small></span></label>
-              <label><input id="roulette-extended" type="checkbox" checked /> <span>Extended <small>76–300</small></span></label>
+              <label><input id="roulette-main" type="checkbox" checked /> <span>Main <small>1–100</small></span></label>
+              <label><input id="roulette-extended" type="checkbox" checked /> <span>Extended <small>101–300</small></span></label>
               <label><input id="roulette-legacy" type="checkbox" /> <span>Legacy <small>301+</small></span></label>
             </div>
             <div class="roulette-ready" id="roulette-ready">
@@ -95,4 +95,5 @@
     <script type="module" src="roulette-community.js"></script>
   </body>
 </html>
+
 

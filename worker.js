@@ -223,7 +223,7 @@ async function saveRun(request, env, auth) {
     if (!cleared && index !== run.history.length - 1) return json({ error: "A run cannot continue after a failed target." }, 400);
     const id = String(entry.id || path).slice(0, 32);
     const name = String(entry.name || path).slice(0, 100);
-    const pool = rank <= 75 ? "main" : rank <= 300 ? "extended" : "legacy";
+    const pool = rank <= 100 ? "main" : rank <= 300 ? "extended" : "legacy";
     entries.push({ path, id, name, rank, pool, target, achieved, cleared, difficulty: 1 / rank });
     seen.add(path);
     if (cleared && achieved < 100) expectedTarget = achieved + 1;
@@ -409,3 +409,4 @@ export default {
     }
   },
 };
+

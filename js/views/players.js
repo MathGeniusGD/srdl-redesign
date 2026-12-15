@@ -16,12 +16,12 @@ export function renderPlayers() {
   if (!player) { $('#player-profile').innerHTML = '<div class="empty-state">No player selected.</div>'; return; }
   const sorted = [...player.achievements].sort((a, b) => a.rank - b.rank || b.percent - a.percent);
   const completions = sorted.filter((achievement) => achievement.isClear);
-  const mainClears = completions.filter((achievement) => achievement.rank <= 75);
-  const extendedClears = completions.filter((achievement) => achievement.rank > 75 && achievement.rank <= 300);
+  const mainClears = completions.filter((achievement) => achievement.rank <= 100);
+  const extendedClears = completions.filter((achievement) => achievement.rank > 100 && achievement.rank <= 300);
   const legacyClears = completions.filter((achievement) => achievement.rank > 300);
   const progressRecords = sorted.filter((achievement) => !achievement.isClear);
-  const mainCount = completions.filter((achievement) => achievement.rank <= 75).length;
-  const extendedCount = completions.filter((achievement) => achievement.rank > 75 && achievement.rank <= 300).length;
+  const mainCount = completions.filter((achievement) => achievement.rank <= 100).length;
+  const extendedCount = completions.filter((achievement) => achievement.rank > 100 && achievement.rank <= 300).length;
   const legacyCount = completions.filter((achievement) => achievement.rank > 300).length;
   const progress = Math.min(100, player.total / 50000 * 100);
   const achievementRow = (achievement) => {
@@ -36,4 +36,5 @@ export function renderPlayers() {
   $('#player-profile').innerHTML = `<div class="profile-topline"><div class="profile-identity"><span class="profile-rank-badge">#${state.selectedPlayer + 1}</span><div><h3>${escapeHtml(player.user)}${playerFlag(player.user)}</h3><div class="profile-counts"><button type="button" data-achievement-target="main" ${mainCount ? '' : 'disabled'}><b>${mainCount}</b> Main Lists</button><button type="button" data-achievement-target="extended" ${extendedCount ? '' : 'disabled'}><b>${extendedCount}</b> Extended Lists</button><button type="button" data-achievement-target="legacy" ${legacyCount ? '' : 'disabled'}><b>${legacyCount}</b> Legacy Lists</button></div></div></div><div class="profile-total"><span>LIST POINTS</span><b>${formatPoints(player.total)}</b><small>pts</small><div class="score-progress-meta"><span>${progress.toFixed(2)}% OF LIST COMPLETED</span><span>/ 50,000 PTS</span></div><div class="score-progress" role="progressbar" aria-label="Progress toward 50,000 list points" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="${Math.min(50000, player.total)}"><span style="width:${progress}%"></span></div></div></div><div class="achievement-heading"><span>SDL RANK</span><span>LEVEL</span><span>RECORD</span><span>LEVEL POINTS</span><span aria-hidden="true"></span></div><div class="achievement-list">${achievementGroup('main','Main List',mainClears)}${achievementGroup('extended','Extended List',extendedClears)}${achievementGroup('legacy','Legacy List',legacyClears)}${achievementGroup('progress','Progress Records',progressRecords)}</div>`;
   $('#player-profile').querySelectorAll('[data-achievement-target]').forEach((button) => button.addEventListener('click', () => document.querySelector(`#achievement-${button.dataset.achievementTarget}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
 }
+
 
