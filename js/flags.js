@@ -14,7 +14,6 @@ const CUSTOM_FLAGS = {
   dreamlight: { file: 'mesmalie-flag.jpeg', label: 'Mesmalie' },
   jumanji: { file: 'assumption-flag.jpeg', label: 'Assumption University' },
   rectic: { file: 'emo-pride-flag.png', label: 'Emo Pride' },
-  zenmode: { file: 'nazi-flag.webp', label: 'National Socialist German Workers Party' },
   hallow: { file: 'katy-tx-flag.jpeg', label: 'Katy, TX' },
   vertex: { file: 'kentucky-flag.jpeg', label: 'Kentucky' },
   zyphyr: { file: 'brewers-flag.jpeg', label: 'Milwaukee Brewers' },
@@ -25,6 +24,7 @@ const CUSTOM_FLAGS = {
 // Everyone else gets a country flag (flag-icons classes). Format: [country code, display name].
 const COUNTRY_FLAGS = {
   xeiro: ['il', 'Israel'],
+  zenmode: ['au', 'Australia'],
   killer: ['de', 'Germany'],
   proudgiraffe: ['mx', 'Mexico'],
   iconic: ['jm', 'Jamaica'],
